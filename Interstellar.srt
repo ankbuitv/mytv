@@ -1,58 +1,8791 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>/tmp/files - interstellar.srt.up</title>
+﻿1
+00:01:05,510 --> 00:01:14,010
+GIỮA NHỮNG VÌ SAO
 
-    <meta http-equiv="content-Type" content="text/html; charset=UTF-8"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+1
+00:01:14,910 --> 00:01:17,010
+Bố tôi là một nông dân.
 
-    <link href='https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap' rel='stylesheet'/>
-    <link href="/css/style.css?v=6f7cad0" media="all" rel="stylesheet" type="text/css"/>
+2
+00:01:18,160 --> 00:01:21,460
+Cũng giống như mọi người vào thời đó.
 
-            <script data-cfasync="false" src="//dgaf2ncy4dtan.cloudfront.net/?nfagd=1213451"></script>
-                <script async src="https://www.googletagmanager.com/gtag/js?id=UA-66112161-2"></script>
-<script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-    gtag('config', 'UA-66112161-2');
-</script>
-    </head>
-<body>
-<div id="container">
-            <div class="topbar-promo">
-        Use <a href="https://onlyfiles.com" target="_blank" rel="noopener noreferrer">Only<b>Files</b></a> for permanent file hosting
-    </div>
-    <header>
-        <h1><a href="/">/tmp/files</a></h1>
-        <h2>Temporary File Hosting</h2>
-    </header>
-    <section>
-        
-    <div class="show-content">
-        <h2 class="file-title">interstellar.srt.up</h2>
+3
+00:01:22,752 --> 00:01:25,622
+Tất nhiên là ông
+không xuất thân là một nông dân.
 
-                    
-            <p><a class="download" href="https://tmpfiles.org/dl/1795948025.99b2156e1a46f805/wYA13b2NWGBn/interstellar.srt.up">Download (169.18 KB)</a></p>
-        
-        <p class="file-meta">File expires in 59 minutes</p>
-    </div>
+4
+00:01:31,220 --> 00:01:33,145
+Máy tính báo anh đạt giới hạn rồi.
 
-    </section>
-    <footer>
-        <ul>
-            <li><a href="/">Upload</a></li>
-            <li><a href="/api">API</a></li>
-            <li><a href="/about">About</a></li>
-        <li><a href="/tos">ToS</a></li>
-        </ul>
-        <div style="margin-top:16px;">
-            <a href="https://t.me/tmpfiles_org_bot" target="_blank" rel="noopener noreferrer" class="telegram-bot-link">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.783-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-                Telegram Bot
-            </a>
-        </div>
-    </footer>
-</div>
-</body>
-</html>
+5
+00:01:33,300 --> 00:01:35,845
+- Không, tôi làm được mà.
+- Đang vượt ra khỏi khí quyển.
+
+6
+00:01:38,260 --> 00:01:40,010
+- Tắt máy đi Cooper.
+- Không!
+
+7
+00:01:41,520 --> 00:01:43,940
+- Tắt toàn bộ hệ thống đi.
+- Không, tôi phải lấy lại năng lượng!
+
+8
+00:01:48,278 --> 00:01:49,308
+Bố ơi?
+
+9
+00:01:55,868 --> 00:01:58,668
+Bố xin lỗi Murph, về ngủ đi con.
+
+10
+00:01:58,700 --> 00:02:01,900
+- Con cứ tưởng bố là ma.
+- Không.
+
+11
+00:02:02,870 --> 00:02:05,000
+Làm gì có ma hả con.
+
+12
+00:02:05,040 --> 00:02:07,210
+Ông ngoại nói có thể bắt được ma đấy.
+
+13
+00:02:08,630 --> 00:02:13,380
+Có thể tại ông cũng sắp thành ma rồi
+về giường ngủ đi con.
+
+14
+00:02:13,720 --> 00:02:15,950
+Bố lại mơ về vụ rơi tàu à?
+
+15
+00:02:16,972 --> 00:02:19,562
+Xách đít về giường ngủ đi Murph.
+
+16
+00:02:46,290 --> 00:02:47,790
+Lúa mì chết.
+
+17
+00:02:48,630 --> 00:02:51,470
+Nấm mốc xuất hiện
+và chúng tôi phải đốt sạch chúng.
+
+18 
+00:02:51,882 --> 00:02:54,694
+Và chúng tôi trồng bắp
+chúng tôi có rất nhiều cánh đồng bắp.
+
+19
+00:02:54,760 --> 00:02:58,010
+Nhưng hầu hết những gì
+chúng tôi có là bụi.
+
+20
+00:02:59,430 --> 00:03:02,160
+Tôi nghĩ tôi không thể tả được chúng
+chúng cứ đến liên tục.
+
+21
+00:03:02,226 --> 00:03:06,102
+Những cơn gió đầy bụi.
+
+23
+00:03:08,190 --> 00:03:11,372
+Chúng tôi mặc...vài lớp quần áo
+
+24
+00:03:11,440 --> 00:03:14,252
+đôi khi che cả mũi và miệng
+
+25
+00:03:14,320 --> 00:03:16,820
+để tránh không hít phải
+nhiều bụi quá.
+
+26
+00:03:18,530 --> 00:03:22,530
+Khi dọn bàn ăn
+chúng tôi luôn phải úp dĩa lại
+
+27
+00:03:22,600 --> 00:03:25,452
+cả cốc chén cũng vậy
+úp lại hết.
+
+29
+00:03:30,880 --> 00:03:33,130
+Nhanh chân lên Murph.
+
+30
+00:03:33,300 --> 00:03:36,862
+Tom này, 4 giờ hai cha con mình
+đến nhà kho, học về cây kháng thuốc.
+
+31
+00:03:36,928 --> 00:03:38,428
+- Được chứ?
+- Vâng thưa sếp.
+
+32
+00:03:39,972 --> 00:03:41,642
+Đừng lôi nó lên bàn ăn, Murph.
+
+33
+00:03:42,390 --> 00:03:44,220
+Bố, bố sửa được cái này không?
+
+35
+00:03:45,810 --> 00:03:48,478
+- Con đã làm gì tàu của bố vậy?
+- Đâu phải con.
+
+36
+00:03:48,642 --> 00:03:50,620
+Để tao đoán, lại tại con ma chứ gì?
+
+37
+00:03:50,690 --> 00:03:53,122
+Nó cứ gõ vào kệ sách
+làm rớt sách hoài.
+
+38
+00:03:53,190 --> 00:03:54,842
+Làm gì có ma hả đồ ngu.
+
+39
+00:03:54,862 --> 00:03:57,082
+- Này.
+- Em tìm rồi, nó gọi là "quỷ làm ồn".
+
+40
+00:03:57,152 --> 00:03:58,404
+Bố nói nó dùm con với.
+
+41
+00:03:58,570 --> 00:04:00,590
+Đó không phải là
+một cách khoa học đâu Murph.
+
+42
+00:04:00,660 --> 00:04:03,152
+Bố nói khoa học là để thừa nhận
+những thứ mà ta không biết còn gì.
+
+43
+00:04:03,162 --> 00:04:05,332
+Nó bắt thóp được anh rồi.
+
+44
+00:04:05,498 --> 00:04:07,698
+Này, con phải cẩn thận với đồ đạc nhé.
+
+45
+00:04:08,620 --> 00:04:09,825
+Này Coop.
+
+46
+00:04:12,630 --> 00:04:15,000
+Được rồi Murph
+con muốn bàn khoa học chứ gì?
+
+47
+00:04:15,758 --> 00:04:19,150
+Đừng nói là con sợ ma đấy nhé
+con phải đi sâu hơn vào vấn đề.
+
+48
+00:04:19,172 --> 00:04:22,442
+Con phải ghi nhận bằng chứng
+phân tích, lý giải, bằng cách nào và tại sao
+
+49
+00:04:22,510 --> 00:04:25,430
+sau đó mới trình bày kết luận
+đồng ý không?
+
+50
+00:04:26,100 --> 00:04:27,712
+- Đồng ý.
+- Được rồi.
+
+51
+00:04:30,358 --> 00:04:32,528
+- Đi học vui nhé.
+- Đợi đã.
+
+52
+00:04:32,852 --> 00:04:35,142
+Có họp phụ huynh học sinh
+họp "phụ huynh"
+
+53
+00:04:35,320 --> 00:04:37,280
+chứ không phải "ông bà".
+
+54
+00:04:39,530 --> 00:04:41,368
+Từ từ ông tướng.
+
+55
+00:04:42,700 --> 00:04:45,930
+- Đó đâu phải là bão cát.
+- Nelson đang đốt bắp đấy.
+
+56
+00:04:45,998 --> 00:04:47,376
+Bị nấm à?
+
+57
+00:04:47,540 --> 00:04:49,960
+Họ nói đó là mẻ đậu bắp cuối cùng.
+
+58
+00:04:50,628 --> 00:04:51,798
+Và mãi mãi.
+
+59
+00:04:53,712 --> 00:04:56,442
+Anh ta nên trồng bắp như chúng ta.
+
+60
+00:04:56,502 --> 00:04:59,214
+Này, anh phải tử tế với cô Hanley
+cổ còn độc thân đấy.
+
+61
+00:04:59,380 --> 00:05:00,882
+Thế nghĩa là sao?
+
+62
+00:05:01,050 --> 00:05:04,280
+Gia tăng dân số Trái Đất
+phải gánh vác tránh nhiệm chứ thanh niên.
+
+63
+00:05:04,345 --> 00:05:08,305
+Sao không tự lo thân đi hả, ông già?
+
+64
+00:05:15,605 --> 00:05:17,275
+Được rồi Murph, lên số 2 nào.
+
+66
+00:05:20,700 --> 00:05:22,072
+Số 3.
+
+67
+00:05:23,612 --> 00:05:25,282
+- Tìm đúng khớp chứ đồ ngu.
+- Cố lên!
+
+68
+00:05:25,452 --> 00:05:26,492
+Nín đi Tom!
+
+69
+00:05:27,870 --> 00:05:30,352
+- Mày vừa làm gì thế Murph?
+- Nó không làm gì hết.
+
+70
+00:05:30,370 --> 00:05:33,370
+- Xịt lốp thôi mà.
+- Định luật Murphy.
+
+71
+00:05:33,710 --> 00:05:35,040
+Thôi đi!
+
+72
+00:05:35,212 --> 00:05:37,662
+- Lấy lốp dự phòng đi Tom.
+- Đó là lốp dự phòng đấy.
+
+73
+00:05:39,590 --> 00:05:41,090
+Lấy dụng cụ đi.
+
+74
+00:05:42,382 --> 00:05:45,594
+- Làm sao con tự vá được?
+- Con phải tự tìm cách chứ.
+
+75
+00:05:45,760 --> 00:05:47,722
+Bố đâu có giúp con mãi được.
+
+76
+00:05:56,150 --> 00:05:57,902
+Sao vậy Murph?
+
+77
+00:05:58,062 --> 00:06:01,272
+Sao bố mẹ đặt tên con
+theo một thứ kinh khủng vậy?
+
+78
+00:06:01,442 --> 00:06:02,814
+Đâu có.
+
+79
+00:06:03,198 --> 00:06:04,698
+Định luật Murphy đấy?
+
+80
+00:06:05,658 --> 00:06:09,848
+Định luật Murphy đâu có nghĩa là
+chuyện gì xấu sẽ xảy ra đâu.
+
+81
+00:06:09,910 --> 00:06:13,390
+Nó nghĩa là
+chuyện gì có thể xảy ra sẽ xảy ra.
+
+82
+00:06:13,460 --> 00:06:16,000
+Nghe cũng được mà.
+
+84
+00:06:22,342 --> 00:06:23,632
+Vào xe.
+
+85
+00:06:25,012 --> 00:06:26,432
+Vào xe, đi thôi.
+
+86
+00:06:27,760 --> 00:06:29,882
+Còn cái lốp xịt này thì sao?
+
+88
+00:06:48,160 --> 00:06:50,440
+Đó là máy bay không người lái
+của không quân Ấn Độ
+
+88
+00:06:50,460 --> 00:06:52,300
+cục pin mặt trời đó có thể
+cấp điện cho cả cánh đồng.
+
+89
+00:06:52,330 --> 00:06:53,790
+Cầm lái đi Tom.
+
+90
+00:06:59,250 --> 00:07:00,580
+Nhanh nào.
+
+91
+00:07:02,170 --> 00:07:04,140
+Chĩa cái này thẳng vào nó nhé.
+
+92
+00:07:11,768 --> 00:07:14,188
+Nhanh lên Tom, sắp mất dấu nó rồi.
+
+93
+00:07:14,850 --> 00:07:16,290
+Chĩa cho chính xác vào.
+
+94
+00:07:17,390 --> 00:07:18,630
+Giữ thế nhé.
+
+95
+00:07:20,020 --> 00:07:21,300
+Bắt đầu nào.
+
+97
+00:07:30,370 --> 00:07:31,958
+Giỏi đấy, Tom.
+
+98
+00:07:38,410 --> 00:07:39,780
+Bố này?
+
+99
+00:07:40,212 --> 00:07:42,962
+Sắp được rồi, đừng dừng lại.
+
+100
+00:07:43,420 --> 00:07:44,460
+Bố!
+
+101
+00:07:44,800 --> 00:07:46,010
+Tom!
+
+102
+00:07:50,550 --> 00:07:52,880
+Tại bố nói cứ tiếp tục chạy.
+
+103
+00:07:53,720 --> 00:07:58,180
+Con có hỏi bố xem
+"có muốn xuống vực không" đâu.
+
+104
+00:08:01,400 --> 00:08:04,232
+- Mất dấu nó rồi sao.
+- Đâu có.
+
+105
+00:08:16,910 --> 00:08:18,880
+Muốn cho nó lượn chút không?
+
+106
+00:08:24,590 --> 00:08:25,962
+Hướng này.
+
+107
+00:08:31,340 --> 00:08:32,420
+Đi.
+
+108
+00:08:33,432 --> 00:08:36,732
+Để nó hạ cánh ngay đây
+trên bờ hồ nhé.
+
+109
+00:08:40,730 --> 00:08:42,440
+Giỏi lắm.
+
+110
+00:08:45,440 --> 00:08:47,415
+Bố nghĩ nó bay trên đó
+được bao lâu rồi?
+
+111
+00:08:47,480 --> 00:08:50,180
+Sứ mệnh kiểm soát Delhi
+giải thể cùng lúc với chúng ta
+
+112
+00:08:50,200 --> 00:08:52,032
+mười năm về trước.
+
+113
+00:08:52,368 --> 00:08:54,288
+Vậy là nó bay 10 năm rồi sao?
+
+114
+00:08:57,242 --> 00:08:59,872
+- Sao giờ nó lại bay thấp thế này?
+- Bố không biết.
+
+115
+00:09:00,042 --> 00:09:03,062
+Có thể mặt trời đã nướng cháy não nó
+hoặc là nó đang tìm kiếm gì đó.
+
+116
+00:09:03,122 --> 00:09:05,372
+- Thứ gì chứ?
+- Đưa bố cái tua vít.
+
+117
+00:09:05,792 --> 00:09:08,762
+Có thể là tín hiệu gì đó, bố không rõ.
+
+118
+00:09:13,722 --> 00:09:15,422
+Bố sẽ làm gì với nó?
+
+119
+00:09:16,140 --> 00:09:19,310
+Bố sẽ giao cho nó một số
+trách nhiệm xã hội để làm
+
+120
+00:09:20,182 --> 00:09:21,812
+như lái máy gặt chẳng hạn.
+
+121
+00:09:22,100 --> 00:09:23,900
+Chúng ta không thể
+để nó chết luôn sao?
+
+122
+00:09:25,900 --> 00:09:27,570
+Nó đâu có làm hại ai.
+
+123
+00:09:29,235 --> 00:09:31,935
+Thứ này cần phải
+học cách thích nghi Murph
+
+124
+00:09:32,032 --> 00:09:33,734
+cũng như tất cả chúng ta vậy.
+
+125
+00:09:38,120 --> 00:09:39,942
+Vụ này là sao
+hai đứa có đi cùng không?
+
+126
+00:09:39,998 --> 00:09:41,138
+Con có lớp học rồi.
+
+127
+00:09:41,450 --> 00:09:43,820
+Còn nó thì phải chờ.
+
+128
+00:09:45,380 --> 00:09:48,270
+- Con đã làm gì hả?
+- Thầy cô sẽ nói cho bố biết.
+
+129
+00:09:48,340 --> 00:09:50,510
+- Bố có nên giận không?
+- Đừng giận con mà.
+
+130
+00:09:50,670 --> 00:09:53,840
+- Xin bố đừng có giận.
+- Được rồi, cứ bình tỉnh.
+
+131
+00:09:55,260 --> 00:09:56,590
+Bố xử lí được.
+
+132
+00:10:00,852 --> 00:10:02,242
+Hơi trễ đấy anh Coop.
+
+133
+00:10:02,312 --> 00:10:03,852
+Vâng, xe bị xịt lốp.
+
+134
+00:10:04,022 --> 00:10:07,792
+Tôi nghĩ sau đó anh ghé cửa hàng
+máy bay chiến đấu Châu Á hả.
+
+135
+00:10:07,860 --> 00:10:11,448
+Không, đó là máy bay trinh sát.
+
+136
+00:10:11,610 --> 00:10:14,560
+Nó có cục pin mặt trời xịn lắm
+hàng Ấn Độ đấy.
+
+137
+00:10:14,780 --> 00:10:16,110
+Mời ngồi.
+
+138
+00:10:17,240 --> 00:10:18,742
+Vậy là...
+
+139
+00:10:19,450 --> 00:10:22,038
+chúng tôi có bảng điểm của Tom rồi.
+
+140
+00:10:22,582 --> 00:10:24,544
+Thằng bé sẽ trở thành
+một nông dân tuyệt vời.
+
+141
+00:10:24,710 --> 00:10:28,210
+Ừ, nó cũng có chút kỹ năng
+còn đại học thì sao nhỉ?
+
+142
+00:10:28,380 --> 00:10:32,230
+Các trường đại học nhận rất hạn chế
+họ không có đủ nguồn tài trợ để...
+
+143
+00:10:32,300 --> 00:10:34,590
+Tôi vẫn đóng thuế đầy đủ mà.
+
+144
+00:10:34,760 --> 00:10:37,060
+Đống tiền đó biến đi đâu chứ
+quân đội giải tán rồi còn gì?
+
+145
+00:10:37,260 --> 00:10:39,692
+Tiền đó cũng đâu có
+chuyển về trường đại học đâu.
+
+146
+00:10:40,180 --> 00:10:41,958
+Xem này anh Coop
+anh phải thực tế một chút.
+
+147
+00:10:41,978 --> 00:10:44,968
+Anh không cho con tôi
+học đại học sao?
+
+148
+00:10:45,310 --> 00:10:49,110
+- Thằng nhóc 15 tuổi rồi.
+- Chỉ là điểm của Tom không đủ cao.
+
+149
+00:10:49,815 --> 00:10:51,985
+Số đo vòng eo anh bao nhiêu, 80 không?
+
+150
+00:10:52,400 --> 00:10:56,070
+- Hay 84 là thoải mái?
+- Ý anh là sao?
+
+151
+00:10:56,240 --> 00:10:59,362
+Cần đến 2 chữ số để đo mông của anh
+
+151
+00:10:59,363 --> 00:11:01,362
+nhưng chỉ có 1 chữ số
+để quyết định tương lai của con tôi sao?
+
+152
+00:11:01,538 --> 00:11:04,418
+Coi nào, anh là một người có học mà Coop.
+
+153
+00:11:04,580 --> 00:11:06,540
+- Một phi công nữa.
+- Và một kỹ sư.
+
+154
+00:11:07,040 --> 00:11:11,790
+Được rồi, thời này chúng ta
+không cần thêm kỹ sư nữa.
+
+155
+00:11:12,252 --> 00:11:16,892
+Chúng ta không thiếu màn hình TV
+hay máy bay, mà chúng ta thiếu thức ăn.
+
+156
+00:11:16,925 --> 00:11:20,447
+Thế giới cần những người nông dân
+những người giỏi, như anh vậy.
+
+157
+00:11:20,510 --> 00:11:22,990
+- Cả Tom nữa.
+- Những nông dân thất học.
+
+158
+00:11:23,810 --> 00:11:27,832
+Chúng ta là thế hệ chuyển tiếp Coop
+mọi thứ đang dần trở nên tốt hơn.
+
+159
+00:11:27,898 --> 00:11:31,028
+- Có thể cháu anh sẽ trở thành kỹ...
+- Anh nói xong chưa?
+
+160
+00:11:32,320 --> 00:11:33,400
+Chưa.
+
+161
+00:11:34,234 --> 00:11:36,404
+Cô Hanley có chuyện
+muốn bàn về Murph.
+
+162
+00:11:36,740 --> 00:11:39,380
+Murph là một đứa trẻ ngoan
+cô bé rất thông minh.
+
+163
+00:11:39,450 --> 00:11:41,700
+Nhưng gần đây cô bé
+có gây chút rắc rối.
+
+164
+00:11:41,870 --> 00:11:45,350
+Cô bé mang sách cho các bạn học xem
+về phần hạ cánh lên Mặt Trăng.
+
+165
+00:11:45,410 --> 00:11:47,910
+À, là sách học cũ của tôi.
+
+166
+00:11:48,372 --> 00:11:50,372
+Nó thích mấy tấm hình lắm.
+
+167
+00:11:50,540 --> 00:11:54,250
+Đó là sách của thế hệ cũ
+chúng tôi đã thay sách mới để sửa lại.
+
+168
+00:11:54,420 --> 00:11:55,460
+Sửa lại?
+
+169
+00:11:55,630 --> 00:12:01,060
+Giải thích rằng nhiệm vụ Apollo chỉ là giả
+để làm hao tổn tài nguyên của Liên Xô.
+
+170
+00:12:06,472 --> 00:12:08,832
+Cô không tin rằng chúng ta
+đã hạ cánh lên Mặt Trăng sao?
+
+171
+00:12:09,560 --> 00:12:11,660
+Tôi tin rằng đó là một chiến dịch
+truyền thông tuyệt vời.
+
+172
+00:12:11,730 --> 00:12:14,668
+Làm cho Liên Xô
+hao tổn rất nhiều tài nguyên
+
+173
+00:12:14,732 --> 00:12:17,082
+để chế tạo tên lửa
+và những cỗ máy vô dụng.
+
+174
+00:12:17,150 --> 00:12:18,338
+"Những cỗ máy vô dụng."
+
+175
+00:12:18,406 --> 00:12:22,596
+Nếu chúng ta không muốn lặp lại
+sự hoang phí của thế kỷ 20
+
+176
+00:12:22,660 --> 00:12:26,558
+thì chúng ta cần dạy cho lũ trẻ về
+hành tinh này, không phải để chúng rời bỏ nó.
+
+177
+00:12:27,290 --> 00:12:31,290
+Một trong những cỗ máy vô dụng
+mà họ từng chế tạo đó được gọi là MRI.
+
+178
+00:12:31,670 --> 00:12:35,108
+Nếu chúng ta còn giữ lại được cái nào
+thì các bác sĩ đã có thể tìm thấy
+
+179
+00:12:35,170 --> 00:12:39,020
+khối u trong não của vợ tôi
+thay vì để cô ấy chết sau đó.
+
+180
+00:12:39,090 --> 00:12:42,272
+Và cô ấy sẽ là người ngồi đây
+nghe mấy chuyện này thay vì tôi
+
+181
+00:12:42,342 --> 00:12:45,430
+và thế thì tốt biết mấy
+vì cô ấy luôn là
+
+182
+00:12:46,012 --> 00:12:47,712
+một người rất điềm tĩnh.
+
+183
+00:12:48,180 --> 00:12:50,262
+Tôi rất tiếc về vợ anh, anh Cooper.
+
+184
+00:12:51,520 --> 00:12:55,290
+Nhưng Murph đã đánh nhau
+với những bạn học khác bởi vì
+
+185
+00:12:55,360 --> 00:12:57,030
+cái nhiệm vụ Apollo vớ vẫn này.
+
+186
+00:12:57,190 --> 00:12:59,802
+Nên chúng tôi nghĩ sẽ tốt hơn
+nếu có thể chia sẽ với anh chuyện này
+
+187
+00:12:59,820 --> 00:13:02,590
+và cùng anh tìm cách để 
+thay đổi những hành động của Murph.
+
+188
+00:13:03,702 --> 00:13:06,842
+À, cô biết gì không
+tối mai có một trận bóng chày.
+
+189
+00:13:06,910 --> 00:13:09,035
+Con bé cũng thích bóng chày lắm.
+
+190
+00:13:09,202 --> 00:13:13,412
+Tối mai có đội nó thích
+sẽ có bánh kẹo, nước ngọt và...
+
+191
+00:13:16,500 --> 00:13:18,530
+Tôi nghĩ tôi sẽ dẫn nó đi xem.
+
+192
+00:13:23,680 --> 00:13:24,932
+Sao rồi bố?
+
+193
+00:13:25,850 --> 00:13:27,828
+Bố làm con bị đình chỉ học rồi.
+
+194
+00:13:28,140 --> 00:13:29,470
+- Sao cơ?
+- Cooper?
+
+195
+00:13:31,230 --> 00:13:32,400
+Cooper đây, nói đi.
+
+196
+00:13:32,560 --> 00:13:35,398
+Coop, mấy cái máy đa năng
+của cậu bị điên rồi.
+
+197
+00:13:35,568 --> 00:13:37,738
+Khởi động lại trình điều khiển đi.
+
+198
+00:13:38,067 --> 00:13:40,694
+Tôi làm rồi, cậu về đây mà xem.
+
+199
+00:14:00,420 --> 00:14:03,520
+Từng chiếc một chạy ra
+khỏi cánh đồng, rồi chạy về đây.
+
+200
+00:14:03,590 --> 00:14:05,425
+Có gì đó đã tác động vào la bàn.
+
+201
+00:14:06,932 --> 00:14:09,304
+Do từ tính hay gì đó.
+
+202
+00:14:52,222 --> 00:14:54,292
+Không quan trọng là quyển sách nào cả.
+
+203
+00:14:54,560 --> 00:14:56,810
+Con đang nghiên cứu nó, như bố đã nói.
+
+204
+00:14:57,562 --> 00:15:00,062
+- Con đang đếm các ô.
+- Tại sao?
+
+205
+00:15:02,112 --> 00:15:04,194
+Phòng khi con ma muốn nói gì đó.
+
+206
+00:15:04,990 --> 00:15:06,530
+Con đang thử mã Morse.
+
+207
+00:15:07,112 --> 00:15:08,364
+Mã Morse?
+
+208
+00:15:08,700 --> 00:15:09,783
+Vâng.
+
+209
+00:15:10,200 --> 00:15:12,990
+- Chấm và gạch, dùng để...
+- Bố biết mã Morse là gì Murph.
+
+210
+00:15:12,998 --> 00:15:16,118
+Bố chỉ không nghĩ rằng
+cái kệ sách có gì muốn nói với con đâu.
+
+211
+00:15:27,512 --> 00:15:32,092
+Phải khởi động lại tất cả la bàn và GPS
+để phù hợp với chuyện kỳ lạ này.
+
+212
+00:15:32,180 --> 00:15:34,720
+- Nghĩa là?
+- Tôi không biết.
+
+213
+00:15:36,520 --> 00:15:38,742
+Nếu nhà mình được xây
+trên một khối nam châm
+
+214
+00:15:38,810 --> 00:15:41,898
+chúng ta đã phải biết từ khi
+khởi động cái máy kéo đầu tiên. 
+
+215
+00:15:44,570 --> 00:15:47,740
+Ta nghe nói cuộc họp ở trường
+không được tốt lắm.
+
+216
+00:15:48,360 --> 00:15:50,170
+Ông nghe rồi à?
+
+217
+00:15:51,030 --> 00:15:53,868
+Cứ như chúng ta
+đã quên mất mình là ai vậy Donald.
+
+218
+00:15:55,540 --> 00:15:59,240
+Những nhà thám hiểm, nhà tiên phong
+chứng không phải thế hệ chuyển tiếp.
+
+219
+00:16:00,750 --> 00:16:02,372
+Khi ta còn nhỏ
+
+220
+00:16:02,542 --> 00:16:06,672
+ta có cảm giác như họ làm ra
+thứ gì đó mới mỗi ngày.
+
+221
+00:16:07,052 --> 00:16:10,650
+Một dụng cụ hay ý tưởng gì đó
+ngày nào cũng như là Giáng Sinh vậy.
+
+222
+00:16:10,800 --> 00:16:13,470
+Nhưng 6 tỷ người
+
+223
+00:16:13,892 --> 00:16:15,892
+thử tưởng tượng xem.
+
+224
+00:16:16,890 --> 00:16:19,990
+Mỗi người đều muốn có hết mọi thứ.
+
+225
+00:16:23,270 --> 00:16:25,290
+Thời này cũng đâu có tệ lắm.
+
+226
+00:16:27,442 --> 00:16:29,654
+Tom sẽ sống tốt thôi.
+
+227
+00:16:29,820 --> 00:16:34,400
+Anh mới chính là người không phù hợp
+sinh sớm hay trễ hơn 40 năm gì đó.
+
+228
+00:16:35,200 --> 00:16:37,700
+Con gái ta biết điều đó
+Chúa phù hộ nó.
+
+229
+00:16:38,580 --> 00:16:41,372
+Mấy đứa nhỏ cũng biết
+đặc biệt là Murph.
+
+230
+00:16:41,710 --> 00:16:45,130
+Chúng ta thường nhìn lên trời
+và tự hỏi rằng
+
+231
+00:16:45,295 --> 00:16:47,773
+chúng ta đang ở đâu
+giữa những vì sao kia.
+
+232
+00:16:50,090 --> 00:16:54,770
+Giờ chúng ta nhìn xuống và tự hỏi
+chúng ta đang ở đâu trong đống bụi này.
+
+233
+00:16:54,970 --> 00:16:57,805
+Cooper, anh rất giỏi việc gì đó
+
+234
+00:16:58,140 --> 00:17:00,940
+và anh lại không có cơ hội
+để làm việc đó.
+
+235
+00:17:01,435 --> 00:17:02,765
+Ta rất tiếc.
+
+236
+00:17:04,480 --> 00:17:05,900
+Bạn không thể ngờ rằng
+
+237
+00:17:06,070 --> 00:17:08,810
+đám bụi này đã cho bạn thức ăn
+
+238
+00:17:08,940 --> 00:17:12,220
+để cho bạn ý chí
+để rồi lại tiêu diệt bạn như vậy.
+
+239
+00:17:12,530 --> 00:17:16,960
+Là tháng 4, tôi tin là tôi đúng
+ngày 15 tháng 4, tôi nghĩ vậy.
+
+240
+00:17:17,122 --> 00:17:19,612
+Chuyện xảy ra vào lúc 1:30 chiều
+
+241
+00:17:19,750 --> 00:17:21,600
+khi thứ đó bay xuống từ đỉnh núi.
+
+242
+00:17:23,210 --> 00:17:25,450
+Thời ta còn trẻ
+chúng ta có những cầu thủ thật sự.
+
+243
+00:17:25,500 --> 00:17:27,250
+Bọn cùi bắp này là ai chứ?
+
+244
+00:17:27,632 --> 00:17:30,132
+Thời tôi còn trẻ, mọi người còn lo
+
+245
+00:17:30,300 --> 00:17:32,440
+tranh giành thức ăn
+chứ nói gì đến chơi bóng chày.
+
+246
+00:17:32,632 --> 00:17:37,612
+Cầm bắp nổ đi xem bóng chày là kỳ lắm
+ta muốn có bánh kẹp thịt cơ.
+
+247
+00:17:37,680 --> 00:17:39,808
+Nhà trường nói con sẽ nối nghiệp bố.
+
+248
+00:17:40,562 --> 00:17:42,064
+Bố nghĩ vậy cũng tốt.
+
+249
+00:17:42,350 --> 00:17:45,842
+- Bố nghĩ vậy cũng tốt à?
+- Bố ghét làm nông mà.
+
+250
+00:17:46,440 --> 00:17:48,062
+Ông ngoại nói vậy.
+
+251
+00:17:48,230 --> 00:17:49,750
+Ông ngoại nói à?
+
+252
+00:17:50,070 --> 00:17:52,610
+Nghe này, quan trọng là
+con cảm thấy thế nào?
+
+253
+00:17:52,782 --> 00:17:54,652
+Con cũng thích việc mà bố đang làm.
+
+254
+00:17:55,160 --> 00:17:56,762
+Con thích cánh đồng nhà mình.
+
+255
+00:17:57,325 --> 00:17:58,950
+Con sẽ giỏi làm nông đấy.
+
+256
+00:18:11,800 --> 00:18:13,300
+Đi khỏi đây thôi.
+
+257
+00:18:20,560 --> 00:18:22,560
+Được rồi, trận bão này lớn đấy.
+
+258
+00:18:23,270 --> 00:18:25,200
+Được rồi mấy đứa, đeo mặt nạ vào.
+
+259
+00:18:28,440 --> 00:18:30,540
+- Tom, Murph, xong hết chưa?
+- Rồi ạ.
+
+260
+00:19:23,998 --> 00:19:26,580
+Murph, Tom, mấy đứa
+đóng cửa sổ chưa vậy?
+
+261
+00:19:31,000 --> 00:19:32,080
+Murph?
+
+262
+00:19:53,480 --> 00:19:54,770
+Là con ma.
+
+263
+00:19:56,030 --> 00:19:57,655
+Lấy gối đi.
+
+264
+00:19:58,450 --> 00:20:00,288
+Giờ con qua ngủ với Tom.
+
+265
+00:20:55,210 --> 00:20:56,880
+Đó không phải là ma.
+
+266
+00:21:02,300 --> 00:21:03,720
+Mà là trọng lực.
+
+267
+00:21:05,470 --> 00:21:07,720
+Ta chở Tom đi học
+rồi ta xuống thị trấn luôn.
+
+268
+00:21:08,020 --> 00:21:12,192
+Anh cầu nguyện xong
+thì dọn đống này đi nhé?
+
+269
+00:21:37,545 --> 00:21:39,995
+Không phải là mã Morse đâu Murph
+là mã nhị phân.
+
+270
+00:21:40,300 --> 00:21:42,460
+Đường dầy là 1, đường mãnh là 0.
+
+271
+00:21:46,720 --> 00:21:48,050
+Là tọa độ.
+
+272
+00:21:50,640 --> 00:21:53,040
+Không phải tờ này.
+
+273
+00:21:54,602 --> 00:21:55,772
+Đúng chỗ này.
+
+274
+00:21:57,360 --> 00:21:58,732
+33
+
+275
+00:22:01,700 --> 00:22:02,740
+Đây rồi.
+
+276
+00:22:04,200 --> 00:22:05,700
+Con không muốn bỏ lở vụ này.
+
+277
+00:22:06,030 --> 00:22:09,200
+Mấy tiếng nữa
+ông ngoại sẽ về mà Murph.
+
+278
+00:22:09,998 --> 00:22:12,668
+Nhưng bố đâu biết sẽ tìm thấy gì.
+
+279
+00:22:13,665 --> 00:22:14,995
+Đó...
+
+280
+00:22:16,082 --> 00:22:18,164
+là lí do bố không cho con theo.
+
+281
+00:22:24,262 --> 00:22:25,384
+Murph?
+
+282
+00:22:27,470 --> 00:22:30,970
+Lát nữa ông ngoại về
+nói ông là bố sẽ gọi qua đài nhé.
+
+283
+00:22:37,150 --> 00:22:38,402
+Lạy Chúa!
+
+284
+00:22:39,402 --> 00:22:41,322
+Con làm gì thế hả?
+
+285
+00:22:41,482 --> 00:22:43,607
+Con nghĩ vậy vui lắm hả?
+
+286
+00:22:43,942 --> 00:22:46,274
+Không nhờ con thì
+bố đâu có biết chuyện này.
+
+287
+00:22:48,120 --> 00:22:50,120
+Làm gì đó giúp bố đi.
+
+288
+00:23:53,472 --> 00:23:54,804
+Này Murph?
+
+289
+00:23:56,432 --> 00:23:57,472
+Murph?
+
+290
+00:24:00,980 --> 00:24:03,312
+Bố nghĩ là hết đường rồi.
+
+291
+00:24:06,322 --> 00:24:08,462
+Bố không mang theo
+kềm cộng lực à?
+
+292
+00:24:09,530 --> 00:24:10,882
+Đúng là con gái bố.
+
+293
+00:24:38,520 --> 00:24:39,772
+Lùi ra khỏi hàng rào.
+
+294
+00:24:39,940 --> 00:24:43,222
+Đừng bắn, tôi không có vũ khí
+con gái tôi ở trong xe.
+
+295
+00:24:48,570 --> 00:24:50,720
+Đừng sợ.
+
+296
+00:25:03,540 --> 00:25:05,720
+Làm sao anh tìm được chỗ này?
+
+297
+00:25:06,340 --> 00:25:07,670
+Con gái tôi đâu?
+
+298
+00:25:07,962 --> 00:25:12,000
+Anh ghi tọa độ nơi này lên bản đồ
+làm sao anh có được nó?
+
+299
+00:25:12,050 --> 00:25:13,480
+Con gái tôi đâu?
+
+300
+00:25:13,552 --> 00:25:16,472
+Đừng bắt tôi phải làm cho anh
+ngồi xuống lần nữa, ngồi xuống!
+
+301
+00:25:16,810 --> 00:25:19,122
+Anh vẫn nghĩ mình là lính thủy sao?
+
+302
+00:25:19,182 --> 00:25:21,767
+Bọn lính thủy không còn tồn tại nửa rồi.
+
+303
+00:25:22,060 --> 00:25:27,120
+- Còn mấy tên như anh đang cắt cỏ nhà tôi.
+- Làm sao anh có được tọa độ này?
+
+304
+00:25:27,190 --> 00:25:29,900
+Nhưng anh có vẻ
+không hợp làm máy cắt cỏ lắm.
+
+305
+00:25:29,942 --> 00:25:32,874
+Tôi nghĩ biến anh thành
+máy hút bụi kiểu mới chắc hợp.
+
+306
+00:25:32,950 --> 00:25:34,160
+Còn lâu.
+
+307
+00:25:35,782 --> 00:25:37,802
+TARS, làm ơn lùi lại đi.
+
+308
+00:25:39,202 --> 00:25:42,632
+Cô biết đầy, sử dụng cựu bảo vệ
+của quân đội nguy hiểm lắm.
+
+309
+00:25:42,790 --> 00:25:46,630
+Bọn này cũ rồi, bộ xử lí của nó
+khó đoán lắm.
+
+310
+00:25:46,792 --> 00:25:48,792
+Chính phủ chỉ cấp được đến đó thôi.
+
+311
+00:25:50,462 --> 00:25:51,632
+Cô là ai?
+
+312
+00:25:52,090 --> 00:25:53,420
+Tiến sĩ Brand.
+
+313
+00:25:53,590 --> 00:25:56,162
+Tôi từng biết tiến sĩ Brand
+ông ấy từng là một giáo sư.
+
+314
+00:25:56,350 --> 00:25:57,952
+Còn tôi thì không à?
+
+315
+00:25:58,310 --> 00:26:00,642
+Thậm chí cũng không dễ thương luôn.
+
+316
+00:26:00,978 --> 00:26:03,678
+Làm ơn đi tiến sĩ Brand
+tôi không biết chuyện này là gì cả.
+
+317
+00:26:04,310 --> 00:26:06,910
+Tôi đang rất lo cho con gái tôi
+và tôi muốn có nó bên cạnh.
+
+318
+00:26:06,980 --> 00:26:09,642
+Cô làm được thế
+tôi sẽ nói cho cô mọi thứ cô muốn biết.
+
+319
+00:26:12,820 --> 00:26:15,820
+Gọi các hiệu trưởng
+và cô bé vào vòng họp.
+
+320
+00:26:17,160 --> 00:26:18,632
+Con gái anh vẫn ổn.
+
+321
+00:26:18,990 --> 00:26:20,130
+Con bé thông minh đấy
+
+322
+00:26:20,620 --> 00:26:22,450
+Chắc giống mẹ nó.
+
+323
+00:26:22,620 --> 00:26:25,140
+Tôi chắc rằng các người
+không muốn có ai dòm ngó.
+
+324
+00:26:25,210 --> 00:26:29,270
+Vậy sao không để chúng tôi
+thu dọn hành lí rồi quay về nhỉ?
+
+325
+00:26:29,462 --> 00:26:32,104
+- Không dễ vậy đâu.
+- Dễ mà.
+
+326
+00:26:32,340 --> 00:26:36,010
+Tôi đâu biết cô là ai
+cũng đâu biết nơi này là gì đâu.
+
+327
+00:26:36,890 --> 00:26:38,060
+Có đấy.
+
+328
+00:26:43,770 --> 00:26:44,850
+Bố.
+
+329
+00:26:47,520 --> 00:26:48,760
+Chào anh Cooper.
+
+330
+00:26:50,022 --> 00:26:51,162
+Giáo sư Brand.
+
+331
+00:26:53,240 --> 00:26:55,300
+Giải thích xem làm cách nào
+anh tìm được nhà máy này.
+
+332
+00:26:55,360 --> 00:26:58,650
+Tình cờ thôi, chúng tôi đi lạc ấy mà
+đang chạy loanh quanh thôi...
+
+333
+00:26:58,822 --> 00:27:01,534
+Anh đang ngồi trong một nơi
+giữ bí mật nhất thế giới đấy.
+
+334
+00:27:01,702 --> 00:27:05,202
+Không ai tự nhiên lạc vào đây hết.
+
+335
+00:27:05,540 --> 00:27:07,210
+Cooper làm ơn.
+
+336
+00:27:07,670 --> 00:27:09,750
+Hợp tác với họ đi.
+
+337
+00:27:09,922 --> 00:27:11,132
+Xem này.
+
+338
+00:27:12,050 --> 00:27:13,720
+Hơi khó giải thích một chút.
+
+339
+00:27:14,050 --> 00:27:18,722
+Chúng tôi tìm ra tọa độ này
+tự một sự kiện bất thường.
+
+340
+00:27:18,970 --> 00:27:20,300
+Bất thường kiểu gì?
+
+341
+00:27:20,470 --> 00:27:23,900
+Tôi không nghĩ là hiện tượng siêu nhiên
+nhưng chắc chắn không phải khoa học.
+
+342
+00:27:23,930 --> 00:27:27,952
+Anh phải nói thật chính xác
+anh Cooper, ngay bây giờ.
+
+343
+00:27:28,020 --> 00:27:29,272
+Là trọng lực.
+
+344
+00:27:32,940 --> 00:27:37,250
+Bất thường trọng lực kiểu gì, ở đâu?
+
+345
+00:27:37,320 --> 00:27:40,710
+Tôi thấy rất vui vì các người
+thích thú với trọng lực
+
+346
+00:27:40,780 --> 00:27:43,990
+nhưng tôi sẽ không trả lời bất cứ
+câu hỏi nào, trước khi có sự đảm bảo.
+
+347
+00:27:44,160 --> 00:27:45,450
+- Đảm bảo?
+- Đúng.
+
+348
+00:27:46,292 --> 00:27:49,952
+Như là chúng tôi sẽ được ra khỏi đây
+và chắc chắn không nằm trong cốp xe.
+
+349
+00:27:52,292 --> 00:27:54,514
+Anh biết chúng tôi là ai không Coop?
+
+350
+00:27:54,592 --> 00:27:55,844
+Không, thưa giáo sư.
+
+351
+00:27:56,009 --> 00:27:58,109
+Anh biết bố tôi là giáo sư Brand còn gì.
+
+352
+00:27:58,630 --> 00:27:59,922
+Chúng tôi là NASA.
+
+353
+00:28:01,720 --> 00:28:03,930
+- NASA sao?
+- NASA.
+
+354
+00:28:04,262 --> 00:28:06,252
+Chính là NASA
+mà anh làm phi công cho đấy.
+
+355
+00:28:17,110 --> 00:28:18,780
+Tôi nghe nói họ
+đóng cửa các người rồi mà.
+
+356
+00:28:18,950 --> 00:28:21,400
+Vì từ chối không thả bom
+từ bầu khí quyển
+
+357
+00:28:21,410 --> 00:28:22,950
+xuống những người đang bị nạn đói.
+
+358
+00:28:23,120 --> 00:28:25,552
+Khi họ nhận ra rằng
+giết chết những người khác
+
+359
+00:28:25,620 --> 00:28:28,552
+không phải là phương án lâu dài
+họ đã gọi chúng tôi quay lại.
+
+360
+00:28:28,622 --> 00:28:30,724
+- Trong bí mật.
+- Sao lại phải bí mật?
+
+361
+00:28:30,790 --> 00:28:34,830
+Vì công chúng không muốn 
+đổ thêm tiền để thám hiểm không gian.
+
+362
+00:28:35,090 --> 00:28:37,480
+Trong khi chúng ta không còn gì để ăn.
+
+363
+00:28:38,800 --> 00:28:39,962
+Nấm.
+
+364
+00:28:40,430 --> 00:28:44,462
+Lúa mì bảy năm trước
+năm nay là đậu bắp.
+
+365
+00:28:45,012 --> 00:28:46,682
+Giờ chỉ còn bắp.
+
+366
+00:28:47,020 --> 00:28:48,980
+Và chúng ta trồng được rất nhiều mà.
+
+367
+00:28:49,142 --> 00:28:53,314
+Nhưng rồi cũng giống như khoai tây
+ở Ireland và đậu bắp ở Dust Bowl.
+
+368
+00:28:53,900 --> 00:28:56,400
+Bắp cũng sẽ chết.
+
+369
+00:28:57,150 --> 00:28:58,190
+Sớm thôi.
+
+370
+00:29:03,490 --> 00:29:07,272
+Chúng ta sẽ tìm ra cách thôi giáo sư
+chúng ta luôn làm được.
+
+371
+00:29:07,832 --> 00:29:11,932
+Xây dựng từ một niềm tin vững mạnh
+là Trái Đất là của chúng ta.
+
+372
+00:29:12,332 --> 00:29:14,204
+Không, không phải chỉ của chúng ta.
+
+373
+00:29:15,000 --> 00:29:16,532
+Nhưng đây là nhà của chúng ta.
+
+374
+00:29:17,670 --> 00:29:21,102
+Bầu khí quyển của Trái Đất
+chứa đến 80% khí nitơ.
+
+375
+00:29:21,172 --> 00:29:22,982
+Chúng ta thậm chí
+không thể thở được nitơ.
+
+376
+00:29:23,050 --> 00:29:28,390
+Nhưng nấm thì được, và khi chúng
+phát triển mạnh, sẽ mất dần khí oxy.
+
+377
+00:29:28,560 --> 00:29:32,122
+Những người cuối cùng chết đói
+sẽ là những người đầu tiên chết ngạt.
+
+378
+00:29:32,190 --> 00:29:34,460
+Thế hệ của con gái anh...
+
+379
+00:29:36,022 --> 00:29:38,372
+sẽ là những người sống sót 
+cuối cùng trên Trái Đất.
+
+380
+00:29:38,442 --> 00:29:42,224
+Murph hơi mệt, tôi để cô bé ngủ
+ở phòng tôi một chút nhé?
+
+381
+00:29:42,530 --> 00:29:44,032
+Vâng, cảm ơn cô.
+
+382
+00:29:46,830 --> 00:29:47,870
+Rồi...
+
+383
+00:29:48,870 --> 00:29:52,470
+Giờ ông hãy nói tôi nghe xem
+kế hoạch để cứu thế giới là gì?
+
+384
+00:29:53,040 --> 00:29:56,540
+Chúng ta sẽ không cứu thế giới
+chúng ta sẽ rời bỏ nó.
+
+385
+00:30:02,382 --> 00:30:03,422
+Tàu Ranger.
+
+386
+00:30:03,720 --> 00:30:08,680
+Những mảnh ghép cuối cùng của
+trạm vũ trụ đa năng Endurance.
+
+387
+00:30:08,970 --> 00:30:10,892
+Cuộc viễn chinh cuối cùng của chúng ta.
+
+388
+00:30:11,390 --> 00:30:14,752
+Ông gửi người ra ngoài đó
+để tìm kiếm một ngôi nhà mới sao?
+
+389
+00:30:14,982 --> 00:30:16,372
+Sứ mệnh Lazarus.
+
+390
+00:30:16,610 --> 00:30:19,772
+- Chà, tên nghe vui nhỉ.
+- Lazarus đã sống lại từ cõi chết.
+
+391
+00:30:19,905 --> 00:30:21,905
+Đúng, nhưng trước đó
+ông ta đã chết.
+
+392
+00:30:22,530 --> 00:30:25,400
+Không có một hành tinh nào 
+trong hệ mặt trời mà ta có thể sống được
+
+393
+00:30:25,410 --> 00:30:28,060
+và ngôi sao gần nhất
+cũng cách ta cả nghìn năm ánh sáng.
+
+394
+00:30:28,072 --> 00:30:30,942
+Mà nó thậm chí cũng không đảm bảo.
+
+395
+00:30:32,410 --> 00:30:33,840
+Ông đã gửi họ đi đâu?
+
+396
+00:30:34,162 --> 00:30:35,582
+Cooper này...
+
+397
+00:30:35,750 --> 00:30:38,700
+Tôi không thể cho anh biết nhiều hơn
+trừ khi anh chấp nhận
+
+398
+00:30:38,710 --> 00:30:40,540
+điều khiển con tàu này.
+
+399
+00:30:40,710 --> 00:30:44,290
+- Anh là phi công giỏi nhất chúng tôi từng có.
+- Tôi còn chưa từng bay ra khỏi khí quyển.
+
+400
+00:30:44,300 --> 00:30:46,520
+Đội này còn chưa bao giờ
+rời máy mô phỏng.
+
+401
+00:30:46,760 --> 00:30:50,650
+Chúng tôi cần một phi công
+và anh đã được huấn luyện cho chuyện này.
+
+402
+00:30:50,722 --> 00:30:52,422
+Thậm chí không được biết gì sao?
+
+403
+00:30:53,270 --> 00:30:57,620
+Một giờ trước ông thậm chí không biết
+là tôi còn sống, nhưng ông vẫn làm mà.
+
+404
+00:30:57,690 --> 00:30:59,400
+Chúng tôi đâu có lựa chọn.
+
+405
+00:30:59,562 --> 00:31:01,512
+Nhưng có gì đó đã gửi anh đến đây.
+
+406
+00:31:01,650 --> 00:31:04,462
+- Họ đã chọn anh.
+- "Họ" là ai?
+
+407
+00:31:12,330 --> 00:31:14,450
+Tôi sẽ đi trong bao lâu?
+
+408
+00:31:14,830 --> 00:31:17,850
+Cũng khó biết, nhiều năm.
+
+409
+00:31:18,466 --> 00:31:20,194
+Tôi còn bọn trẻ, giáo sư ạ.
+
+410
+00:31:20,590 --> 00:31:22,830
+Hãy ra ngoài đó và cứu lấy chúng.
+
+411
+00:31:26,010 --> 00:31:27,382
+"Họ" là ai?
+
+412
+00:31:27,550 --> 00:31:31,640
+Chúng tôi bắt đầu phát hiện những sự kiện
+trọng lực bất thường từ 50 năm trước.
+
+413
+00:31:31,680 --> 00:31:35,410
+Hầu hết là những hiện tượng
+bóp méo không gian nhỏ ở khí quyển.
+
+414
+00:31:35,478 --> 00:31:38,708
+Thật ra, tôi tin rằng
+anh cũng đã gặp rồi đấy.
+
+415
+00:31:39,270 --> 00:31:41,270
+Đúng, trên khí quyển.
+
+416
+00:31:42,272 --> 00:31:45,312
+Vụ rơi tàu của tôi
+có gì đó đã va vào thân tàu.
+
+417
+00:31:45,490 --> 00:31:46,700
+Chính xác.
+
+418
+00:31:47,530 --> 00:31:52,552
+Nhưng ngoài những sự bất thường đó
+phát hiện lớn nhất là đây:
+
+419
+00:31:52,620 --> 00:31:54,720
+Ngay cạnh Sao Thổ
+
+420
+00:31:54,790 --> 00:31:56,970
+có một sự xáo trộn
+không gian và thời gian.
+
+421
+00:31:59,000 --> 00:32:02,230
+- Đó là một hố giun sao?
+- Nó xuất hiện từ cách đây 48 năm.
+
+422
+00:32:02,590 --> 00:32:04,510
+Và nó dẫn đến đâu?
+
+423
+00:32:05,050 --> 00:32:06,670
+Một thiên hà khác.
+
+424
+00:32:08,430 --> 00:32:10,800
+Hố giun không phải là một
+hiện tượng tự nhiên bình thường.
+
+425
+00:32:10,840 --> 00:32:12,360
+Ai đó đã đặt nó ở đó.
+
+426
+00:32:13,052 --> 00:32:14,552
+"Họ" sao?
+
+427
+00:32:15,060 --> 00:32:19,250
+Dù cho họ là ai đi nữa
+xem ra họ quan tâm đến chúng ta.
+
+428
+00:32:19,602 --> 00:32:22,282
+Hố giun đó dẫn chúng ta đến
+một ngôi sao khác.
+
+429
+00:32:22,360 --> 00:32:24,380
+Nó xuất hiện ngay khi chúng ta cần.
+
+430
+00:32:24,440 --> 00:32:27,460
+Họ đã giúp ta tiếp cận với nhiều hành tinh
+mà chúng ta không thể tới được.
+
+431
+00:32:27,530 --> 00:32:29,550
+Thực tế là 12 hành tinh
+từ thông tin thăm dò.
+
+432
+00:32:29,612 --> 00:32:31,982
+Các người đã gửi
+máy thăm dò vào đó sao?
+
+433
+00:32:32,160 --> 00:32:35,360
+Chúng tôi đã gửi người vào đó
+từ cách đây 10 năm.
+
+434
+00:32:36,496 --> 00:32:38,164
+Sứ mệnh Lazarus.
+
+435
+00:32:38,498 --> 00:32:39,738
+12 hành tinh triển vọng
+
+436
+00:32:39,875 --> 00:32:42,409
+12 tàu Ranger đã mang theo
+
+437
+00:32:42,669 --> 00:32:45,187
+những con người dũng cảm nhất
+
+438
+00:32:45,255 --> 00:32:47,982
+dẫn đầu bởi tiến sĩ thiên tài Mann.
+
+439
+00:32:48,383 --> 00:32:51,485
+Mỗi tàu thăm dò có đủ nguồn lực
+cho phi hành đoàn trong 2 năm.
+
+440
+00:32:51,553 --> 00:32:53,612
+Nhưng họ có thể dùng
+chế độ ngủ đông để kéo dài thời gian
+
+441
+00:32:53,680 --> 00:32:56,991
+để có thể quan sát những hoạt động
+hữu cơ trong một thập kỷ hoặc hơn nữa.
+
+442
+00:32:57,059 --> 00:33:00,995
+Nhiệm vụ của họ là đánh giá
+hành tinh của mình xem đó triển vọng không
+
+443
+00:33:01,229 --> 00:33:05,750
+sau đó họ sẽ gửi tín hiệu về
+ngủ đông, và chờ đợi để được giải cứu.
+
+444
+00:33:05,817 --> 00:33:07,960
+Nếu hành tinh
+không có triển vọng thì sao?
+
+445
+00:33:08,487 --> 00:33:10,004
+Hy sinh anh dũng.
+
+446
+00:33:10,697 --> 00:33:13,240
+Các người không có nguồn lực
+để đến đủ 12 hành tinh sao?
+
+447
+00:33:13,408 --> 00:33:14,533
+Không.
+
+448
+00:33:15,410 --> 00:33:18,304
+Dữ liệu thoát ra từ hố giun rất thô sơ.
+
+449
+00:33:18,372 --> 00:33:23,557
+Chỉ là những tín hiệu nhị phân đơn giản
+để đánh giá xem hành tinh nào có triển vọng.
+
+450
+00:33:23,585 --> 00:33:25,478
+Và có một hệ thống rất hứa hẹn.
+
+451
+00:33:25,712 --> 00:33:28,255
+Một thôi sao
+có lâu dài được không?
+
+452
+00:33:29,091 --> 00:33:32,026
+Một hệ thống với ba hành tinh thì sao?
+
+453
+00:33:32,344 --> 00:33:33,928
+Cũng lâu dài đấy chứ.
+
+454
+00:33:36,098 --> 00:33:37,223
+Được rồi.
+
+455
+00:33:37,933 --> 00:33:40,267
+Vậy nếu chúng ta tìm được
+một ngôi nhà mới rồi.
+
+456
+00:33:42,938 --> 00:33:46,399
+- Sau đó thì sao?
+- Đó mới là chuyện lâu dài.
+
+457
+00:33:46,733 --> 00:33:49,944
+Có Kế hoạch A và Kế hoạch B.
+
+458
+00:33:50,445 --> 00:33:53,606
+Anh có để ý thấy gì đặc biệt
+trong hầm phóng tàu không?
+
+459
+00:34:05,127 --> 00:34:08,045
+Cả nhà máy này là một máy ly tâm.
+
+460
+00:34:08,380 --> 00:34:10,981
+Một loại xe sao, một trạm không gian?
+
+461
+00:34:11,216 --> 00:34:12,967
+Cả hai, đó là Kế hoạch A.
+
+462
+00:34:13,135 --> 00:34:15,219
+Làm sao để thứ này bay được?
+
+463
+00:34:15,387 --> 00:34:19,156
+Hiện tượng bất thường trọng lực
+đã thay đổi tất cả.
+
+464
+00:34:19,391 --> 00:34:23,728
+Bất ngờ chúng tôi nhận ra
+khai thác trọng lực là có thật.
+
+465
+00:34:24,062 --> 00:34:28,833
+Nên tôi đã bắt đầu nghiên cứu thuyết đó
+và chúng tôi xây dựng trạm này.
+
+466
+00:34:29,109 --> 00:34:31,193
+Nhưng ông vẫn chưa giải xong.
+
+467
+00:34:32,279 --> 00:34:33,921
+Đó là lí do có Kế hoạch B.
+
+468
+00:34:34,322 --> 00:34:39,134
+Vấn đề là trọng lực, làm sao có thể đưa
+một số lượng lớn người đi khỏi hành tinh.
+
+469
+00:34:39,202 --> 00:34:40,494
+Đó là một cách.
+
+470
+00:34:40,829 --> 00:34:43,330
+Kế hoạch B: Bom dân số.
+
+471
+00:34:43,665 --> 00:34:48,419
+5000 quả trứng đông lạnh
+với khối lượng gần 900kg.
+
+472
+00:34:49,129 --> 00:34:50,729
+Làm sao nuôi dưỡng chúng được?
+
+473
+00:34:50,797 --> 00:34:53,400
+Với những công cụ sẳn có trên tàu
+chúng tôi sẽ cho nở trước 10 trứng.
+
+474
+00:34:53,425 --> 00:34:57,303
+Sau đó, nhờ thụ tinh nhân tạo
+số lượng sẽ là cấp số mũ.
+
+475
+00:34:58,013 --> 00:35:01,307
+Trong vòng 30 năm, chúng ta sẽ có
+một thuộc địa hàng trăm người.
+
+476
+00:35:01,475 --> 00:35:04,952
+Vấn đề khó khăn thật sự là
+sự đa dạng trong di truyền.
+
+477
+00:35:05,479 --> 00:35:07,021
+Thứ này sẽ lo việc đó.
+
+478
+00:35:07,189 --> 00:35:09,648
+Nhưng còn những người ở đây thì sao
+các người chỉ...
+
+479
+00:35:10,025 --> 00:35:11,458
+bỏ họ lại vậy thôi sao?
+
+480
+00:35:11,985 --> 00:35:13,235
+Còn con tôi thì sao?
+
+481
+00:35:13,779 --> 00:35:17,114
+Đó là lí do làm Kế hoạch A thì hay hơn.
+
+482
+00:35:19,367 --> 00:35:22,244
+- Ông giải được đến đâu rồi?
+- Sắp rồi.
+
+483
+00:35:22,412 --> 00:35:24,830
+Ông yêu cầu tôi bỏ hết tất cả
+
+484
+00:35:25,874 --> 00:35:27,408
+cho cái "sắp" của ông thôi à.
+
+485
+00:35:27,751 --> 00:35:30,144
+Tôi đang yêu cầu anh hãy tin tôi.
+
+486
+00:35:33,131 --> 00:35:34,799
+Hãy tìm cho chúng tôi
+một ngôi nhà mới.
+
+487
+00:35:35,550 --> 00:35:37,551
+Và khi anh quay lại
+
+488
+00:35:38,136 --> 00:35:40,905
+tôi sẽ giải quyết xong
+vấn đề về trọng lực.
+
+489
+00:35:41,765 --> 00:35:43,649
+Tôi hứa với anh đấy.
+
+490
+00:35:55,987 --> 00:35:57,488
+Đi đi.
+
+491
+00:36:08,166 --> 00:36:09,208
+Murph.
+
+492
+00:36:09,584 --> 00:36:12,586
+Đi đi, nếu bố đi thì đi luôn đi.
+
+493
+00:36:15,382 --> 00:36:18,217
+Thế giới này là không đủ với anh
+phải không hả, Coop?
+
+494
+00:36:19,052 --> 00:36:22,905
+Sao, vì bay ra ngoài đó
+là việc mà tôi sinh ra để làm à?
+
+495
+00:36:23,765 --> 00:36:25,699
+Điều đó làm tôi thích thú lắm sao?
+
+496
+00:36:26,309 --> 00:36:28,969
+Không, đừng làm mọi chuyện
+trở nên sai trái.
+
+497
+00:36:28,937 --> 00:36:30,062
+Có thể đấy.
+
+498
+00:36:30,438 --> 00:36:33,766
+Đừng tin vào những việc làm đúng
+nhưng vì một lí do sai lầm.
+
+499
+00:36:34,317 --> 00:36:36,652
+Lí do, đó mới chính là nền tảng.
+
+500
+00:36:36,820 --> 00:36:39,104
+Và nền tảng này rất có lí.
+
+501
+00:36:42,075 --> 00:36:47,079
+Chúng ta là nông dân, chúng ta ngồi đây
+hàng năm nhìn mưa rơi và nói:
+
+502
+00:36:47,372 --> 00:36:48,822
+"Năm sau vậy."
+
+503
+00:36:49,291 --> 00:36:53,160
+Năm sau cũng không cứu được chúng ta
+kể cả năm kia cũng vậy.
+
+504
+00:36:53,795 --> 00:36:57,923
+Thế giới này là một kho báu Donald
+nhưng nó đã bắt chúng ta ra đi từ lâu rồi.
+
+505
+00:37:02,637 --> 00:37:07,032
+Loài người được sinh ra trên Trái Đất
+không có nghĩa là chúng ta phải chết ở đây.
+
+506
+00:37:09,561 --> 00:37:12,971
+Tom sẽ ổn thôi, nhưng anh phải
+làm lành với Murph đi.
+
+507
+00:37:12,939 --> 00:37:13,981
+Tôi sẽ làm.
+
+508
+00:37:14,941 --> 00:37:18,110
+Đừng có hứa những gì
+mà anh không giữ được đấy.
+
+509
+00:37:28,747 --> 00:37:30,748
+Con phải nói chuyện với bố, Murph.
+
+510
+00:37:33,251 --> 00:37:35,477
+Bố phải giải quyến chuyện này
+trước khi bố đi.
+
+511
+00:37:35,545 --> 00:37:38,722
+Vậy con cứ để mọi chuyện như vầy
+và bắt bố ở lại.
+
+512
+00:37:40,008 --> 00:37:45,380
+Sau khi hai đứa ra đời, mẹ con nói
+một chuyện mà bố không thể hiểu được.
+
+513
+00:37:45,388 --> 00:37:47,014
+Mẹ nói: "Bây giờ
+
+514
+00:37:48,892 --> 00:37:53,595
+chúng ta ở đây, chỉ để 
+ở trong kỷ niệm của bọn trẻ thôi."
+
+515
+00:37:58,526 --> 00:38:01,028
+Bố nghĩ giờ bố đã hiểu rồi.
+
+516
+00:38:04,783 --> 00:38:08,935
+Một khi con trở thành cha mẹ
+con đã trở thành bóng ma của con cái con.
+
+517
+00:38:10,163 --> 00:38:12,431
+Bố nói ma không tồn tại mà.
+
+518
+00:38:18,797 --> 00:38:20,297
+Đúng rồi Murph.
+
+519
+00:38:23,510 --> 00:38:24,843
+Murph, nhìn bố này.
+
+520
+00:38:27,889 --> 00:38:30,591
+Bố không thể trở thành
+bóng ma của con bây giờ được.
+
+521
+00:38:32,185 --> 00:38:34,186
+Bố cần phải tồn tại.
+
+522
+00:38:35,814 --> 00:38:37,731
+Họ đã chọn bố.
+
+523
+00:38:38,441 --> 00:38:42,603
+Murph, họ chọn bố, con cũng thấy mà
+chính con là người đưa bố đến với họ.
+
+524
+00:38:45,031 --> 00:38:47,633
+Đó chính là lí do bố không thể đi.
+
+525
+00:38:50,745 --> 00:38:52,705
+Con đã giải mã được tin nhắn.
+
+526
+00:38:53,123 --> 00:38:56,333
+- Chỉ có một từ, bố biết là gì không?
+- Murph à.
+
+527
+00:38:56,501 --> 00:38:57,835
+"Ở lại."
+
+528
+00:38:58,211 --> 00:39:01,088
+- Nó nói rằng: "ở lại", bố à.
+- Murph.
+
+529
+00:39:02,048 --> 00:39:03,507
+Bố không tin con.
+
+530
+00:39:03,675 --> 00:39:06,568
+Hãy nhìn những quyển sách
+nhìn vào đây, nói nói "ở lại" mà.
+
+531
+00:39:06,636 --> 00:39:09,596
+Tại sao bố không nghe con
+nói nói "ở lại" mà.
+
+532
+00:39:09,931 --> 00:39:11,765
+Không, bố sẽ quay lại.
+
+533
+00:39:11,933 --> 00:39:13,267
+Khi nào chứ?
+
+534
+00:39:26,281 --> 00:39:28,841
+Một cái cho con, một cái cho bố.
+
+535
+00:39:29,117 --> 00:39:32,286
+Khi bố ngủ đông trên kia
+
+536
+00:39:32,620 --> 00:39:35,264
+hay di chuyển gần với tốc độ ánh sáng
+
+537
+00:39:36,166 --> 00:39:38,292
+hay ở gần một hố đen
+
+538
+00:39:38,750 --> 00:39:43,392
+thời gian của bố sẽ thay đổi
+nó sẽ trôi chậm hơn.
+
+539
+00:39:44,880 --> 00:39:46,870
+Khi chúng ta gặp lại nhau
+
+540
+00:39:47,800 --> 00:39:49,420
+chúng ta sẽ so sánh.
+
+541
+00:39:49,390 --> 00:39:52,120
+- Thời gian của chúng ta sẽ khác nhau sao?
+- Đúng vậy.
+
+542
+00:39:53,100 --> 00:39:57,770
+Có thể khi bố trở lại
+có thể tuổi con sẽ bằng tuổi bố đấy.
+
+543
+00:39:58,142 --> 00:40:00,474
+Tưởng tượng thử xem.
+
+544
+00:40:05,030 --> 00:40:06,200
+Ôi, Murph...
+
+545
+00:40:06,360 --> 00:40:09,090
+Bố không biết khi nào bố sẽ về sao?
+
+546
+00:40:10,780 --> 00:40:12,482
+Không biết một chút gì cả.
+
+547
+00:40:15,410 --> 00:40:17,632
+Murph, đừng bắt bố
+phải đi thế này chứ con.
+
+548
+00:40:17,710 --> 00:40:19,210
+Coi nào Murph.
+
+549
+00:40:19,710 --> 00:40:22,042
+Đừng bắt bố phải đi thế này Murph.
+
+550
+00:40:29,635 --> 00:40:30,675
+Này...
+
+551
+00:40:31,220 --> 00:40:32,550
+Bố yêu con.
+
+552
+00:40:32,930 --> 00:40:34,850
+Mãi mãi, con có nghe không?
+
+553
+00:40:35,310 --> 00:40:38,620
+Bố yêu con mãi mãi, và bố sẽ quay lại.
+
+554
+00:40:44,320 --> 00:40:45,750
+Bố sẽ quay lại.
+
+555
+00:41:03,880 --> 00:41:06,050
+- Thế nào?
+- Tốt.
+
+556
+00:41:06,800 --> 00:41:08,260
+Tốt.
+
+557
+00:41:14,720 --> 00:41:15,945
+Bố yêu con, Tom.
+
+558
+00:41:16,390 --> 00:41:18,512
+- Bố đi bình an nhé.
+- Ừ.
+
+559
+00:41:18,682 --> 00:41:21,032
+Con chăm sóc nơi này dùm bố nhé?
+
+560
+00:41:21,102 --> 00:41:22,724
+- Được không?
+- Dạ được.
+
+561
+00:41:27,232 --> 00:41:30,912
+- Con dùng xe của bố khi bố đi được không?
+- Ý là xe của con ấy hả?
+
+562
+00:41:32,112 --> 00:41:33,834
+Bố sẽ bảo họ đem xe về.
+
+563
+00:41:35,870 --> 00:41:37,860
+Coi chừng mấy đứa nhỏ
+dùm tôi nhé Donald.
+
+564
+00:41:50,130 --> 00:41:53,760
+Động cơ chính chuẩn bị khởi động
+10...
+
+565
+00:41:54,430 --> 00:41:56,510
+- Bố ơi!
+- 9...
+
+566
+00:41:56,680 --> 00:41:57,932
+Bố!
+
+567
+00:41:58,560 --> 00:41:59,600
+8...
+
+568
+00:42:00,932 --> 00:42:02,012
+7...
+
+569
+00:42:02,190 --> 00:42:03,442
+Bố ơi!
+
+570
+00:42:03,770 --> 00:42:04,810
+6...
+
+571
+00:42:06,190 --> 00:42:09,110
+5...động cơ chính khởi động
+4...
+
+572
+00:42:10,442 --> 00:42:11,612
+3...
+
+573
+00:42:12,282 --> 00:42:13,404
+2...
+
+574
+00:42:14,320 --> 00:42:16,400
+1
+Khởi động tên lửa đẩy và...
+
+575
+00:42:25,880 --> 00:42:28,542
+Tất cả động cơ đều tốt
+chuẩn bị chạy chương trình.
+
+576
+00:42:32,630 --> 00:42:35,462
+Chuẩn bị tách rời giai đoạn một.
+
+577
+00:42:35,800 --> 00:42:36,840
+Giai đoạn 1.
+
+578
+00:42:42,812 --> 00:42:44,644
+Đã đạt đến Mach 1.
+
+579
+00:42:45,602 --> 00:42:49,312
+Mọi người ổn chứ
+có nhiều nô lệ cho người máy nhỉ?
+
+580
+00:42:51,192 --> 00:42:54,584
+Họ gán cho anh ta tính năng vui tính
+để phù hợp hơn với đơn vị.
+
+581
+00:42:54,820 --> 00:42:56,590
+Anh ta nghĩ anh ta giúp ta thư giãn.
+
+582
+00:42:56,660 --> 00:42:59,652
+Một người máy to lớn biết chọc cười.
+
+583
+00:43:00,330 --> 00:43:01,750
+Ý hay đấy.
+
+584
+00:43:01,910 --> 00:43:04,780
+Tôi có một cái đèn nhỏ
+để anh biết khi nào tôi đang đùa nhé.
+
+585
+00:43:04,790 --> 00:43:05,830
+Có ích đấy.
+
+586
+00:43:06,000 --> 00:43:10,322
+Anh có thể dùng nó để quay lại tàu
+sau khi tôi thổi anh ra bằng khe gió nhé.
+
+587
+00:43:11,002 --> 00:43:14,102
+- Chế độ vui tính bao nhiêu đấy, TARS?
+- 100%
+
+588
+00:43:14,172 --> 00:43:16,262
+Kéo xuống còn 75% đi nhé.
+
+589
+00:43:16,300 --> 00:43:18,130
+Tách giai đoạn 2.
+
+590
+00:43:28,812 --> 00:43:30,982
+Hệ thống được chuyển sang thủ công.
+
+591
+00:43:31,272 --> 00:43:32,692
+Chuyển sang thủ công.
+
+592
+00:43:34,990 --> 00:43:37,160
+Tắt các đầu dò nhiệt 1, 2 và 3.
+
+593
+00:43:37,320 --> 00:43:38,360
+Đã xong.
+
+594
+00:43:43,952 --> 00:43:47,172
+- Nắm quyền điều khiển.
+- Quyền điều khiển đã thuộc về anh.
+
+595
+00:43:50,710 --> 00:43:53,000
+A.D.F. đã xong, hết.
+
+596
+00:43:53,340 --> 00:43:57,012
+Kéo tên lửa đẩy về
+các khoang nhiên liệu 1...2...3.
+
+597
+00:43:57,172 --> 00:43:58,502
+100%
+
+598
+00:43:58,680 --> 00:44:00,518
+Kim thiền thoát xác.
+
+599
+00:44:09,482 --> 00:44:11,414
+Thật khó khi rời bỏ mọi thứ.
+
+600
+00:44:11,690 --> 00:44:14,290
+Mấy đứa nhỏ nhà tôi, cha cô.
+
+601
+00:44:14,820 --> 00:44:17,300
+Chúng ta sẽ phải ở cạnh nhau rất lâu.
+
+602
+00:44:17,360 --> 00:44:20,602
+- Chúng ta nên học cách nói chuyện.
+- Và khi nào thì không nên.
+
+603
+00:44:22,700 --> 00:44:24,240
+Thật lòng thôi.
+
+604
+00:44:24,410 --> 00:44:26,742
+Không cần phải thật lòng đến vậy chứ.
+
+605
+00:44:27,162 --> 00:44:29,682
+Này TARS, thước đo độ trung thực
+của anh là bao nhiêu?
+
+606
+00:44:29,750 --> 00:44:32,522
+- 90%
+- 90% cơ à?
+
+607
+00:44:32,542 --> 00:44:35,750
+Chắc chắn trung thực không phải là
+cách giao tiếp khôn khéo nhất
+
+608
+00:44:35,760 --> 00:44:38,500
+cũng không phải là cách an toàn nhất
+khi giao tiếp với những người đa cảm.
+
+609
+00:44:38,510 --> 00:44:39,970
+Được rồi.
+
+610
+00:44:40,430 --> 00:44:43,160
+Trung thực 90% thôi nhé tiến sĩ Brand.
+
+611
+00:44:46,770 --> 00:44:49,982
+Chúng ta chuẩn bị đến tàu Endurance
+trong vòng 12 phút nữa.
+
+612
+00:45:07,082 --> 00:45:09,082
+Được rồi, tôi sẽ điều khiển.
+
+613
+00:45:12,540 --> 00:45:15,412
+Tiến đến cổng kết nối, 500m.
+
+614
+00:45:28,432 --> 00:45:29,854
+Phần của anh hết đấy Doyle.
+
+615
+00:45:48,120 --> 00:45:50,680
+Từ từ thôi Doyle, từ từ thôi.
+
+616
+00:45:55,750 --> 00:45:57,002
+Tôi thấy tự tin lắm.
+
+617
+00:45:57,170 --> 00:45:58,540
+Đưa chúng tôi về nhà nào.
+
+618
+00:46:06,140 --> 00:46:08,470
+- Khóa.
+- Đã khóa kết nối.
+
+619
+00:46:08,640 --> 00:46:10,572
+- Tốt lắm.
+- Được rồi, đội mũ lên nào.
+
+620
+00:46:10,640 --> 00:46:11,680
+Làm tốt lắm.
+
+621
+00:46:45,132 --> 00:46:46,882
+Cửa không mở.
+
+622
+00:46:47,052 --> 00:46:48,552
+À thôi.
+
+623
+00:47:11,330 --> 00:47:13,040
+Cooper, anh điều khiển đi.
+
+624
+00:47:13,370 --> 00:47:14,870
+Phòng điều khiển đây.
+
+625
+00:47:16,290 --> 00:47:18,920
+Kết nối với mô-đun quay đã bật.
+
+627
+00:47:32,722 --> 00:47:33,892
+Khởi động.
+
+628
+00:47:41,442 --> 00:47:43,942
+- Chuẩn bị quay được chưa?
+- Chờ chút.
+
+629
+00:47:55,373 --> 00:47:57,703
+- Chào CASE.
+- Chào TARS.
+
+630
+00:47:58,670 --> 00:48:00,590
+Được rồi, đã chuẩn bị xong.
+
+631
+00:48:01,042 --> 00:48:02,542
+Được rồi, làm thôi.
+
+633
+00:48:31,700 --> 00:48:33,190
+Tốc độ quay 30%.
+
+634
+00:48:39,920 --> 00:48:41,250
+1G
+
+635
+00:48:42,003 --> 00:48:44,103
+Trọng lực sau đó thế nào rồi?
+
+636
+00:48:44,338 --> 00:48:45,508
+Tốt.
+
+637
+00:48:48,672 --> 00:48:50,462
+Romilly này, anh có sao không?
+
+638
+00:48:50,636 --> 00:48:51,676
+- Ừ.
+- Anh ổn đấy chứ?
+
+639
+00:48:51,846 --> 00:48:53,928
+Ừ, vài phút là hết ấy mà.
+
+640
+00:48:54,348 --> 00:48:57,638
+Tôi nghĩ có một ít thuốc chống say
+trong tủ, để tôi đi lấy.
+
+641
+00:48:57,740 --> 00:48:59,601
+Hoặc có thể để ở giường ngủ đông
+tôi đi lấy nhanh thôi.
+
+642
+00:48:59,602 --> 00:49:01,352
+- Brand này?
+- Sao?
+
+643
+00:49:01,690 --> 00:49:03,524
+Lấy nhiều nhiều chút.
+
+644
+00:49:11,991 --> 00:49:14,863
+Amelia đi bình an con nhé.
+
+645
+00:49:15,200 --> 00:49:18,800
+- Gửi lời chào của bố đến tiến sĩ Mann.
+- Vâng con sẽ gửi.
+
+646
+00:49:18,873 --> 00:49:20,793
+Quỹ đạo bay có vẻ tốt.
+
+647
+00:49:20,958 --> 00:49:24,388
+Theo tính toán chúng ta
+mất 2 năm để đến được Sao Thổ.
+
+648
+00:49:25,046 --> 00:49:26,548
+Nhiều thuốc chống say ghê.
+
+649
+00:49:27,256 --> 00:49:29,716
+Ông để ý dùm
+gia đình tôi với nhé, được không?
+
+650
+00:49:30,259 --> 00:49:33,051
+Chúng tôi sẽ đợi anh trở về.
+
+651
+00:49:33,554 --> 00:49:37,590
+Chắc sẽ già đi một chút, hiểu biết hơn
+nhưng sẽ rất mừng khi đón anh về.
+
+652
+00:49:40,227 --> 00:49:43,559
+Đừng đi vào đêm tối
+bằng những bước chân nhẹ
+
+653
+00:49:44,231 --> 00:49:48,273
+Tuổi già phải bùng cháy
+say cuồng trong lúc cuối ngày
+
+654
+00:49:49,445 --> 00:49:54,405
+Hãy giận dữ, giận dữ
+chống lại ánh sáng đang dần chết
+
+655
+00:49:55,284 --> 00:49:59,076
+Dù những kẻ khôn ngoan đều biết
+đêm tối là lẽ tự nhiên
+
+656
+00:49:59,413 --> 00:50:02,291
+Bởi vì lời nói của họ
+chẳng thể gầm lên thành sấm chớp
+
+657
+00:50:02,708 --> 00:50:06,248
+Đừng đi vào đêm tối
+bằng những bước chân nhẹ
+
+658
+00:50:06,920 --> 00:50:11,252
+Hãy giận dữ, giận dữ
+chống lại ánh sáng đang dần chết.
+
+661
+00:50:35,449 --> 00:50:36,781
+Thuốc này.
+
+662
+00:50:39,540 --> 00:50:40,960
+Thật cô đơn.
+
+663
+00:50:41,452 --> 00:50:43,580
+Chúng ta còn có nhau
+tiến sĩ Mann còn thảm hơn.
+
+664
+00:50:43,580 --> 00:50:44,952
+Không, ý tôi là họ kìa.
+
+666
+00:50:46,420 --> 00:50:49,812
+Đó là một hành tinh hoàn hảo
+chúng ta sẽ không tìm được cái thứ hai đâu.
+
+667
+00:50:50,297 --> 00:50:53,747
+Không, chuyện này đâu giống như
+là việc đổi căn hộ.
+
+668
+00:50:54,677 --> 00:50:56,847
+Loài người đang chuẩn bị
+
+669
+00:50:57,346 --> 00:50:58,386
+trôi dạt
+
+670
+00:50:58,556 --> 00:51:02,056
+hy vọng tìm được một mỏm đá
+để bấu víu và tìm lại hơi thở.
+
+671
+00:51:02,643 --> 00:51:04,473
+Chúng ta cần tìm ra mỏm đá đó.
+
+672
+00:51:04,812 --> 00:51:07,680
+Và 3 hành tinh triển vọng nhất 
+đều có khả năng rất cao
+
+673
+00:51:07,690 --> 00:51:09,562
+có thể cung cấp sự sống.
+
+674
+00:51:10,070 --> 00:51:12,532
+Hành tinh của Laura Miller là đầu tiên.
+
+675
+00:51:12,692 --> 00:51:14,814
+Laura đã bắt đầu một dự án sinh học.
+
+676
+00:51:19,827 --> 00:51:22,997
+- Wolf Edmunds đang ở đây.
+- Kể tôi nghe về Edmunds đi.
+
+677
+00:51:23,831 --> 00:51:26,581
+Wolf là một nhà vật lý nguyên tử.
+
+678
+00:51:28,878 --> 00:51:31,208
+Không ai có gia đình sao?
+
+679
+00:51:32,256 --> 00:51:35,128
+Không, không ràng buộc
+bố tôi yêu cầu điều đó.
+
+680
+00:51:35,301 --> 00:51:39,010
+Họ luôn biết trước khả năng
+họ sẽ không bao giờ nhìn thấy con người nữa.
+
+681
+00:51:39,013 --> 00:51:41,075
+Tôi đang hy vọng chúng ta
+có thể làm một trong số họ phải bất ngờ.
+
+682
+00:51:41,140 --> 00:51:43,060
+- Còn Mann thì sao?
+- Tiến sĩ Mann hả?
+
+683
+00:51:43,225 --> 00:51:45,145
+Anh ấy tuyệt vời lắm
+giỏi nhất trong số chúng tôi.
+
+684
+00:51:45,311 --> 00:51:49,850
+Chính anh ấy đã động viên 11 người chúng tôi
+tham gia cuộc hành trình cô đơn nhất lịch sử này.
+
+685
+00:51:49,857 --> 00:51:51,537
+Những nhà khoa học, nhà thám hiểm.
+
+686
+00:51:51,610 --> 00:51:55,890
+Tôi thích thế, anh biết đấy
+ngoài đó có biết bao điều kỳ lạ.
+
+687
+00:51:56,197 --> 00:51:57,617
+Chết chóc nhưng
+
+688
+00:51:59,366 --> 00:52:00,696
+không xấu xa.
+
+689
+00:52:00,993 --> 00:52:02,943
+Cô không tin tự nhiên có thể xấu xa sao?
+
+690
+00:52:03,120 --> 00:52:05,790
+Không, có thể lạ lùng, đáng sợ, nhưng...
+
+691
+00:52:06,580 --> 00:52:08,580
+Không, không xấu xa.
+
+692
+00:52:09,832 --> 00:52:13,142
+Con sư tử có xấu xa không
+khi nó xé xác con linh dương?
+
+693
+00:52:13,545 --> 00:52:15,545
+Chỉ là bản năng tự nhiên thôi nhỉ.
+
+694
+00:52:16,090 --> 00:52:17,130
+Ừ.
+
+695
+00:52:17,550 --> 00:52:19,782
+Đội này chính là những đại diện
+ưu tú nhất của nhân loại.
+
+696
+00:52:19,802 --> 00:52:20,964
+Kể cả tôi sao?
+
+697
+00:52:21,140 --> 00:52:23,240
+Tôi với anh thỏa thuận là 90% rồi mà.
+
+698
+00:52:23,305 --> 00:52:24,385
+Đúng rồi.
+
+699
+00:52:24,809 --> 00:52:27,181
+- Đừng thức khuya quá.
+- Tôi vào ngay thôi.
+
+700
+00:52:27,353 --> 00:52:31,395
+Nhớ này Coop
+anh đang phí phạm hơi thở đấy.
+
+701
+00:52:38,072 --> 00:52:41,242
+Này TARS, nói lại quỹ đạo lần nữa nào.
+
+702
+00:52:41,575 --> 00:52:43,245
+8 tháng đến Sao Hỏa.
+
+703
+00:52:43,744 --> 00:52:46,746
+Bay ngược để văng khỏi quỹ đạo
+sau đó là 14 tháng để đến Sao Thổ.
+
+704
+00:52:46,747 --> 00:52:48,167
+Không có gì thay đổi.
+
+705
+00:52:48,332 --> 00:52:50,412
+Để tôi hỏi anh một chuyện.
+
+706
+00:52:52,670 --> 00:52:56,432
+- Giữa tiến sĩ Brand và Edmunds...
+- Sao anh phải thì thầm, họ đâu có nghe được nữa.
+
+707
+00:52:57,591 --> 00:53:00,691
+Tiến sĩ Brand và Edmunds
+họ có thân nhau không?
+
+708
+00:53:00,761 --> 00:53:02,181
+Tôi đâu biết.
+
+709
+00:53:02,346 --> 00:53:05,446
+Là 90% "không biết"
+hay 10% "không biết" vậy?
+
+710
+00:53:05,516 --> 00:53:08,646
+Tôi cũng có thiết lập
+thận trọng mà Cooper.
+
+711
+00:53:10,104 --> 00:53:12,274
+Nhưng đó đâu phải là làm ngơ, Slick.
+
+712
+00:53:24,618 --> 00:53:25,868
+Chào mấy đứa.
+
+713
+00:53:26,287 --> 00:53:29,369
+Bố chuẩn bị phải ngủ một giấc dài.
+
+714
+00:53:29,707 --> 00:53:32,335
+Nên bố muốn nói
+với mấy đứa vài chuyện.
+
+716
+00:53:34,169 --> 00:53:37,879
+Trái Đất nhìn từ trên này tuyệt lắm.
+
+717
+00:53:38,422 --> 00:53:41,254
+Không thấy một chút bụi nào cả.
+
+718
+00:53:41,427 --> 00:53:45,557
+Bố thật sự hy vọng hai đứa sẽ ổn.
+
+719
+00:53:45,892 --> 00:53:50,142
+Bố biết hai đứa sẽ nhận được tin
+giáo sư Brand sẽ gửi cho mấy đứa.
+
+720
+00:53:50,682 --> 00:53:52,722
+Bố biết bố rất yêu ai đứa.
+
+721
+00:53:54,150 --> 00:53:56,482
+- Bố về đấy à?
+- Ông không nghĩ vậy đâu Murph.
+
+722
+00:54:03,365 --> 00:54:05,035
+Chắc ông là Donald.
+
+723
+00:54:07,244 --> 00:54:08,414
+Chào cháu Murph.
+
+724
+00:54:09,163 --> 00:54:11,163
+Sao ông lại ở trong xe của bố cháu?
+
+725
+00:54:11,792 --> 00:54:13,962
+Bố cháu muốn ta gửi chiếc xe về
+cho anh trai của cháu.
+
+726
+00:54:14,712 --> 00:54:16,882
+Bố cháu có gửi một tin nhắn.
+
+727
+00:54:19,965 --> 00:54:22,165
+Con bé rất buồn vì bố nó đi.
+
+728
+00:54:22,134 --> 00:54:26,214
+Nếu ông có ghi lại lời nhắn nào
+tôi có thể gửi nó lên cho Cooper.
+
+729
+00:54:27,302 --> 00:54:29,972
+Murph thông minh lắm.
+
+730
+00:54:30,972 --> 00:54:33,512
+Có thể tôi nên châm ngòi cho nó.
+
+731
+00:54:33,690 --> 00:54:36,272
+Nó đã làm đám giáo viên
+trở thành trò cười rồi.
+
+732
+00:54:36,442 --> 00:54:39,274
+Nên có thể nó nên đi theo 
+và biến ông thành trò cười luôn.
+
+733
+00:54:40,360 --> 00:54:43,192
+- Giờ họ đang ở đâu?
+- Bay đến Sao Hỏa.
+
+734
+00:54:43,902 --> 00:54:48,002
+Lần tiếp theo ông nghe tin từ Cooper
+họ chắc đã đến được Sao Thổ rồi.
+
+735
+00:55:27,862 --> 00:55:29,584
+Con tiếp tục học ở trường
+
+736
+00:55:29,740 --> 00:55:32,910
+thầy hiệu trưởng cứ bắt con phải 
+học lại môn Bệnh Lý Thực Vật, chán chết.
+
+737
+00:55:33,412 --> 00:55:36,924
+Nhưng thầy cô nói con có thể bắt đầu
+học Nông Nghiệp Hiện Đại sớm hơn 1 năm.
+
+738
+00:55:38,420 --> 00:55:42,292
+Được rồi, con phải đi rồi bố
+bố trên đó bình an nhé.
+
+739
+00:55:46,340 --> 00:55:47,922
+Xin lỗi Coop.
+
+740
+00:55:48,092 --> 00:55:53,032
+Ta bảo Murph nên ra chào một tiếng
+nhưng nó cứng đầu hệt như cha nó vậy.
+
+741
+00:55:53,352 --> 00:55:55,182
+Để lần sau ta thử lại.
+
+742
+00:56:10,202 --> 00:56:11,784
+Anh không sao chứ Rom?
+
+743
+00:56:14,120 --> 00:56:15,952
+Mấy thứ này làm tôi sợ Cooper.
+
+744
+00:56:16,120 --> 00:56:17,790
+Mấy thứ này.
+
+745
+00:56:18,292 --> 00:56:21,267
+Chỉ có một vài milimét tường nhôm
+chỉ có vậy, sau đó chẳng còn gì nữa
+
+746
+00:56:21,336 --> 00:56:25,496
+ở ngoài kia hàng trăm dặm
+có thể giết chúng ta trong vài giây.
+
+747
+00:56:26,216 --> 00:56:28,136
+Anh có biết rằng có một vài
+
+748
+00:56:28,302 --> 00:56:32,134
+vận động viên chèo thuyền giỏi nhất
+đều không biết bơi không?
+
+749
+00:56:32,723 --> 00:56:35,893
+Họ không biết bơi, nên nếu như
+thuyền có lật, thì tiêu luôn.
+
+750
+00:56:37,644 --> 00:56:39,606
+Chúng ta là những nhà thám hiểm Rom.
+
+751
+00:56:41,142 --> 00:56:42,852
+Đây là thuyền của chúng ta.
+
+752
+00:56:43,022 --> 00:56:44,144
+Đây.
+
+753
+00:57:11,260 --> 00:57:13,010
+Cái này là từ máy thăm dò sao?
+
+754
+00:57:13,182 --> 00:57:15,222
+Nó đã bay xung quanh hố giun.
+
+755
+00:57:15,722 --> 00:57:18,764
+Đây là cái hố giun
+và bất cứ khi nào chúng ta ở gần nó
+
+756
+00:57:18,932 --> 00:57:22,444
+chúng ta sẽ thấy được những hình ảnh
+của một thiên hà nào đó ở phía bên kia.
+
+757
+00:57:22,480 --> 00:57:24,602
+Vậy à, giống như xoay
+một cái kính viễn vọng sao?
+
+758
+00:57:24,772 --> 00:57:25,852
+Chính xác.
+
+759
+00:57:26,022 --> 00:57:30,524
+Vậy là chúng ta biết rằng
+chúng ta sẽ tìm thấy gì ở phía bên kia?
+
+760
+00:57:31,612 --> 00:57:32,944
+Theo định hướng là thế.
+
+761
+00:57:34,410 --> 00:57:38,362
+Các anh, chúng ta sẽ tiếp cận với hố giun
+trong vòng 3 tiếng nữa.
+
+762
+00:57:44,545 --> 00:57:45,585
+Này Coop?
+
+763
+00:57:46,460 --> 00:57:48,210
+Chúng ta dừng quay được không?
+
+764
+00:57:48,380 --> 00:57:49,460
+Sao vậy?
+
+765
+00:57:49,630 --> 00:57:51,962
+Vì chúng ta ở đủ gần
+để thấy nó rồi mà?
+
+766
+00:57:53,804 --> 00:57:54,926
+Được rồi.
+
+767
+00:57:55,097 --> 00:57:56,177
+Cảm ơn.
+
+768
+00:58:01,937 --> 00:58:04,060
+Đây, chính là nó
+nó chính là cái hố giun.
+
+769
+00:58:04,062 --> 00:58:05,952
+Nói thôi, đừng có phun Rom.
+
+770
+00:58:06,230 --> 00:58:07,520
+Nó là một khối cầu?
+
+771
+00:58:07,690 --> 00:58:11,850
+Chứ sao, anh nghĩ là...
+anh nghĩ nó giống như một cái lỗ thôi hả?
+
+772
+00:58:12,865 --> 00:58:15,947
+Không, chỉ là mấy cái hình minh họa
+mà tôi từng thấy thì nó...
+
+773
+00:58:16,493 --> 00:58:19,775
+Trời hình minh họa, họ chỉ cố để
+diễn tả cách nó hoạt động thôi.
+
+774
+00:58:20,289 --> 00:58:24,221
+Họ nói nếu muốn đi từ đây tới đây.
+
+775
+00:58:24,459 --> 00:58:26,999
+Nhưng nó quá xa, phải không?
+
+776
+00:58:27,170 --> 00:58:32,162
+Hố giun sẽ bẻ cong không gian như thế này
+và anh có thể đi đường tắt
+
+777
+00:58:32,301 --> 00:58:33,883
+một chiều không gian cao cấp hơn.
+
+778
+00:58:34,052 --> 00:58:35,512
+Được rồi, vậy...
+
+779
+00:58:35,846 --> 00:58:39,766
+Để thể hiện nó, họ đã biến một hình 3 chiều
+thành một hình 2 chiều
+
+780
+00:58:39,933 --> 00:58:43,893
+nên làm cho cái hố giun
+biến thành một hình 2 chiều, một đường tròn.
+
+781
+00:58:44,062 --> 00:58:46,512
+Một đường tròn
+trong không gian 3 chiều là gì?
+
+782
+00:58:47,524 --> 00:58:49,024
+- Một hình cầu.
+- Chính xác.
+
+783
+00:58:49,443 --> 00:58:50,945
+Một khối cầu rỗng.
+
+784
+00:58:51,486 --> 00:58:54,518
+Nhưng ai đã đặt nó ở đó
+chúng ta phải cảm ơn ai đây?
+
+785
+00:58:54,740 --> 00:58:59,412
+Tôi sẽ không cảm ơn ai trước khi
+chúng ta quay về lành lặn đâu Rom.
+
+786
+00:59:06,627 --> 00:59:08,047
+Có chiêu trò gì không Doyle?
+
+787
+00:59:09,380 --> 00:59:11,050
+Ai biết được.
+
+788
+00:59:18,180 --> 00:59:19,950
+Họ làm ra nó mà, phải không?
+
+789
+00:59:21,892 --> 00:59:23,762
+Ít ra thì một vài trong số họ.
+
+790
+00:59:55,509 --> 00:59:58,979
+Mọi người chuẩn bị lời chào
+tạm biệt cho hệ mặt trời chưa?
+
+791
+00:59:59,554 --> 01:00:01,654
+Cho cả thiên hà này luôn đấy.
+
+792
+01:00:03,475 --> 01:00:04,515
+Đi thôi.
+
+793
+01:00:37,134 --> 01:00:40,803
+Hệ thổng điều khiển không hoạt động
+ở trong này, chúng ta phải bay đại thôi.
+
+794
+01:00:40,804 --> 01:00:45,526
+Không gian này vượt ngoài thế giới ba chiều
+chúng ta chỉ có thể quan sát và ghi nhận thôi.
+
+795
+01:00:56,403 --> 01:00:57,443
+Cái gì thế?
+
+796
+01:00:59,823 --> 01:01:01,653
+Tôi nghĩ là "họ" đấy.
+
+797
+01:01:01,992 --> 01:01:03,822
+Biến dạng không gian thời gian.
+
+798
+01:01:05,912 --> 01:01:07,092
+Đừng, đừng có chạm vào!
+
+799
+01:01:35,025 --> 01:01:36,277
+Chuyện đó là sao?
+
+800
+01:01:39,280 --> 01:01:40,780
+Cái bắt tay đầu tiên.
+
+801
+01:01:42,450 --> 01:01:43,490
+Chúng ta...
+
+802
+01:01:45,120 --> 01:01:46,452
+Chúng ta đến rồi.
+
+803
+01:02:06,808 --> 01:02:09,158
+Chúng ta đã nhận được
+những tín hiệu đã mất.
+
+804
+01:02:09,222 --> 01:02:12,094
+- Bằng cách nào?
+- Bộ tín hiệu đã bắt được chúng.
+
+805
+01:02:12,272 --> 01:02:15,814
+Hàng mấy năm tín hiệu thô
+không có gì bất ngờ.
+
+806
+01:02:16,733 --> 01:02:20,563
+Tín hiệu của Miller vẫn tốt
+của tiến sĩ Mann cũng vậy.
+
+807
+01:02:20,737 --> 01:02:22,857
+Tín hiệu của Edmunds
+biến mất 3 năm trước.
+
+808
+01:02:23,031 --> 01:02:24,407
+Hệ thống truyền tín hiệu bị lỗi sao?
+
+809
+01:02:24,408 --> 01:02:27,408
+Có thể, anh ta đã gửi tín hiệu tốt
+trước khi mất liên lạc hoàn toàn.
+
+810
+01:02:27,577 --> 01:02:29,339
+Nhưng của Miller vẫn tốt phải không?
+
+811
+01:02:29,496 --> 01:02:31,786
+Vì tín hiệu đến rất nhanh.
+
+812
+01:02:32,249 --> 01:02:34,249
+Nhưng có một khó khăn.
+
+813
+01:02:34,668 --> 01:02:37,670
+Hành tinh đó nằm gần Gargantua
+hơn chúng ta nghĩ.
+
+814
+01:02:37,840 --> 01:02:40,510
+- Gargantua?
+- Đó là tên của cái hố đen.
+
+815
+01:02:40,670 --> 01:02:42,960
+Hành tinh của Miller và tiến sĩ Mann
+đều quay quanh nó.
+
+816
+01:02:43,132 --> 01:02:46,511
+- Hành tinh của Miller ở ngay ngoài rìa sao?
+- Như một trái bóng trên miệng rổ.
+
+817
+01:02:46,512 --> 01:02:48,612
+Đáp xuống đó rất nguy hiểm.
+
+818
+01:02:48,682 --> 01:02:52,032
+Và cái hố đen lớn như vậy
+thì lực hút sẽ rất mạnh.
+
+819
+01:02:54,521 --> 01:02:57,521
+Xem này, tôi có thể bay vòng qua
+ngôi sao đó để làm giảm lực hút.
+
+820
+01:02:57,691 --> 01:02:59,563
+Không, không phải thế, là thời gian.
+
+821
+01:02:59,734 --> 01:03:04,436
+Lực hút trên hành tinh đó sẽ làm
+chậm đồng hồ của chúng ta so với Trái Đất.
+
+822
+01:03:04,865 --> 01:03:06,027
+Chậm đến mức nào?
+
+823
+01:03:06,199 --> 01:03:09,741
+Cứ mỗi giờ trên hành tinh đó
+
+824
+01:03:10,620 --> 01:03:12,988
+sẽ bằng 7 năm ở Trái Đất.
+
+825
+01:03:13,665 --> 01:03:14,705
+Lạy Chúa.
+
+826
+01:03:15,041 --> 01:03:16,811
+Đó là thuyết tương đối đấy.
+
+827
+01:03:18,128 --> 01:03:20,590
+Được rồi, ta không thể cứ
+bay xuống đó mà không...
+
+829
+01:03:20,755 --> 01:03:22,627
+Cooper, chúng ta có một nhiệm vụ.
+
+830
+01:03:22,799 --> 01:03:25,551
+Đúng Doyle, chúng ta có một nhiệm vụ
+và nhiệm vụ của Kế hoạch A là
+
+831
+01:03:25,552 --> 01:03:28,880
+tìm được một hành tinh có thể ở được
+cho những người đang sống trên Trái Đất.
+
+832
+01:03:28,889 --> 01:03:31,821
+Anh không thể cứ nghĩ về gia đình mình
+giờ anh phải nghĩ lớn hơn nữa.
+
+833
+01:03:31,892 --> 01:03:35,203
+Tôi đang nghĩ về gia đình tôi
+và hàng triệu gia đình khác nữa, được chứ?
+
+834
+01:03:35,270 --> 01:03:39,820
+Kế hoạch A không thể thành công nếu
+người ở Trái Đất chết hết trước khi ta về.
+
+835
+01:03:40,817 --> 01:03:42,487
+Đúng.
+
+836
+01:03:42,820 --> 01:03:44,490
+Đó là lí do có Kế hoạch B.
+
+837
+01:03:46,402 --> 01:03:48,002
+Được rồi, Cooper đúng đấy.
+
+838
+01:03:48,070 --> 01:03:52,410
+Chúng ta phải nghĩ thời gian cũng như
+oxy và thức ăn, xuống đó sẽ hao tổn nó. 
+
+839
+01:03:54,290 --> 01:03:55,460
+Được rồi, xem này.
+
+840
+01:03:56,750 --> 01:04:00,370
+Dữ liệu của tiến sĩ Mann rất triển vọng
+nhưng bay đến đó sẽ mất đến vài tháng.
+
+841
+01:04:00,378 --> 01:04:02,690
+Hành tinh của Edmunds còn xa hơn.
+
+842
+01:04:02,756 --> 01:04:07,028
+Dữ liệu của Miller thì không nhiều
+nhưng lại triễn vọng hơn, có nước, hữu cơ...
+
+843
+01:04:07,093 --> 01:04:09,420
+- Không dễ tìm được vậy đâu.
+- Đúng.
+
+844
+01:04:09,429 --> 01:04:11,921
+Và thử nghĩ về nguồn lực
+tính cả thời gian
+
+845
+01:04:11,932 --> 01:04:14,432
+mà chúng ta sẽ tiêu tốn
+để cố quay lại đây.
+
+846
+01:04:15,560 --> 01:04:17,350
+- Romilly này.
+- Sao?
+
+847
+01:04:17,521 --> 01:04:21,453
+Chúng ta cần ở xa Miller bao nhiêu
+để tránh chênh lệch thời gian?
+
+848
+01:04:21,522 --> 01:04:23,192
+Chỉ cần bay về đỉnh quỹ đạo.
+
+849
+01:04:23,360 --> 01:04:26,422
+Được rồi, đó là chỗ này
+ngay bên ngoài hành tinh của Miller.
+
+850
+01:04:26,488 --> 01:04:28,278
+- Đúng.
+- Được rồi.
+
+851
+01:04:29,199 --> 01:04:32,089
+Đây là Gargantua
+đây là hành tinh của Miller.
+
+852
+01:04:32,162 --> 01:04:35,490
+Thay vì đưa Endurance vào quỹ đạo
+của hành tinh của Miller
+
+853
+01:04:35,500 --> 01:04:38,475
+tuy tiết kiệm nhiên liệu
+nhưng sẽ mất rất nhiều thời gian.
+
+854
+01:04:38,542 --> 01:04:42,784
+Sao ta không vào quỹ đạo của Gargantua
+song song với hành tinh của Miller
+
+855
+01:04:42,792 --> 01:04:45,292
+phía bên ngoài của
+sự chênh lệch thời gian, như ở đây?
+
+856
+01:04:45,465 --> 01:04:48,357
+Sau đó dùng tàu Ranger bay xuống
+đón Miller, lấy mẫu vật.
+
+857
+01:04:48,426 --> 01:04:51,238
+Rồi quay về, phân tích, kết luận
+bay xuống rồi lại bay lên.
+
+858
+01:04:51,304 --> 01:04:53,800
+Hơi mất nhiên liệu một chút
+nhưng sẽ tiết kiệm rất nhiều thời gian.
+
+859
+01:04:53,805 --> 01:04:55,637
+- Được đấy.
+- Hay lắm.
+
+860
+01:04:55,809 --> 01:04:58,431
+Không có thời gian bay nhảy
+hay tán dóc dưới đó đâu nhé.
+
+861
+01:04:58,436 --> 01:05:01,228
+TARS anh chắn chắn nên ở lại đây.
+
+862
+01:05:01,398 --> 01:05:03,748
+CASE, anh đi với tôi
+những người khác có thể ở lại.
+
+863
+01:05:03,817 --> 01:05:07,570
+Nếu chúng ta phải mất vài năm
+tôi sẽ dùng thời gian đó nghiên cứu trọng lực.
+
+864
+01:05:07,571 --> 01:05:10,690
+Quan sát hố đen
+là một kho báu với giáo sư Brand.
+
+865
+01:05:10,699 --> 01:05:12,530
+TARS, phân tích quỷ đạo của Gargantua.
+
+866
+01:05:12,534 --> 01:05:17,450
+Tính toán tiết kiệm nhiên liệu tên lửa đẩy
+nhưng vẫn phải nằm gần hành tinh của Miller.
+
+867
+01:05:17,455 --> 01:05:19,997
+- Rõ chưa?
+- Tôi sẽ không bỏ cô lại đâu
+
+868
+01:05:20,166 --> 01:05:21,206
+tiến sĩ Brand à.
+
+869
+01:05:25,880 --> 01:05:27,502
+- Sẳn sàng chưa CASE?
+- Rồi.
+
+870
+01:05:28,466 --> 01:05:31,966
+- Anh ít nói nhỉ?
+- TARS nói luôn phần tôi rồi.
+
+871
+01:05:33,179 --> 01:05:34,219
+Tách ra.
+
+872
+01:05:41,521 --> 01:05:44,483
+- Romilly, thấy được lực này không?
+- Không thể tin được.
+
+873
+01:05:47,694 --> 01:05:49,816
+Một trái tim của bóng tối.
+
+874
+01:05:53,992 --> 01:05:56,860
+Nếu chúng ta có thể thấy được
+ngôi sao bị phá hủy bên trong
+
+875
+01:05:56,870 --> 01:05:59,920
+và trạng thái của nó
+chúng ta sẽ giải được bài toán trọng lực.
+
+876
+01:06:00,040 --> 01:06:03,432
+- Chúng ta không làm được sao?
+- Không gì có thể thoát ra khỏi hố đen.
+
+877
+01:06:03,501 --> 01:06:04,833
+Thậm chí cả ánh sáng.
+
+878
+01:06:05,003 --> 01:06:08,803
+- Câu trả lời ở ngay đó, chỉ không thể thấy được.
+- Hành tinh của Miller kia rồi.
+
+879
+01:06:11,176 --> 01:06:12,106
+Tạm biệt tàu Ranger.
+
+880
+01:06:25,312 --> 01:06:27,602
+Bay vào khí quyển như vầy là nhanh quá.
+
+881
+01:06:27,776 --> 01:06:30,026
+- Dùng tên lửa đẩy để bay chậm lại nhé?
+- Không.
+
+882
+01:06:30,487 --> 01:06:33,980
+Tôi sẽ nhờ động lực học từ tàu Ranger
+để tiết kiệm chút nhiên liệu.
+
+883
+01:06:33,990 --> 01:06:35,200
+Dùng không khí để dừng lại sao?
+
+884
+01:06:35,367 --> 01:06:39,057
+- Chúng ta muốn xuống thật nhanh mà, nhỉ?
+- Chúng tôi muốn xuống toàn thây thì có.
+
+885
+01:06:39,079 --> 01:06:42,079
+- Giữ chặt nhé.
+- Brand, Doyle, chuẩn bị đi.
+
+886
+01:06:57,930 --> 01:07:00,590
+- Chúng ta nên bay chậm lại.
+- Không được làm gì hết.
+
+887
+01:07:00,600 --> 01:07:04,032
+Lần duy nhất tôi bị rơi tàu là khi
+tôi chậm lại không đúng lúc.
+
+888
+01:07:04,104 --> 01:07:07,036
+- Một chút thận trọng...
+- Có thể giết chết anh, như chạy xe ẩu vậy.
+
+889
+01:07:07,107 --> 01:07:09,377
+- Cooper, quá nhanh rồi.
+- Tôi lo được.
+
+890
+01:07:14,114 --> 01:07:18,314
+- Tôi tắt bộ báo động nhé?
+- Không, tôi cần cảm nhận luồng khí.
+
+891
+01:07:22,122 --> 01:07:23,284
+Đi thôi.
+
+892
+01:07:26,584 --> 01:07:27,874
+Toàn là nước.
+
+893
+01:07:29,379 --> 01:07:30,881
+Tín hiệu của sự sống.
+
+894
+01:07:31,339 --> 01:07:32,759
+1200m
+
+895
+01:07:32,924 --> 01:07:34,964
+- Có định vị được tín hiệu không?
+- Đã định vị.
+
+896
+01:07:35,135 --> 01:07:37,757
+- Anh điều khiển được không?
+- Cần phải giảm tốc độ lại.
+
+897
+01:07:37,929 --> 01:07:40,751
+Tôi sẽ xoay để hạ xuống
+mọi người giữ chặt nhé.
+
+898
+01:07:42,976 --> 01:07:44,016
+700m
+
+899
+01:07:46,146 --> 01:07:48,246
+Đợi lệnh tôi CASE, đợi lệnh tôi.
+
+900
+01:07:51,651 --> 01:07:53,151
+500m
+
+901
+01:08:02,620 --> 01:08:03,660
+Đẩy!
+
+902
+01:08:17,218 --> 01:08:18,398
+Hạ cánh êm ái quá nhỉ.
+
+903
+01:08:18,470 --> 01:08:19,550
+Không.
+
+904
+01:08:20,180 --> 01:08:22,460
+Nhưng rất hiệu quả.
+
+905
+01:08:24,726 --> 01:08:26,936
+Còn đợi gì nữa, đi thôi.
+
+906
+01:08:27,103 --> 01:08:29,023
+Nhanh lên nhanh lên.
+
+907
+01:08:29,439 --> 01:08:32,689
+1 giờ bằng 7 năm đấy
+làm cho đáng nhé.
+
+908
+01:08:58,800 --> 01:09:00,052
+Hướng này.
+
+909
+01:09:02,890 --> 01:09:04,640
+Khoảng 200m.
+
+910
+01:09:14,152 --> 01:09:15,772
+Lực hút mạnh quá.
+
+911
+01:09:16,736 --> 01:09:18,858
+Hay do anh bị
+trôi trong không gian lâu quá?
+
+912
+01:09:19,032 --> 01:09:21,072
+130% lực hút Trái Đất.
+
+913
+01:09:21,402 --> 01:09:23,402
+Coi nào coi nào...
+
+914
+01:09:26,035 --> 01:09:28,867
+- Ở đây chẳng có gì cả.
+- Phải ở ngay đây chứ.
+
+915
+01:09:30,795 --> 01:09:33,795
+Nếu tín hiệu phát ra từ đây thì...
+
+916
+01:09:43,430 --> 01:09:44,598
+Bộ định vị.
+
+917
+01:09:52,732 --> 01:09:53,772
+Những mảnh vỡ.
+
+918
+01:09:54,442 --> 01:09:55,612
+Đống còn lại đâu?
+
+919
+01:09:56,109 --> 01:09:57,611
+Về phía những ngọn núi.
+
+920
+01:10:01,450 --> 01:10:03,282
+Chúng không phải là núi.
+
+921
+01:10:04,951 --> 01:10:06,283
+Chúng là những cơn sóng.
+
+922
+01:10:11,620 --> 01:10:14,290
+Chết tiệt, chết tiệt, chết tiệt.
+
+923
+01:10:14,794 --> 01:10:16,794
+Con sóng đó đã đi qua chúng ta rồi.
+
+924
+01:10:23,303 --> 01:10:24,973
+Chúng ta cần bộ thu tín hiệu đó.
+
+925
+01:10:35,148 --> 01:10:37,498
+Brand, Doyle, quay về tàu Ranger ngay.
+
+926
+01:10:37,567 --> 01:10:40,942
+Chúng ta sẽ không đi mà không có dữ liệu.
+
+927
+01:10:41,112 --> 01:10:42,442
+Quay về tàu ngay.
+
+928
+01:10:42,614 --> 01:10:44,324
+Chúng ta không có thời gian.
+
+929
+01:10:44,490 --> 01:10:47,352
+Cơn sóng thứ hai đang đến
+chúng ta đang ở giữa hai cơn sóng.
+
+930
+01:10:48,244 --> 01:10:49,664
+Không, tôi tìm được rồi.
+
+931
+01:10:49,829 --> 01:10:51,829
+Quay về tàu Ranger ngay.
+
+932
+01:10:56,836 --> 01:10:58,876
+Brand, quay về đây ngay!
+
+933
+01:11:00,840 --> 01:11:03,450
+Không được rồi Cooper, đi đi
+tôi không về kịp rồi.
+
+934
+01:11:03,468 --> 01:11:05,840
+- Đi đi.
+- CASE, đưa cô ấy về đây.
+
+935
+01:11:10,640 --> 01:11:12,640
+- Đi đi mà!
+- Đứng dậy mau Brand.
+
+936
+01:11:13,561 --> 01:11:15,061
+Nhanh lên, nhanh lên.
+
+937
+01:11:16,648 --> 01:11:19,580
+- Tôi không về kịp đâu.
+- Có, cô sẽ về kịp.
+
+938
+01:11:26,324 --> 01:11:28,814
+Nhanh lên CASE, giúp cô ấy
+quay về nhanh Doyle.
+
+939
+01:11:31,621 --> 01:11:32,701
+Nhanh lên.
+
+940
+01:11:35,458 --> 01:11:36,878
+Vào trong đi.
+
+941
+01:11:41,422 --> 01:11:42,922
+Nhanh lên, nhanh lên.
+
+942
+01:11:48,471 --> 01:11:49,551
+Chết tiệt.
+
+943
+01:11:50,056 --> 01:11:51,886
+Đóng cửa tàu thủ công.
+
+944
+01:11:55,395 --> 01:11:56,557
+Cooper đợi đã!
+
+945
+01:12:03,903 --> 01:12:07,573
+Động cơ đã bị ngập nước
+tôi phải tắt máy.
+
+946
+01:12:41,024 --> 01:12:42,354
+Chết tiệt.
+
+947
+01:12:46,779 --> 01:12:48,109
+Bám chặt vào!
+
+948
+01:13:19,353 --> 01:13:20,603
+CASE, có chuyện gì vậy?
+
+949
+01:13:20,772 --> 01:13:23,192
+Bị vô nước quá nhiều
+phải đợi nó khô đã.
+
+950
+01:13:24,317 --> 01:13:25,527
+Chết tiệt!
+
+951
+01:13:25,693 --> 01:13:30,365
+- Tôi bảo anh cứ mặc tôi, sao anh không đi?
+- Còn tôi nói cô quay về đây cơ mà.
+
+952
+01:13:30,531 --> 01:13:35,201
+- Phải có ai đó nghĩ về nhiệm vụ chứ.
+- Anh đang nghĩ đến chuyện quay về thì có.
+
+953
+01:13:37,038 --> 01:13:39,370
+Tôi chỉ cố làm điều đúng đắn thôi.
+
+954
+01:13:39,540 --> 01:13:41,702
+Giờ cô có nói thế với Doyle
+được nữa không?
+
+955
+01:13:43,795 --> 01:13:46,165
+- CASE, còn bao lâu?
+- 45 phút đến 1 tiếng.
+
+956
+01:13:47,757 --> 01:13:49,087
+Dấu hiệu của sự sống đấy?
+
+957
+01:13:50,009 --> 01:13:52,179
+Chúng ta sẽ tốn bao nhiêu thời gian, Brand?
+
+958
+01:13:52,345 --> 01:13:54,305
+Rất nhiều, hàng thập kỷ.
+
+959
+01:14:01,521 --> 01:14:02,854
+Chuyện gì đã xảy ra với Miller?
+
+960
+01:14:03,606 --> 01:14:06,356
+Dựa vào những mảnh vỡ
+
+961
+01:14:06,526 --> 01:14:09,148
+cô ấy bị vỡ tàu bằng một cơn sóng
+khi vừa đáp xuống.
+
+962
+01:14:09,320 --> 01:14:12,152
+Làm sao sau mấy năm trời mà 
+những mãnh tàu còn ở đây được?
+
+963
+01:14:13,407 --> 01:14:15,407
+Do sự chênh lệch thời gian.
+
+964
+01:14:16,536 --> 01:14:21,036
+Theo thời gian trên hành tinh này thì
+cô ấy chỉ vừa đáp xuống vài giờ trước thôi.
+
+965
+01:14:21,958 --> 01:14:24,330
+Chắc cô ấy cũng chỉ mới chết
+cách đây vài phút.
+
+966
+01:14:24,502 --> 01:14:28,544
+Dữ liệu mà Doyle nhận được chỉ là
+nhưng tín hiệu ban đầu còn vọng lại.
+
+967
+01:14:28,923 --> 01:14:31,093
+Chúng ta đã không chuẩn bị cho việc này.
+
+968
+01:14:33,470 --> 01:14:37,030
+Bộ não của cô mà chỉ có những kỹ năng 
+sinh tồn của một đứa nhóc hướng đạo sinh.
+
+969
+01:14:37,100 --> 01:14:40,500
+Chúng ta đã dùng bộ não này mà đến đây
+không phải xa hơn bất kỳ ai rồi sao.
+
+970
+01:14:40,518 --> 01:14:42,100
+Ừ, nhưng vẫn chưa đủ xa đâu.
+
+971
+01:14:42,432 --> 01:14:45,932
+Trong khi chúng ta bị kẹt ở đây
+trên Trái Đất sẽ chẳng còn ai để cứu nữa.
+
+972
+01:14:48,982 --> 01:14:51,652
+Tôi cũng đang tính từng phút
+như anh thôi Cooper.
+
+973
+01:14:56,452 --> 01:14:58,284
+Có thể nào
+
+974
+01:14:58,450 --> 01:15:02,240
+có cách nào chúng ta có thể
+bay vào hố đen không?
+
+975
+01:15:02,250 --> 01:15:03,990
+Để lấy lại những năm đã mất ấy?
+
+976
+01:15:04,584 --> 01:15:06,086
+Đừng có mà lắc đầu.
+
+977
+01:15:06,252 --> 01:15:08,352
+Được rồi thời gian là tương đối.
+
+978
+01:15:08,421 --> 01:15:11,461
+Nó có thể bị kéo giãn, bị co lại, nhưng...
+
+979
+01:15:11,966 --> 01:15:14,178
+Nó không thể quay ngược lại được
+đơn giản là vì nó không thể.
+
+980
+01:15:14,343 --> 01:15:18,965
+Thứ duy nhất có thể đi xuyên qua 
+không gian, thời gian là trọng lực.
+
+981
+01:15:21,475 --> 01:15:22,645
+Được rồi.
+
+982
+01:15:24,604 --> 01:15:28,479
+Những sinh vật đã đưa chúng ta đến đây
+chúng liên lạc với chúng ta
+
+983
+01:15:28,650 --> 01:15:30,480
+- bằng trọng lực, phải không?
+- Đúng.
+
+984
+01:15:30,651 --> 01:15:33,021
+Có thể nào chúng đang nói chuyện
+với chúng ta từ tương lai không?
+
+985
+01:15:33,740 --> 01:15:35,990
+- Có thể.
+- Được rồi, nếu chúng có thể thì...
+
+986
+01:15:37,200 --> 01:15:40,750
+"Họ" là những sinh vật
+của không gian 5 chiều.
+
+987
+01:15:40,870 --> 01:15:44,402
+Đối với họ, thời gian có thể là
+một phạm trù vật lý.
+
+988
+01:15:44,542 --> 01:15:45,872
+Đối với họ
+
+989
+01:15:46,292 --> 01:15:50,464
+quá khứ có thể là một hẻm núi
+mà họ có thể leo xuống và tương lai
+
+990
+01:15:50,630 --> 01:15:53,930
+là một ngọn núi mà họ có thể leo lên
+nhưng với chúng ta thì không, được chứ?
+
+991
+01:15:54,717 --> 01:15:57,337
+Xem này Cooper
+tôi đã rối trí, tôi xin lỗi.
+
+992
+01:15:59,305 --> 01:16:01,255
+Nhưng anh cũng biết thuyết tương đối mà.
+
+994
+01:16:04,270 --> 01:16:05,440
+Ôi Brand...
+
+995
+01:16:10,316 --> 01:16:12,336
+Con gái tôi mới có 10 tuổi.
+
+996
+01:16:12,860 --> 01:16:15,950
+Tôi còn không thể dạy nó
+lý thuyết của Einstein trước khi tôi đi.
+
+997
+01:16:16,070 --> 01:16:18,902
+Anh không thể nói với cô bé
+rằng anh ra đi để cứu thế giới sao?
+
+998
+01:16:19,490 --> 01:16:20,530
+Không.
+
+999
+01:16:22,203 --> 01:16:26,375
+Khi cô trở thành cha mẹ
+một điều trở nên rất rõ ràng.
+
+1000
+01:16:27,875 --> 01:16:31,045
+Đó là cô phải đảm bảo rằng
+những đứa con của mình cảm thấy an toàn.
+
+1001
+01:16:32,088 --> 01:16:35,990
+Bao gồm cả việc không nói cho
+một đứa trẻ 10 tuổi rằng sắp tận thế.
+
+1002
+01:16:38,302 --> 01:16:39,674
+Cooper này?
+
+1003
+01:16:43,390 --> 01:16:45,890
+- Động cơ còn bao lâu nữa CASE?
+- Một hai phút.
+
+1004
+01:16:46,062 --> 01:16:48,144
+Không được đâu, đội mũ lên!
+
+1005
+01:16:52,062 --> 01:16:53,990
+Brand, giờ cô là phi công phụ.
+
+1006
+01:16:54,022 --> 01:16:56,690
+CASE, thổi không khí từ buồng lái
+vào các tên lửa đẩy.
+
+1007
+01:16:56,696 --> 01:16:58,506
+- Chúng ta sẽ đánh lửa nó.
+- Rõ.
+
+1008
+01:16:58,700 --> 01:17:00,130
+- Đã vào vị trí.
+- Giảm áp suất.
+
+1009
+01:17:05,913 --> 01:17:07,165
+Động cơ hoạt động rồi!
+
+1010
+01:17:36,027 --> 01:17:37,529
+Chào Rom.
+
+1011
+01:17:37,987 --> 01:17:39,657
+Tôi đã đợi nhiều năm rồi.
+
+1012
+01:17:40,740 --> 01:17:42,570
+Bao...bao nhiêu năm rồi?
+
+1013
+01:17:44,410 --> 01:17:49,248
+Tính đến giờ là 23 năm 4 tháng 8 ngày.
+
+1015
+01:17:53,669 --> 01:17:54,839
+Doyle đâu?
+
+1016
+01:18:01,052 --> 01:18:04,252
+Tôi tưởng tôi đã chuẩn bị đầy đủ
+thôi đã biết về các lý thuyết.
+
+1017
+01:18:05,431 --> 01:18:06,999
+Nhưng hiện thực lại khác.
+
+1018
+01:18:07,975 --> 01:18:09,145
+Còn Miller?
+
+1019
+01:18:10,728 --> 01:18:12,728
+Không có gì cho chúng ta ở đây cả.
+
+1020
+01:18:15,483 --> 01:18:17,085
+Sao anh không ngủ?
+
+1021
+01:18:17,940 --> 01:18:22,330
+Ồ, tôi cũng làm vài giấc rồi
+tôi đã không tin rằng các người sẽ quay lại
+
+1022
+01:18:22,530 --> 01:18:25,530
+và sống trong mơ như thế
+không tốt chút nào.
+
+1023
+01:18:26,370 --> 01:18:29,202
+Tôi đã học hỏi từ hố đen
+những gì tôi có thể
+
+1024
+01:18:29,582 --> 01:18:32,044
+nhưng tôi không thể
+gửi dữ liệu về cho cha cô.
+
+1025
+01:18:32,210 --> 01:18:34,560
+Chúng ta vẫn nhận được tín hiệu
+nhưng lại không thể gửi tín hiệu về.
+
+1026
+01:18:34,627 --> 01:18:36,709
+- Ông ấy còn sống không?
+- Còn chứ.
+
+1027
+01:18:37,129 --> 01:18:38,921
+- Thế à?
+- Ừ.
+
+1028
+01:18:41,926 --> 01:18:44,931
+Chúng ta lưu lại tin nhắn của rất nhiều năm.
+
+1029
+01:18:45,220 --> 01:18:46,390
+Cooper.
+
+1030
+01:18:46,555 --> 01:18:49,555
+Có 23 năm dữ liệu tin nhắn.
+
+1031
+01:18:51,602 --> 01:18:53,267
+Chạy từ đầu.
+
+1032
+01:18:56,315 --> 01:18:58,025
+Chào bố.
+
+1033
+01:18:58,860 --> 01:19:01,280
+Cho con gửi lời chào.
+
+1035
+01:19:04,031 --> 01:19:05,821
+Con học xong trung học rồi.
+
+1036
+01:19:07,410 --> 01:19:09,830
+Cô Kurling vẫn cứ hay cho con điểm C.
+
+1037
+01:19:10,121 --> 01:19:12,953
+Có làm con nản chút
+nhưng trung học cũng không tệ lắm.
+
+1038
+01:19:14,125 --> 01:19:16,295
+Ông ngoại có đến dự lễ tốt nghiệp.
+
+1039
+01:19:17,920 --> 01:19:19,920
+À.
+
+1040
+01:19:20,881 --> 01:19:22,843
+Con đã gặp một cô gái bố à.
+
+1041
+01:19:23,008 --> 01:19:24,590
+Con...
+
+1042
+01:19:25,344 --> 01:19:27,344
+Con nghĩ cô ấy là một nửa của con đấy.
+
+1043
+01:19:28,639 --> 01:19:31,221
+Cô ấy tên là Lois, hình cô đấy đây.
+
+1044
+01:19:34,270 --> 01:19:36,270
+Murphy đã lấy xe của ông ngoại.
+
+1045
+01:19:36,939 --> 01:19:39,609
+Nó gây tai nan, nhưng nó không sao.
+
+1046
+01:19:40,276 --> 01:19:41,356
+Bố này.
+
+1047
+01:19:42,280 --> 01:19:43,610
+Nhìn này con.
+
+1048
+01:19:44,447 --> 01:19:45,947
+Là ông nội con đấy.
+
+1049
+01:19:47,366 --> 01:19:49,033
+Thằng bé tên là Jesse.
+
+1050
+01:19:49,702 --> 01:19:54,289
+Con muốn đặt tên nó là Coop
+nhưg Lois nói để lần sau.
+
+1051
+01:19:54,957 --> 01:19:59,377
+Donald nói ông vừa được lên chức "ông cố"
+nên bọn con để vậy.
+
+1052
+01:20:02,548 --> 01:20:04,340
+Ồ mẹ thương, mẹ thương.
+
+1053
+01:20:05,134 --> 01:20:06,759
+Nói "bái bai ông nội" đi con.
+
+1054
+01:20:07,136 --> 01:20:08,970
+Bái bai ông nội, được rồi.
+
+1055
+01:20:09,388 --> 01:20:11,890
+Con xin lỗi vì đã lâu không gửi tin.
+
+1056
+01:20:13,267 --> 01:20:14,309
+Chỉ là...
+
+1057
+01:20:16,520 --> 01:20:18,521
+chuyện của Jesse và mọi thứ.
+
+1059
+01:20:25,029 --> 01:20:27,363
+Ông ngoại mới mất tuần trước.
+
+1060
+01:20:27,781 --> 01:20:30,867
+Bọn con chôn ông bên cạnh mẹ và...
+
+1061
+01:20:31,744 --> 01:20:32,827
+Jesse.
+
+1062
+01:20:33,704 --> 01:20:36,889
+Đó cũng là nơi bọn con cũng sẽ chôn bố
+nếu như bố có...
+
+1063
+01:20:37,541 --> 01:20:39,042
+quay về.
+
+1064
+01:20:40,544 --> 01:20:42,795
+Murph cũng có đến lễ tang.
+
+1065
+01:20:43,422 --> 01:20:46,174
+Bọn con không hay gặp nó
+nhưng nó có đến.
+
+1066
+01:20:49,386 --> 01:20:51,904
+Bố đâu có nghe được mấy cái này
+con biết mà.
+
+1067
+01:20:54,934 --> 01:20:57,685
+Tất cả những tin nhắn trước giờ như là...
+
+1068
+01:20:58,854 --> 01:21:02,524
+bay ra ngoài đó vào bóng tối luôn rồi.
+
+1069
+01:21:03,609 --> 01:21:05,944
+Lois nói rằng...
+
+1070
+01:21:06,737 --> 01:21:09,489
+Con phải để bố ra đi.
+
+1071
+01:21:09,865 --> 01:21:11,699
+và...
+
+1072
+01:21:12,201 --> 01:21:13,284
+vậy nên...
+
+1073
+01:21:16,539 --> 01:21:19,824
+Chắc con phải để bố ra đi thôi.
+
+1074
+01:21:20,584 --> 01:21:23,253
+Con không biết giờ bố đang ở đâu
+
+1075
+01:21:23,879 --> 01:21:26,506
+nhưng con hy vọng bố được bình yên.
+
+1076
+01:21:28,300 --> 01:21:29,384
+Tạm biệt bố.
+
+1077
+01:21:42,982 --> 01:21:44,232
+Chào bố.
+
+1078
+01:21:47,069 --> 01:21:48,236
+Chào Murph.
+
+1079
+01:21:48,404 --> 01:21:50,321
+Bố là đồ chết tiệt.
+
+1080
+01:21:54,034 --> 01:21:56,703
+Con chưa bao giờ làm mấy thứ này
+khi bố vẫn còn liên lạc
+
+1081
+01:21:56,704 --> 01:21:59,038
+vì con rất giận khi bố đi.
+
+1082
+01:22:02,084 --> 01:22:04,168
+Và khi bố không liên lạc về nữa
+
+1083
+01:22:06,797 --> 01:22:09,632
+xem ra con sẽ phải sống với
+quyết định đó, và con đã làm thế.
+
+1084
+01:22:14,138 --> 01:22:16,556
+Nhưng hôm nay là sinh nhật con.
+
+1085
+01:22:20,227 --> 01:22:23,396
+Và nó đặc biệt lắm
+vì bố đã từng nói...
+
+1086
+01:22:27,526 --> 01:22:31,963
+Bố nói rằng khi bố về
+tuổi của con chắc cũng bằng tuổi bố.
+
+1087
+01:22:33,574 --> 01:22:36,659
+Và hôm nay tuổi con
+đã bằng tuổi bố lúc bố đi rồi.
+
+1088
+01:22:39,663 --> 01:22:41,990
+Nên nếu bố có về được thì về ngay đi.
+
+1089
+01:22:56,221 --> 01:23:00,816
+Ta không muốn làm gián đoạn
+chỉ là ta chưa bao giờ thấy cháu vào đây.
+
+1090
+01:23:01,143 --> 01:23:03,311
+Cháu chưa từng vào đây mà.
+
+1091
+01:23:05,189 --> 01:23:08,191
+Ta nói chuyện với Amelia suốt.
+
+1092
+01:23:08,692 --> 01:23:10,026
+Cũng có ích lắm.
+
+1093
+01:23:10,694 --> 01:23:13,446
+- Ông mừng vì cháu cũng bắt đầu làm.
+- Không có đâu, cháu chỉ...
+
+1094
+01:23:13,614 --> 01:23:16,115
+Cháu chỉ có một số chuyện muốn giải tỏa.
+
+1095
+01:23:16,450 --> 01:23:18,868
+- Ta biết họ vẫn đang ở ngoài đó.
+- Cháu biết.
+
+1096
+01:23:19,036 --> 01:23:23,247
+Có rất nhiều lí do mà bộ liên lạc của họ
+không thể truyền về được.
+
+1097
+01:23:23,415 --> 01:23:24,832
+Cháu biết mà giáo sư.
+
+1098
+01:23:25,459 --> 01:23:28,578
+Ta không biết ta sợ điều gì hơn.
+
+1099
+01:23:29,546 --> 01:23:31,881
+Sợ họ sẽ không bao giờ quay về hay
+
+1100
+01:23:33,092 --> 01:23:36,460
+quay về để rồi nhìn thấy chúng ta thất bại.
+
+1101
+01:23:36,470 --> 01:23:37,987
+Vậy hãy thành công thôi.
+
+1102
+01:23:38,931 --> 01:23:39,972
+Vậy...
+
+1103
+01:23:40,683 --> 01:23:44,686
+trở lại với vòng lặp thứ tư
+hãy chạy nó với một số trường từ mới.
+
+1104
+01:23:45,020 --> 01:23:48,389
+Với mọi sự kính trọng thưa giáo sư
+nhưng chúng ta đã thử hàng trăm lần rồi.
+
+1105
+01:23:48,524 --> 01:23:52,493
+Chỉ cần đúng một lần thôi
+là đủ rồi Murph ạ.
+
+1106
+01:23:55,489 --> 01:23:59,367
+Mỗi cây đinh họ đóng vào
+có thể trở thành một viên đạn.
+
+1107
+01:23:59,535 --> 01:24:01,536
+Chúng ta đã làm quá nhiều
+cho thế giới này
+
+1108
+01:24:01,704 --> 01:24:06,457
+dù cho ta có giải được phương trình
+trước khi ta chết hay không.
+
+1109
+01:24:06,625 --> 01:24:09,502
+- Đừng ốm yếu thế chứ giáo sư.
+- Ta không sợ chết.
+
+1110
+01:24:10,254 --> 01:24:12,088
+Ta là một nhà vật lý già.
+
+1111
+01:24:13,340 --> 01:24:15,007
+Ta sợ thời gian.
+
+1112
+01:24:22,182 --> 01:24:23,349
+Thời gian.
+
+1113
+01:24:25,394 --> 01:24:27,061
+Ông sợ thời gian.
+
+1114
+01:24:29,648 --> 01:24:31,749
+Chúng ta đã cố giải phương trình này
+
+1115
+01:24:31,817 --> 01:24:34,318
+mà không thay đổi
+những khái niệm về thời gian.
+
+1116
+01:24:34,486 --> 01:24:36,195
+- Và?
+- Và thế nghĩa là...
+
+1117
+01:24:36,363 --> 01:24:40,825
+mỗi phương trình đều
+tự chứng minh cho chính nó.
+
+1118
+01:24:40,993 --> 01:24:43,119
+Thế thì chẳng có ý nghĩa gì cả.
+
+1119
+01:24:43,412 --> 01:24:45,429
+Cháu gọi công trình nghiên cứu
+cả đời của ta
+
+1120
+01:24:45,497 --> 01:24:47,206
+là vô nghĩa sao Murph?
+
+1121
+01:24:47,374 --> 01:24:49,417
+Không, ý cháu là ông đang cố
+
+1122
+01:24:49,585 --> 01:24:53,375
+giải nó với một tay...không
+với cả hai tay bị trói sau lưng.
+
+1123
+01:24:55,466 --> 01:24:57,466
+Và cháu không hiểu vì sao?
+
+1124
+01:24:58,430 --> 01:25:00,260
+Ta già rồi Murph.
+
+1125
+01:25:01,182 --> 01:25:03,804
+Chúng ta nói chuyện này lúc khác nhé?
+
+1126
+01:25:03,972 --> 01:25:06,094
+Ta muốn nói chuyện với con gái ta.
+
+1127
+01:25:08,272 --> 01:25:10,734
+Bước chân vào vũ trụ
+
+1128
+01:25:10,900 --> 01:25:14,992
+chúng ta phải đối mặt với thực tế
+về sự di chuyển giữa các vì sao.
+
+1129
+01:25:15,610 --> 01:25:20,152
+Chúng ta phải vượt xa hơn
+chính cả cuộc sống của mình.
+
+1130
+01:25:20,322 --> 01:25:25,652
+Chúng ta không thể suy nghĩ như
+là những cá thể, mà phải là một giống loài.
+
+1131
+01:25:28,292 --> 01:25:30,922
+Đừng đi vào đêm tối
+bằng những bước chân nhẹ
+
+1132
+01:25:33,082 --> 01:25:35,839
+TARS đã giữ Endurance
+đúng tại nơi chúng ta cần.
+
+1133
+01:25:35,840 --> 01:25:38,632
+Nhưng chuyến du hành đã kéo dài
+nhiều năm hơn chúng ta dự đoán.
+
+1134
+01:25:38,970 --> 01:25:42,470
+Chúng ta không còn đủ nhiên liệu
+để đến được cả hai hành tinh nữa, nên...
+
+1135
+01:25:42,802 --> 01:25:44,304
+chúng ta phải lựa chọn.
+
+1136
+01:25:45,512 --> 01:25:46,634
+Nhưng làm sao đây?
+
+1137
+01:25:47,682 --> 01:25:49,352
+Hai hành tinh đều rất triển vọng.
+
+1138
+01:25:50,892 --> 01:25:55,492
+Dữ liệu từ hành tinh của Edmunds tốt hơn
+nhưng của tiến sĩ Mann thì vẫn đang bắt được.
+
+1139
+01:25:55,570 --> 01:25:58,490
+Không có lí do nào để kết luận
+dữ liệu của Edmunds là không tốt.
+
+1140
+01:25:59,400 --> 01:26:02,200
+Hành tinh của anh ấy đó những
+thành phần quan trọng để cung cấp sự sống.
+
+1141
+01:26:02,072 --> 01:26:05,242
+- Hành tình của tiến sĩ Mann cũng vậy.
+- Cooper, đây là lĩnh vực của tôi.
+
+1142
+01:26:06,410 --> 01:26:07,450
+Và...
+
+1143
+01:26:08,245 --> 01:26:10,570
+Tôi thật sự tin rằng hành tinh của Edmunds
+là một sự lựa chọn tốt hơn.
+
+1144
+01:26:10,580 --> 01:26:13,910
+- Tại sao?
+- Gargantua, nó chính là lí do.
+
+1145
+01:26:15,045 --> 01:26:19,087
+Hãy nhìn hành tinh của Miller
+hydrocarbons, chất hữu cơ, đúng.
+
+1146
+01:26:19,258 --> 01:26:23,880
+Nhưng không có sự sống, cằn cỗi
+hành tinh của Mann cũng sẽ vậy thôi.
+
+1147
+01:26:24,095 --> 01:26:25,765
+Vì cái hố đen sao?
+
+1148
+01:26:26,052 --> 01:26:29,092
+Định luật Murphy
+chuyện gì có thể xảy ra sẽ xảy ra.
+
+1149
+01:26:29,270 --> 01:26:31,770
+Tai nạn là một trong những thứ
+cơ bản của sự tiến hóa.
+
+1150
+01:26:31,772 --> 01:26:34,769
+Nhưng khi chúng ta bay vòng quanh hố đen
+sẽ không thể có đủ tai nạn.
+
+1151
+01:26:34,770 --> 01:26:39,270
+Nó hút hết các tiểu hành tinh và sao chổi
+những sự kiện khác cũng khó xảy ra.
+
+1152
+01:26:39,440 --> 01:26:41,272
+Chúng ta cần phải tránh xa khỏi nó.
+
+1153
+01:26:41,902 --> 01:26:44,234
+Cô từng nói rằng tiến sĩ Mann...
+
+1154
+01:26:45,490 --> 01:26:47,100
+là người giỏi nhất.
+
+1155
+01:26:47,280 --> 01:26:50,650
+Rằng anh ta rất tuyệt vời
+chúng ta ở đây là nhờ anh ta.
+
+1156
+01:26:50,995 --> 01:26:52,825
+Và kìa, anh ta kia rồi.
+
+1157
+01:26:53,002 --> 01:26:57,962
+Anh ta đang ở đó, gửi một tín hiệu
+rất rõ ràng, kêu gọi chúng ta
+
+1158
+01:26:58,132 --> 01:26:59,842
+đến hành tinh của anh ta.
+
+1159
+01:27:00,007 --> 01:27:04,837
+Đồng ý, nhưng dữ liệu của Edmunds
+có triển vọng hơn.
+
+1160
+01:27:05,092 --> 01:27:06,232
+Chúng ta nên biểu quyết.
+
+1161
+01:27:06,302 --> 01:27:08,772
+Nếu chúng ta biểu quyết thì
+có một chuyện anh nên biết.
+
+1162
+01:27:09,602 --> 01:27:10,742
+Nói đi Brand?
+
+1163
+01:27:10,810 --> 01:27:12,480
+Anh ấy có quyền được biết.
+
+1164
+01:27:12,980 --> 01:27:14,830
+Chuyện đó chẳng liên quan gì cả.
+
+1165
+01:27:14,900 --> 01:27:18,140
+- Chuyện gì?
+- Cô ấy yêu Wolf Edmunds.
+
+1166
+01:27:18,108 --> 01:27:20,648
+- Thật vậy không?
+- Đúng.
+
+1167
+01:27:23,820 --> 01:27:26,532
+Và điều đó làm tôi muốn
+đi theo tiếng gọi từ trái tim mình.
+
+1168
+01:27:29,992 --> 01:27:33,820
+Nhưng có lẽ chúng ta đã mất quá lâu
+để chứng minh tất cả thứ này bằng lý thuyết.
+
+1169
+01:27:33,830 --> 01:27:35,250
+Cô là một nhà khoa học đấy Brand.
+
+1170
+01:27:35,417 --> 01:27:36,957
+Vậy nên hãy nghe tôi này
+
+1171
+01:27:37,794 --> 01:27:42,504
+khi tôi nói rằng tình yêu
+không phải là một thứ chúng ta sáng tạo ra.
+
+1172
+01:27:43,508 --> 01:27:45,840
+Nó có thể nhận ra được, rất mạnh mẽ.
+
+1173
+01:27:47,930 --> 01:27:49,640
+Nó phải có ý nghĩa gì đó.
+
+1174
+01:27:49,806 --> 01:27:54,186
+Tình yêu có ý nghĩa, đúng
+lợi ích xã hội, kết nối mọi người, nuôi nấng con cái...
+
+1175
+01:27:54,353 --> 01:27:57,990
+Chúng ta yêu cả những người đã chết
+lợi ích xã hội gì ở đó chứ?
+
+1176
+01:27:58,400 --> 01:27:59,440
+Chẳng có gì cả.
+
+1177
+01:27:59,610 --> 01:28:03,490
+Có lẽ nó có ý nghĩa to lớn hơn
+một thứ gì đó mà chúng ta
+
+1178
+01:28:03,650 --> 01:28:05,690
+chưa thể hiểu được.
+
+1179
+01:28:05,862 --> 01:28:09,322
+Có lẽ đó là một vài bằng chứng
+
+1180
+01:28:10,282 --> 01:28:14,900
+vài tàn tích của một chiều không gian cao hơn
+mà chúng ta chưa thể nhận thức được.
+
+1181
+01:28:14,915 --> 01:28:19,707
+Tôi bay xuyên qua cả vũ trụ để tìm
+một người đã hơn 10 năm tôi không gặp.
+
+1182
+01:28:19,878 --> 01:28:22,710
+Người mà tôi nghĩ chắc chắn đã chết rồi.
+
+1183
+01:28:23,048 --> 01:28:26,550
+Tình yêu là một thứ chúng ta
+có thể nhận thức được
+
+1184
+01:28:26,551 --> 01:28:29,483
+có thể đi xuyên qua 
+cả thời gian và không gian.
+
+1185
+01:28:31,223 --> 01:28:35,755
+Có thể chúng ta nên tin vào nó
+dù cho chúng ta vẫn chưa hiểu được nó.
+
+1186
+01:28:40,562 --> 01:28:42,232
+Được rồi Cooper...
+
+1187
+01:28:44,111 --> 01:28:45,401
+Đúng.
+
+1188
+01:28:46,571 --> 01:28:49,903
+Một cơ hội rất nhỏ, để tôi
+có thể gặp lại Wolf làm tôi hứng thú.
+
+1189
+01:28:50,742 --> 01:28:52,412
+Điều đó không có nghĩa là tôi sai.
+
+1190
+01:28:53,120 --> 01:28:55,290
+Thật lòng thì Amelia...
+
+1191
+01:28:57,082 --> 01:28:58,252
+có thể đấy.
+
+1192
+01:29:05,048 --> 01:29:07,860
+TARS, vẽ đường bay
+đến hành tinh của Mann.
+
+1193
+01:29:24,651 --> 01:29:26,279
+Chúng ta lại mất một phần ba.
+
+1194
+01:29:26,280 --> 01:29:27,820
+Nhưng chắc năm sau...
+
+1195
+01:29:30,115 --> 01:29:33,147
+Năm sau anh sẽ làm ở chổ của Nelson
+và chúng ta sẽ bù lại.
+
+1196
+01:29:33,785 --> 01:29:35,615
+Nelson bị làm sao à?
+
+1197
+01:29:41,543 --> 01:29:43,955
+Murph, em ăn thêm bánh không?
+
+1198
+01:29:43,920 --> 01:29:47,300
+Ồ không, em no rồi, ngon lắm ạ.
+
+1199
+01:29:48,175 --> 01:29:50,175
+Coop, làm ơn ăn hết phần của con đi.
+
+1200
+01:29:52,345 --> 01:29:56,220
+Đêm nay em ngủ ở đây chứ
+phòng em vẫn còn nguyên như khi em đi.
+
+1201
+01:29:56,224 --> 01:29:57,596
+Em phải quay lại đó.
+
+1202
+01:29:57,768 --> 01:30:00,408
+Chỉ có để máy may ở trên phòng
+nhưng còn rất nhiều...
+
+1203
+01:30:00,480 --> 01:30:01,770
+Em cần phải...
+
+1204
+01:30:04,649 --> 01:30:06,189
+Quá nhiều kỷ niệm.
+
+1205
+01:30:06,818 --> 01:30:09,608
+Ôn lại chút cũng đâu sao nhỉ
+đi thôi Coop.
+
+1206
+01:30:17,162 --> 01:30:18,452
+Bụi quá.
+
+1207
+01:30:20,957 --> 01:30:23,332
+Chị Lois, em có một người bạn 
+
+1208
+01:30:23,500 --> 01:30:25,530
+có thể khám phổi dùm cho cháu.
+
+1209
+01:30:43,522 --> 01:30:46,350
+- Amelia, tôi rất tiếc.
+- Anh chỉ khách quan thôi mà.
+
+1210
+01:30:46,358 --> 01:30:49,918
+Hoặc anh trừng phạt tôi, vì làm rối tung
+mọi chuyện ở hành tinh của Miller.
+
+1211
+01:30:49,986 --> 01:30:52,236
+Không, đây không phải là
+quyết định cá nhân.
+
+1212
+01:30:53,073 --> 01:30:57,115
+Nếu lần này anh sai, anh sẽ phải có
+một quyết định rất cá nhân đấy.
+
+1213
+01:30:57,285 --> 01:31:00,245
+Anh tính toán nhiên liệu
+cho cả chuyến bay về.
+
+1214
+01:31:00,580 --> 01:31:04,750
+Bay đến hành tinh của Mann
+sau đó sẽ quyết định xem trở về
+
+1215
+01:31:04,751 --> 01:31:06,976
+hay bay đến với Edmunds
+cùng Kế hoạch B.
+
+1216
+01:31:07,212 --> 01:31:10,990
+Lập nên một thuộc địa
+để cứu chúng ta khỏi tuyệt chủng.
+
+1217
+01:31:11,216 --> 01:31:14,550
+Anh sẽ phải quyết định giữa việc
+được gặp lại những đứa con của mình
+
+1218
+01:31:14,553 --> 01:31:16,583
+và tương lai của loài người.
+
+1219
+01:31:17,889 --> 01:31:19,699
+Tôi tin rằng lúc đó
+anh cũng sẽ thật khách quan.
+
+1220
+01:31:26,481 --> 01:31:28,401
+Ông ấy luôn tìm cô
+từ khi ông ấy vào đó.
+
+1221
+01:31:28,567 --> 01:31:30,189
+Chúng tôi đã cố liên lạc với cô.
+
+1222
+01:31:36,158 --> 01:31:37,198
+Murph.
+
+1223
+01:31:38,201 --> 01:31:39,701
+Con đây giáo sư.
+
+1224
+01:31:40,412 --> 01:31:42,744
+Ta đã làm mọi người thất vọng.
+
+1225
+01:31:43,081 --> 01:31:46,413
+Không, ông đã đưa chúng ta
+đi rất xa mà, gần đến nơi rồi.
+
+1226
+01:31:48,253 --> 01:31:50,143
+Cháu sẽ hoàn thành
+nghiên cứu của ông.
+
+1227
+01:31:50,213 --> 01:31:52,425
+Tốt...tốt lắm Murph.
+
+1228
+01:31:54,718 --> 01:31:57,008
+Con có niềm tin...
+
+1229
+01:31:58,221 --> 01:31:59,511
+Bao...
+
+1230
+01:32:00,473 --> 01:32:02,263
+Bao nhiêu năm qua
+
+1231
+01:32:03,935 --> 01:32:05,185
+ta...
+
+1232
+01:32:05,353 --> 01:32:07,953
+ta đã luôn yêu cầu
+niềm tin của con.
+
+1233
+01:32:09,608 --> 01:32:12,398
+Ta đã muốn con phải tin...
+
+1234
+01:32:13,904 --> 01:32:15,776
+rằng cha con...
+
+1235
+01:32:18,783 --> 01:32:20,615
+sẽ quay lại.
+
+1236
+01:32:20,785 --> 01:32:22,175
+Con tin mà giáo sư.
+
+1237
+01:32:23,705 --> 01:32:25,305
+Tha lỗi cho ta Murph.
+
+1238
+01:32:25,957 --> 01:32:27,957
+Ông chẳng có lỗi gì cả.
+
+1239
+01:32:30,630 --> 01:32:31,670
+Ta...
+
+1240
+01:32:32,255 --> 01:32:34,087
+Ta đã nói dối, Murph.
+
+1241
+01:32:36,468 --> 01:32:38,258
+Ta đã nói dối con.
+
+1242
+01:32:44,600 --> 01:32:47,812
+Cha con chẳng cần phải...
+
+1243
+01:32:49,022 --> 01:32:50,998
+quay lại làm gì.
+
+1244
+01:32:53,485 --> 01:32:56,917
+Không gì có thể giúp chúng ta.
+
+1245
+01:32:58,114 --> 01:32:59,154
+Nhưng mà Kế hoạch A...
+
+1246
+01:32:59,699 --> 01:33:02,829
+Tất cả những thứ này, mọi người ở đây
+
+1247
+01:33:03,954 --> 01:33:05,844
+và cả phương trình nữa.
+
+1248
+01:33:09,751 --> 01:33:11,501
+Cha con có biết không?
+
+1249
+01:33:15,298 --> 01:33:17,308
+Ông ấy đã bỏ con lại đây sao?
+
+1250
+01:33:20,971 --> 01:33:22,011
+Đừng...
+
+1251
+01:33:23,181 --> 01:33:24,513
+đi...
+
+1252
+01:33:25,475 --> 01:33:26,727
+vào...
+
+1253
+01:33:27,936 --> 01:33:29,518
+bóng...
+
+1254
+01:33:31,520 --> 01:33:32,690
+Không.
+
+1255
+01:33:34,360 --> 01:33:35,440
+Không đúng!
+
+1256
+01:33:36,650 --> 01:33:38,320
+Ông không thể đi được.
+
+1257
+01:33:38,697 --> 01:33:39,949
+Ông...không.
+
+1258
+01:33:41,032 --> 01:33:44,201
+Tiến sĩ Brand, tôi rất tiếc khi báo cho cô
+biết rằng cha cô đã qua đời hôm nay.
+
+1258
+01:33:44,202--> 01:33:45,702
+Ông ấy không đau đớn gì cả.
+
+1259
+01:33:46,290 --> 01:33:47,960
+Ông ấy ra đi thanh thản.
+
+1260
+01:33:48,623 --> 01:33:50,705
+Tôi rất tiếc về sự mất mát này của cô.
+
+1261
+01:34:03,305 --> 01:34:04,970
+Brand, cô có biết không?
+
+1262
+01:34:07,392 --> 01:34:09,157
+Ông ấy đã nói với cô, phải không?
+
+1263
+01:34:11,938 --> 01:34:13,313
+Cô đã biết.
+
+1264
+01:34:15,233 --> 01:34:17,128
+Tất cả những thứ này đều là giả tạo.
+
+1265
+01:34:21,405 --> 01:34:23,490
+Cô đã bỏ chúng tôi lại đây.
+
+1266
+01:34:25,243 --> 01:34:26,743
+Để chết ngạt.
+
+1267
+01:34:28,913 --> 01:34:30,243
+Để chết đói.
+
+1268
+01:34:57,609 --> 01:34:58,939
+Mây bị đóng băng.
+
+1269
+01:37:23,379 --> 01:37:24,754
+Được rồi.
+
+1270
+01:37:24,923 --> 01:37:26,338
+Được rồi.
+
+1271
+01:37:33,181 --> 01:37:34,686
+Ổn rồi.
+
+1272
+01:37:40,104 --> 01:37:42,104
+Hãy cầu nguyện nhưng bạn
+sẽ không thể biết rằng
+
+1273
+01:37:43,274 --> 01:37:46,609
+được nhìn thấy một khuôn mặt khác
+nó hạnh phúc đến nhường nào.
+
+1274
+01:37:55,036 --> 01:37:57,636
+Lúc đầu tôi có
+rất nhiều hy vọng nhưng...
+
+1275
+01:37:57,705 --> 01:38:00,237
+sau khoảng thời gian đó
+tôi chẳng còn gì.
+
+1276
+01:38:01,709 --> 01:38:04,541
+Nguồn lượng thực
+đã hoàn toàn cạn kiệt.
+
+1277
+01:38:06,506 --> 01:38:10,358
+Lần cuối cùng tôi ngủ đông
+tôi thậm chí không đặt ngày thức dậy.
+
+1278
+01:38:13,972 --> 01:38:16,654
+Các anh đã cứu tôi từ cõi chết đấy.
+
+1279
+01:38:17,600 --> 01:38:19,770
+Lazarus.
+
+1280
+01:38:20,687 --> 01:38:23,937
+- Còn những người khác đâu?
+- Tôi sợ là chỉ còn mỗi anh thôi.
+
+1281
+01:38:24,649 --> 01:38:27,069
+Đến nước này thì chắc vậy.
+
+1282
+01:38:27,819 --> 01:38:32,959
+Không, tình hình hiện tại không cho phép
+chúng tôi có thể cứu thêm ai khác.
+
+1283
+01:38:36,411 --> 01:38:38,621
+Tiến sĩ Mann này?
+
+1284
+01:38:39,497 --> 01:38:41,487
+Kể cho chúng tôi nghe
+về hành tinh của anh đi.
+
+1285
+01:38:44,669 --> 01:38:46,741
+Thế giới của chúng ta
+tôi hy vọng thế.
+
+1286
+01:38:50,341 --> 01:38:52,673
+Thế giới của chúng tôi, lạnh...
+
+1287
+01:38:52,844 --> 01:38:54,134
+cứng...
+
+1288
+01:38:56,014 --> 01:38:57,844
+nhưng đẹp không thể chối cãi.
+
+1289
+01:39:00,101 --> 01:39:03,351
+Ngày dài 67 tiếng, lạnh.
+
+1290
+01:39:07,358 --> 01:39:09,108
+Đêm thì...
+
+1291
+01:39:09,277 --> 01:39:11,609
+67 tiếng còn lạnh hơn.
+
+1292
+01:39:17,452 --> 01:39:21,784
+Trọng lực thì rất dễ chịu
+bằng 80% ở Trái Đất.
+
+1293
+01:39:21,956 --> 01:39:24,956
+Ở nơi tôi hạ cánh
+nước có tính kiềm
+
+1294
+01:39:25,293 --> 01:39:29,143
+không khí rất khai nên khó mà
+thở được trong vòng vài phút
+
+1295
+01:39:29,210 --> 01:39:33,800
+nhưng ở dưới bề mặt
+có một bề mặt khác
+
+1296
+01:39:33,965 --> 01:39:35,585
+có ít chất clo hơn.
+
+1297
+01:39:35,760 --> 01:39:39,640
+Chất clo ở đó đã tái tạo được
+thủy tinh hydrocarbons và không khí.
+
+1298
+01:39:39,972 --> 01:39:41,472
+Cho các chất hữu cơ.
+
+1299
+01:39:41,810 --> 01:39:44,142
+Có thể tồn tại sự sống.
+
+1300
+01:39:44,980 --> 01:39:46,900
+Chúng ta có thể chia sẽ thế giới này.
+
+1301
+01:39:47,442 --> 01:39:49,402
+Những thông tin này là
+từ lớp bề mặt sao?
+
+1302
+01:39:49,570 --> 01:39:52,740
+Nhiều năm qua, tôi đã thả xuống
+rất nhiều máy thăm dò.
+
+1303
+01:39:53,070 --> 01:39:56,650
+- Anh đã khám phá đến đâu rồi?
+- Tôi đã có nhiều chuyến thám hiểm.
+
+1304
+01:39:56,660 --> 01:40:00,910
+Nhưng lượng dưỡng khí có giới hạn
+KIPP lại không thích đi lại cho lắm.
+
+1305
+01:40:01,080 --> 01:40:03,540
+- Anh ấy bị sao vậy?
+- Thoái hóa.
+
+1306
+01:40:03,706 --> 01:40:07,286
+Anh ta không thể xác định
+cá thể hữu cơ đầu tiên trong tinh thể.
+
+1307
+01:40:07,462 --> 01:40:11,592
+Chúng tôi gặp chút khó khăn
+nhưng tôi đã cho anh ta ngừng hoạt động
+
+1308
+01:40:11,752 --> 01:40:13,999
+và dùng nguồn điện đó
+để tiếp tục nhiệm vụ.
+
+1309
+01:40:14,090 --> 01:40:17,090
+Tôi đã nghĩ tôi chỉ còn một mình
+trước khi tôi tắt anh ta.
+
+1310
+01:40:17,260 --> 01:40:18,930
+Anh muốn tôi
+xem qua anh ấy không?
+
+1311
+01:40:19,432 --> 01:40:21,602
+Không, anh ấy cần
+có người sửa chữa.
+
+1312
+01:40:21,766 --> 01:40:26,369
+Tiến sĩ Brand, CASE đã nhận được
+một tin nhắn gửi cho cô ở trạm thông tin.
+
+1313
+01:40:26,437 --> 01:40:28,897
+Được rồi, tôi đến ngay, tôi xin phép.
+
+1314
+01:40:40,910 --> 01:40:43,495
+Tiến sĩ Brand, tôi rất tiếc khi báo cho cô
+biết rằng cha cô đã qua đời hôm nay.
+
+1315
+01:40:44,205 --> 01:40:45,831
+Ông ấy không đau đớn gì cả.
+
+1316
+01:40:48,960 --> 01:40:50,660
+Ông ấy đã ra đi thanh thản.
+
+1317
+01:40:52,547 --> 01:40:54,381
+Tôi rất tiếc về sự mất mát này của cô.
+
+1318
+01:40:56,759 --> 01:40:57,901
+Đó có phải Murph không?
+
+1319
+01:40:58,511 --> 01:41:00,971
+Cô bé...cô bé trưởng thành rồi.
+
+1320
+01:41:01,139 --> 01:41:02,723
+Brand, cô có biết không?
+
+1321
+01:41:03,891 --> 01:41:05,559
+Ông ấy đã nói cho cô biết, phải không?
+
+1322
+01:41:08,604 --> 01:41:09,896
+Cô đã biết.
+
+1323
+01:41:11,649 --> 01:41:13,350
+Tất cả những thứ này đều là giả tạo.
+
+1324
+01:41:14,193 --> 01:41:15,861
+Cô bỏ chúng tôi lại đây.
+
+1325
+01:41:17,989 --> 01:41:19,489
+Để chết ngạt.
+
+1326
+01:41:21,576 --> 01:41:22,951
+Để chết đói.
+
+1327
+01:41:26,289 --> 01:41:27,973
+Bố tôi có biết không?
+
+1328
+01:41:30,460 --> 01:41:31,918
+Bố à?
+
+1329
+01:41:33,671 --> 01:41:35,589
+Con chỉ muốn biết...
+
+1330
+01:41:36,924 --> 01:41:38,999
+có phải bố bỏ con lại đây
+để chết không.
+
+1331
+01:41:41,512 --> 01:41:43,513
+Con chỉ muốn biết thôi.
+
+1332
+01:41:49,020 --> 01:41:50,437
+Cooper, cha tôi...
+
+1333
+01:41:51,939 --> 01:41:53,857
+cha tôi đã cống hiến...
+
+1334
+01:41:54,233 --> 01:41:59,437
+cả cuộc đời vì Kế hoạch A
+tôi không biết cô ấy đang nói gì cả.
+
+1335
+01:42:00,948 --> 01:42:02,115
+Tôi biết.
+
+1336
+01:42:07,246 --> 01:42:010,200
+Ông ấy chưa từng hy vọng có thể
+đưa mọi người thoát khỏi Trái Đất sao?
+
+1337
+01:42:11,125 --> 01:42:12,334
+Không.
+
+1338
+01:42:16,380 --> 01:42:20,517
+Nhưng ông ấy đã cố giải
+phương trình trọng lực trong 40 năm mà.
+
+1339
+01:42:20,718 --> 01:42:24,437
+Amelia, cha cô đã giải được
+phương trình đó trước cả khi tôi đi.
+
+1340
+01:42:24,722 --> 01:42:26,698
+Vậy sao ông ấy không dùng nó?
+
+1341
+01:42:26,766 --> 01:42:29,799
+Phương trình không thể thỏa mãn
+thuyết tương đối và cơ học lượng tử.
+
+1342
+01:42:29,800 --> 01:42:32,813
+- Ông ấy cần nhiều hơn
+- Nhiều hơn, nhiều hơn cái gì?
+
+1343
+01:42:32,980 --> 01:42:35,982
+Dữ liệu, chúng ta cần phải
+nhìn vào bên trong hố đen.
+
+1344
+01:42:36,150 --> 01:42:38,400
+Quy luật tự nhiên đã ngăn chặn
+một điểm kỳ dị được phơi bày.
+
+1345
+01:42:38,402 --> 01:42:39,903
+Romilly, có thật vậy không?
+
+1346
+01:42:41,197 --> 01:42:45,108
+Nếu hố đen là một con hào
+thì điểm kỳ dị là viên ngọc trai bên trong.
+
+1347
+01:42:45,076 --> 01:42:47,990
+Lực hút quá mạnh
+nó luôn luôn ẩn mình trong bóng tối
+
+1348
+01:42:47,995 --> 01:42:49,412
+phía sau rìa của hố đen.
+
+1349
+01:42:50,832 --> 01:42:52,999
+Đó là lí do chúng ta
+gọi nó là hố đen.
+
+1350
+01:42:53,084 --> 01:42:56,503
+Được rồi, nhưng nếu ta có thể
+nhìn vào bên trong...
+
+1351
+01:42:57,088 --> 01:42:58,588
+Không thể được, Coop.
+
+1352
+01:42:58,756 --> 01:43:01,358
+Có một số thứ mà chúng ta
+không có quyền được biết.
+
+1353
+01:43:01,592 --> 01:43:05,800
+Cha cô phải tìm ra một cách khác
+để cứu loài người khỏi sự tuyệt chủng.
+
+1354
+01:43:05,805 --> 01:43:07,405
+Kế hoạch B, một thuộc địa.
+
+1355
+01:43:07,473 --> 01:43:09,140
+Sao lại không nói với mọi người?
+
+1356
+01:43:10,726 --> 01:43:13,979
+- Sao ông ấy vẫn tiếp tục xây trạm đó?
+- Ông ấy biết rằng sẽ rất khó
+
+1357
+01:43:13,980 --> 01:43:18,108
+để mọi người có thể làm việc cùng nhau
+để cứu một giống loài hơn là bản thân họ.
+
+1358
+01:43:18,276 --> 01:43:19,442
+Hay con cái họ.
+
+1359
+01:43:19,610 --> 01:43:20,652
+Vớ vẫn.
+
+1360
+01:43:20,820 --> 01:43:23,780
+Anh sẽ không bao giờ đến đây
+nếu anh không tin anh sẽ cứu được chúng.
+
+1361
+01:43:23,781 --> 01:43:26,992
+Sự tiến hóa phải thoát khỏi
+rào cản đơn giản đó.
+
+1362
+01:43:27,159 --> 01:43:29,619
+Chúng ta có thể quan tâm rất sâu sắc
+
+1363
+01:43:29,787 --> 01:43:33,290
+đến những người ta biết
+nhưng với những người còn lại thì rất ít.
+
+1364
+01:43:33,457 --> 01:43:35,166
+Nhưng sự dối trá đó.
+
+1365
+01:43:38,462 --> 01:43:40,881
+Sự dối trá kinh khủng đó thì sao?
+
+1366
+01:43:42,133 --> 01:43:43,425
+Không thể tha thứ.
+
+1367
+01:43:43,593 --> 01:43:45,051
+Ông ấy biết điều đó.
+
+1368
+01:43:45,803 --> 01:43:50,300
+Ông ấy đã sẳn sàng phá hủy
+nhân tính của mình, để cứu cả giống loài.
+
+1369
+01:43:50,308 --> 01:43:52,726
+- Ông ấy đã có một sự hy sinh to lớn.
+- Không.
+
+1370
+01:43:54,145 --> 01:43:59,024
+Sự hy sinh to lớn đã được thực hiện
+bởi những người trên Trái Đất, vì họ sắp chết rồi!
+
+1371
+01:43:59,483 --> 01:44:01,651
+Chính vì sự ngoan cố của ông ta
+
+1372
+01:44:02,069 --> 01:44:04,354
+mà ông ta đã quyết định
+họ không có cơ hội.
+
+1373
+01:44:04,822 --> 01:44:06,323
+Tôi rất tiếc Cooper...
+
+1374
+01:44:06,866 --> 01:44:08,425
+họ không có cơ hội.
+
+1375
+01:44:08,492 --> 01:44:10,619
+Không không.
+
+1376
+01:44:11,245 --> 01:44:12,746
+Chúng ta chính là tương lai.
+
+1377
+01:44:16,417 --> 01:44:18,335
+Cooper, tôi có thể làm gì đây?
+
+1378
+01:44:21,547 --> 01:44:23,381
+Để tôi về nhà.
+
+1379
+01:44:23,966 --> 01:44:25,984
+Cô hoàn toàn chắc chắn chứ?
+
+1380
+01:44:26,510 --> 01:44:29,312
+Phương án của ông ấy là chính xác
+ông ấy đã suy nghĩ nhiều năm rồi.
+
+1381
+01:44:29,680 --> 01:44:32,307
+- Việc đó là vô ích sao?
+- Chỉ đúng một nữa.
+
+1382
+01:44:33,267 --> 01:44:36,469
+Được rồi, làm sao tìm được
+nửa còn lại?
+
+1383
+01:44:36,854 --> 01:44:38,621
+Ở ngoài kia, trong hố đen.
+
+1384
+01:44:38,689 --> 01:44:41,524
+- Nhưng chúng ta đang ở Trái Đất.
+- Thì sao?
+
+1385
+01:44:42,860 --> 01:44:44,527
+Thì không thể tìm được.
+
+1386
+01:44:46,447 --> 01:44:49,115
+Lạy Chúa, họ đang
+thu dọn và chuyển đi.
+
+1387
+01:44:50,534 --> 01:44:52,619
+Họ định tìm kiếm thứ gì chứ?
+
+1388
+01:44:53,204 --> 01:44:54,445
+Sự sống sót.
+
+1389
+01:45:02,046 --> 01:45:03,129
+Chết tiệt.
+
+1390
+01:45:06,050 --> 01:45:09,944
+Murph, mọi người không có
+quyền được biết sao?
+
+1391
+01:45:10,471 --> 01:45:14,657
+Hỗn loạn cũng không giúp được gì
+ta phải tiếp tục làm việc, như mọi khi.
+
+1392
+01:45:14,725 --> 01:45:18,161
+Nhưng đó không phải là việc mà
+giáo sư Brand đã bắt chúng ta...
+
+1393
+01:45:18,229 --> 01:45:21,481
+Brand đã từ bỏ hy vọng
+tôi vẫn đang cố giải quyết nó.
+
+1394
+01:45:22,108 --> 01:45:23,191
+Vậy...
+
+1395
+01:45:24,610 --> 01:45:26,277
+cô có ý tưởng gì không?
+
+1396
+01:45:26,988 --> 01:45:28,321
+Một cảm giác.
+
+1397
+01:45:31,742 --> 01:45:33,743
+Tôi đã kể với cậu về
+bóng ma của tôi rồi đấy.
+
+1398
+01:45:35,746 --> 01:45:37,789
+Bố tôi nghĩ tôi gọi nó là ma
+
+1399
+01:45:38,249 --> 01:45:39,916
+vì tôi sợ nó.
+
+1400
+01:45:43,379 --> 01:45:44,913
+Nhưng tôi chưa hề sợ nó.
+
+1401
+01:45:46,924 --> 01:45:49,592
+Tôi gọi nó là mà bởi vì
+tôi cảm thấy nó giống...
+
+1402
+01:45:52,013 --> 01:45:53,680
+Nó giống như một con người.
+
+1403
+01:45:56,225 --> 01:45:57,990
+Nó đang cố nói với tôi điều gì đó.
+
+1404
+01:46:00,855 --> 01:46:03,999
+Nếu câu trả lời nằm ở Trái Đất
+nó nằm ngay đó
+
+1405
+01:46:04,316 --> 01:46:06,234
+bằng cách nào nó
+trong căn phòng đó.
+
+1406
+01:46:06,777 --> 01:46:08,528
+Nên tôi phải tìm ra nó.
+
+1407
+01:46:11,949 --> 01:46:13,700
+Chúng ta gần hết thời gian rồi.
+
+1408
+01:46:15,619 --> 01:46:17,720
+Mấy cái máy lọc khí này thì sao?
+
+1409
+01:46:17,788 --> 01:46:20,100
+Không, để lại cũng được
+dù gì tôi cũng ngủ đông mà.
+
+1410
+01:46:20,124 --> 01:46:21,708
+- Này Coop?
+- Sao?
+
+1411
+01:46:21,876 --> 01:46:23,999
+Tôi có một đề nghị cho
+cuộc hành trình quay về của anh.
+
+1412
+01:46:24,045 --> 01:46:26,996
+- Thế à, gì vậy?
+- Tôi tìm được một thứ từ hố đen.
+
+1413
+01:46:28,674 --> 01:46:30,258
+Tôi sẽ về nhà, Rom.
+
+1414
+01:46:30,426 --> 01:46:33,678
+Ừ, tôi biết, nhưng không tốn thời gian đâu.
+
+1415
+01:46:34,430 --> 01:46:36,564
+Có một cơ hội
+cho những người ở Trái Đất.
+
+1416
+01:46:37,016 --> 01:46:40,060
+- Nói tôi nghe.
+- Gargantua là một hố đen quay già.
+
+1417
+01:46:40,227 --> 01:46:44,105
+- Chúng tôi gọi nó là điểm kỳ dị nhẹ.
+- Nhẹ?
+
+1418
+01:46:44,273 --> 01:46:47,900
+Thật ra cũng không nhẹ mấy
+lực hút tối đa của nó quá nhanh nên
+
+1419
+01:46:47,902 --> 01:46:52,255
+nếu có gì đó bay vào nó đủ nhanh
+sẽ sống sót, máy thăm dò chẳng hạn.
+
+1420
+01:46:52,323 --> 01:46:57,100
+- Sau đó thì sao?
+- Phía sau rìa của nó hoàn toàn là bí ẩn.
+
+1421
+01:46:57,161 --> 01:47:00,413
+Nhưng sẽ ra sao
+nếu một máy thăm dò
+
+1422
+01:47:00,414 --> 01:47:03,500
+có thể vượt qua được điểm kì dị
+và truyền thông tin lượng tử về?
+
+1423
+01:47:03,501 --> 01:47:06,911
+Nếu anh ta được trang bị 
+một bộ năng lượng có thể rung được.
+
+1424
+01:47:06,921 --> 01:47:09,911
+Máy thăm dò trở thành "anh ta"
+từ khi nào vậy, giáo sư?
+
+1425
+01:47:10,257 --> 01:47:12,307
+TARS là một ứng cử viên sáng giá.
+
+1426
+01:47:12,843 --> 01:47:14,863
+Tôi đã nói với anh ấy
+nên tìm kiếm thứ gì rồi.
+
+1427
+01:47:14,930 --> 01:47:17,642
+Tôi sẽ cần bộ phát tín hiệu cũ
+của KIPP, Cooper.
+
+1428
+01:47:17,807 --> 01:47:19,300
+Anh sẽ làm thế vì chúng tôi sao?
+
+1429
+01:47:19,308 --> 01:47:23,830
+Trước khi than khóc, hãy nhớ rằng tôi là
+một người máy, tôi làm mọi việc anh yêu cầu.
+
+1430
+01:47:24,146 --> 01:47:25,705
+Đèn của anh hỏng rồi à.
+
+1431
+01:47:25,773 --> 01:47:27,413
+Tôi đâu có đùa.
+
+1432
+01:47:29,944 --> 01:47:33,294
+Tôi sẽ cần TARS lấy một số
+bộ phận từ KIPP.
+
+1433
+01:47:33,360 --> 01:47:35,860
+Tôi sợ điều đó sẽ làm hỏng
+chức năng lưu trữ của anh ta đấy.
+
+1434
+01:47:35,866 --> 01:47:37,367
+Tôi sẽ giám sát.
+
+1435
+01:47:37,701 --> 01:47:38,741
+Được rồi.
+
+1436
+01:47:38,910 --> 01:47:43,749
+Tiến sĩ Mann, chúng ta cần tìm 3 địa điểm
+1 cho phòng thí nghiệm, 2 để sống.
+
+1437
+01:47:43,750 --> 01:47:46,350
+Khi những mô-đun đó hạ cánh
+ta sẽ không muốn phải di chuyển nó.
+
+1438
+01:47:46,380 --> 01:47:48,999
+Tôi có thể đưa anh đến chổ
+các máy thăm dò, nhưng tôi không nghĩ
+
+1439
+01:47:49,090 --> 01:47:51,960
+những điều kiện này sẽ giữ được lâu
+tôi nghĩ chúng ta nên đợi.
+
+1440
+01:47:51,962 --> 01:47:54,794
+CASE đang bay xuống
+với tất cả những trang thiết bị.
+
+1441
+01:47:54,969 --> 01:47:57,999
+Tôi rất hy vọng tìm được
+những địa điểm đó trước khi trời tối.
+
+1442
+01:47:59,723 --> 01:48:02,905
+Chỗ này thường có gió giật mạnh lắm.
+
+1443
+01:48:03,227 --> 01:48:04,349
+Được rồi.
+
+1444
+01:48:04,522 --> 01:48:06,890
+- Anh cần có bộ truyền tín hiệu.
+- Có rồi.
+
+1445
+01:48:06,900 --> 01:48:08,640
+- Đã nạp đầy năng lượng chưa?
+- Rồi.
+
+1446
+01:48:09,024 --> 01:48:10,064
+Theo tôi.
+
+1447
+01:48:10,862 --> 01:48:13,132
+TARS, 72 tiếng là xong nhé?
+
+1448
+01:48:13,195 --> 01:48:14,505
+Nghe rõ, Cooper.
+
+1449
+01:48:20,700 --> 01:48:23,940
+Brand đã nói với tôi lí do
+mà anh muốn quay về.
+
+1450
+01:48:25,580 --> 01:48:28,600
+Nhưng tôi muốn nhắc lại
+nếu lần trước tôi quên nói
+
+1451
+01:48:28,670 --> 01:48:32,999
+là nhiệm vụ như chúng ta đang làm
+sẽ rất cần có thêm một kĩ sư nữa.
+
+1452
+01:48:34,675 --> 01:48:39,400
+Bay chậm chạm thôi ông tướng
+an toàn là trên hết mà CASE, nhớ chứ.
+
+1453
+01:48:39,552 --> 01:48:41,302
+An toàn là trên hết, Cooper.
+
+1454
+01:48:42,558 --> 01:48:45,858
+Tôi phải nói với anh Mann
+tôi rất vinh dự được tham gia.
+
+1455
+01:48:45,932 --> 01:48:51,100
+Nhưng khi chúng ta dựng trại và
+những mô-đun xong, tôi cũng xong việc.
+
+1456
+01:48:51,358 --> 01:48:52,688
+Tôi sẽ về nhà.
+
+1457
+01:49:00,700 --> 01:49:04,500
+Anh có ràng buộc, nhưnh cho dù
+không có gia đình đi nữa
+
+1458
+01:49:04,622 --> 01:49:09,382
+tôi có thể đảm bảo với anh rằng
+những năm tới với mọi người sẽ tuyệt lắm.
+
+1459
+01:49:09,752 --> 01:49:13,384
+Những cảm xúc đó chính là nền tảng
+
+1460
+01:49:13,756 --> 01:49:16,996
+khiến chúng ta trở thành con người
+không nên xem nhẹ chúng.
+
+1461
+01:49:24,808 --> 01:49:27,590
+- Chị bị ho lâu chưa?
+- Một thời gian rồi.
+
+1462
+01:49:37,950 --> 01:49:39,870
+Mẹ để cháu chơi trong này.
+
+1463
+01:49:41,784 --> 01:49:43,036
+Cháu không động vào
+đồ của cô đâu.
+
+1464
+01:50:14,024 --> 01:50:15,746
+Cứ từ từ thôi.
+
+1465
+01:50:20,781 --> 01:50:24,656
+Anh có biết vì sao chúng ta
+không gửi máy móc đi thay không?
+
+1466
+01:50:24,782 --> 01:50:29,712
+Máy móc không ứng biến tốt
+không thể lập trình nổi sợ chết cho chúng.
+
+1467
+01:50:30,291 --> 01:50:32,790
+Bản năng sinh tồn của chúng ta
+là một trong những thứ tuyệt vời nhất
+
+1468
+01:50:32,793 --> 01:50:36,335
+để truyền cảm hứng
+như anh chẳng hạn.
+
+1469
+01:50:37,050 --> 01:50:38,382
+Một người cha
+
+1470
+01:50:38,882 --> 01:50:42,100
+với bản năng sinh tồn
+dựa vào những đứa con của mình.
+
+1471
+01:50:43,053 --> 01:50:47,923
+Nghiên cứu cho thấy trước khi chết
+chúng ta thấy gì, anh biết không?
+
+1472
+01:50:49,435 --> 01:50:52,100
+Con cái chúng ta, gương mặt chúng.
+
+1473
+01:50:52,230 --> 01:50:54,980
+Trong giờ phút sinh tử
+trí não chúng ta sẽ cố gắng
+
+1474
+01:50:54,982 --> 01:50:56,792
+nhiều hơn bình thường để sống sót.
+
+1475
+01:50:57,400 --> 01:50:58,740
+Vì con cái chúng ta.
+
+1476
+01:50:59,320 --> 01:51:00,572
+Thở sâu nào.
+
+1477
+01:51:02,865 --> 01:51:06,615
+Này, cháu là Coop phải không
+cháu ngồi đây được không?
+
+1478
+01:51:06,910 --> 01:51:09,242
+Tệ lắm, họ không thể ở đây được.
+
+1479
+01:51:09,955 --> 01:51:11,245
+- Được chứ?
+- Ừ.
+
+1480
+01:51:19,590 --> 01:51:21,050
+TARS, sao lâu vậy?
+
+1481
+01:51:21,216 --> 01:51:24,091
+Giáo sư, tôi gặp vấn đề
+khi hoàn tất khởi động lại.
+
+1482
+01:51:24,261 --> 01:51:25,801
+Tôi không hiểu.
+
+1483
+01:51:32,603 --> 01:51:33,855
+Thật khôi hài.
+
+1484
+01:51:35,939 --> 01:51:37,561
+Khi tôi rời Trái Đất
+
+1485
+01:51:38,565 --> 01:51:40,647
+tôi nghĩ tôi đã sẳn sàng để chết.
+
+1486
+01:51:42,696 --> 01:51:44,026
+Sự thật là...
+
+1487
+01:51:46,240 --> 01:51:51,540
+Tôi chưa bao giờ nghĩ rằng
+hành tinh của tôi sẽ không thể sống được.
+
+1488
+01:51:53,957 --> 01:51:56,489
+Mọi chuyện đã không như dự đoán.
+
+1489
+01:51:56,460 --> 01:51:57,500
+Đi thôi.
+
+1490
+01:52:05,969 --> 01:52:08,961
+Được rồi, sao cháu không
+thở sâu một chút nhỉ.
+
+1491
+01:52:13,562 --> 01:52:14,982
+Chuyện gì đây?
+
+1492
+01:52:15,396 --> 01:52:19,428
+- Anh đang làm gì vậy?
+- Xin lỗi, tôi sẽ không để các người đi.
+
+1493
+01:52:19,566 --> 01:52:21,999
+Chúng ta sẽ cần nó
+để hoàn thành nhiệm vụ
+
+1494
+01:52:22,236 --> 01:52:25,856
+một khi những người khác nhận ra
+hành tinh này không thể sống được.
+
+1495
+01:52:25,950 --> 01:52:28,900
+Chúng ta không thể sống ở đây
+tôi rất tiếc.
+
+1496
+01:52:29,159 --> 01:52:30,199
+Tôi rất tiếc.
+
+1497
+01:52:39,962 --> 01:52:43,092
+- Họ không thể ở lại đây nữa.
+- Anh phải đi khỏi đây ngay.
+
+1498
+01:52:43,260 --> 01:52:46,800
+Để tôi nói cho anh rõ
+anh phải có trách nhiệm...
+
+1499
+01:52:46,970 --> 01:52:50,100
+- Lạy Chúa!
+- Coop, lấy đồ cho cô về đi con.
+
+1500
+01:52:50,431 --> 01:52:52,510
+Bố đâu có dạy anh trở nên 
+ngu ngốc thế này đâu Tom.
+
+1501
+01:52:52,516 --> 01:52:56,801
+Bố đâu có dạy anh, là ông ngoại dạy
+và ông đang được chôn cạnh mẹ và Jesse.
+
+1502
+01:52:57,190 --> 01:52:59,860
+Anh đã làm giả
+toàn bộ dữ liệu sao?
+
+1503
+01:53:01,567 --> 01:53:02,650
+Đúng.
+
+1504
+01:53:06,655 --> 01:53:08,364
+Không có bề mặt nào cả sao?
+
+1505
+01:53:08,532 --> 01:53:09,699
+Không.
+
+1506
+01:53:10,659 --> 01:53:12,660
+Tôi đã cố hoàn thành nhiệm vụ Cooper
+
+1507
+01:53:12,828 --> 01:53:17,999
+nhưng tôi biết từ ngày đầu tiên đến đây
+rằng nơi này chẳng có gì cả.
+
+1508
+01:53:18,459 --> 01:53:22,253
+Tôi đã dằn vặt với
+sự cám dỗ đó hàng năm trời
+
+1509
+01:53:22,880 --> 01:53:24,964
+nhưng tôi biết rằng
+
+1510
+01:53:25,299 --> 01:53:28,134
+nếu tôi tiếp tục nhấn cái nút đó thì
+
+1511
+01:53:28,427 --> 01:53:30,428
+sẽ có ai đó đến cứu tôi.
+
+1512
+01:53:31,472 --> 01:53:32,999
+Đồ hèn nhát.
+
+1513
+01:53:33,807 --> 01:53:34,849
+Đúng.
+
+1514
+01:53:40,272 --> 01:53:41,314
+Đúng.
+
+1515
+01:53:43,233 --> 01:53:44,275
+Đúng.
+
+1516
+01:53:45,527 --> 01:53:46,569
+Đúng.
+
+1517
+01:53:58,081 --> 01:54:02,927
+Nghe này, nếu anh không đi
+hãy để gia đình anh đi, hãy cứu họ.
+
+1518
+01:54:03,128 --> 01:54:05,521
+Và chui xuống đất
+sống cùng em sao?
+
+1519
+01:54:05,589 --> 01:54:07,670
+Cầu nguyện để bố
+đến cứu chúng ta sao?
+
+1520
+01:54:07,674 --> 01:54:11,340
+Bố không quay về đâu, không bao giờ
+chuyện này em là người quyết định.
+
+1521
+01:54:11,345 --> 01:54:13,421
+Em sẽ cứu tất cả mọi người sao?
+
+1522
+01:54:13,597 --> 01:54:16,590
+- Bố đã không làm được.
+- Bố thậm chí chẳng thèm thử!
+
+1523
+01:54:16,600 --> 01:54:18,768
+Bố chỉ bỏ rơi chúng ta thôi!
+
+1524
+01:54:19,520 --> 01:54:21,512
+Ông ấy để chúng ta chết ở đây.
+
+1525
+01:54:22,022 --> 01:54:23,889
+Sẽ không có ai đi theo em hết.
+
+1526
+01:54:27,402 --> 01:54:30,412
+Anh lại muốn để cho
+con anh chết sao?
+
+1527
+01:54:33,116 --> 01:54:34,408
+Ra ngoài.
+
+1528
+01:54:35,285 --> 01:54:36,819
+Và đừng quay lại nữa.
+
+1529
+01:54:41,500 --> 01:54:43,534
+Cháu có thể giữ đồ của cô luôn.
+
+1530
+01:54:54,263 --> 01:54:55,638
+Dừng lại đi!
+
+1531
+01:54:58,642 --> 01:55:00,226
+Không không.
+
+1532
+01:55:01,311 --> 01:55:04,488
+Tiến sĩ Mann, có 50% cơ hội anh
+sẽ giết chính mình đấy.
+
+1533
+01:55:05,023 --> 01:55:07,324
+Lâu rồi tôi mới thấy
+một tỉ lệ tốt như vậy.
+
+1534
+01:55:27,462 --> 01:55:29,297
+Đừng phán xét tôi Cooper.
+
+1535
+01:55:30,048 --> 01:55:32,300
+Anh chưa từng
+bị thử thách như tôi đâu.
+
+1536
+01:55:32,926 --> 01:55:34,385
+Rất ít người bị.
+
+1537
+01:55:42,728 --> 01:55:44,100
+Cô đã cố hết sức rồi Murph.
+
+1538
+01:55:53,405 --> 01:55:54,980
+Anh cảm thấy nó phải không?
+
+1539
+01:55:56,450 --> 01:55:58,284
+Bản năng sinh tồn.
+
+1540
+01:55:59,202 --> 01:56:03,839
+Nó điều khiển tôi và tất cả chúng ta
+và chính nó sẽ cứu chúng ta.
+
+1541
+01:56:04,708 --> 01:56:08,044
+Vì tôi muốn cứu sống
+tất cả chúng ta, vì anh, Cooper.
+
+1542
+01:56:13,216 --> 01:56:16,761
+Tôi xin lỗi, tôi không thể nhìn anh
+phải chịu đựng thế này, tôi xin lỗi.
+
+1543
+01:56:17,095 --> 01:56:19,764
+Tôi tưởng tôi có thể
+nhưng tôi không thể.
+
+1544
+01:56:20,849 --> 01:56:23,017
+Tôi ở đây, vì anh.
+
+1545
+01:56:23,310 --> 01:56:25,353
+Hãy nghe tôi Cooper.
+
+1546
+01:56:26,146 --> 01:56:27,480
+Tôi ở ngay đây.
+
+1547
+01:56:29,316 --> 01:56:30,650
+Anh không cô đơn đâu.
+
+1548
+01:56:40,369 --> 01:56:41,999
+Anh có nhìn thấy con anh không?
+
+1549
+01:56:45,123 --> 01:56:46,457
+Không sao đâu.
+
+1550
+01:56:47,417 --> 01:56:49,168
+Chúng đang ở bên cạnh anh đấy.
+
+1551
+01:56:53,048 --> 01:56:55,933
+Giáo sự Brand có đọc cho anh
+bài thơ đó trước khi anh đi không?
+
+1552
+01:56:56,468 --> 01:56:57,968
+Anh có nhớ không?
+
+1553
+01:57:00,347 --> 01:57:03,515
+Đừng đi vào đêm tối
+bằng những bước chân nhẹ
+
+1554
+01:57:04,935 --> 01:57:09,480
+Tuổi già phải bùng cháy
+say cuồng trong lúc cuối ngày
+
+1556
+01:57:11,066 --> 01:57:13,842
+Hãy giận dữ, giận dữ
+chống lại ánh sáng đang dần chết
+
+1557
+01:57:38,093 --> 01:57:39,760
+Brand, cứu tôi!
+
+1558
+01:57:39,928 --> 01:57:41,887
+- Cứu tôi!
+- Cooper?
+
+1559
+01:57:48,603 --> 01:57:49,812
+CASE!
+
+1560
+01:57:50,188 --> 01:57:51,480
+Không có dưỡng khí.
+
+1561
+01:57:52,315 --> 01:57:53,524
+Khí Ammoniac...
+
+1562
+01:57:54,609 --> 01:57:57,111
+Cooper, Cooper chúng tôi đến đây, CASE.
+
+1563
+01:57:57,279 --> 01:57:59,196
+- Xác định được rồi.
+- Nhanh lên nhanh lên.
+
+1564
+01:57:59,364 --> 01:58:01,449
+Cất cánh.
+
+1565
+01:58:13,003 --> 01:58:15,212
+Cooper, chúng tôi đang đến
+cứ ở đó, đừng nói gì cả.
+
+1566
+01:58:15,380 --> 01:58:17,673
+Cố gắng hạn chế hơi thở đi
+chúng tôi sắp đến rồi.
+
+1567
+01:58:21,344 --> 01:58:23,345
+Có một mã khóa.
+
+1568
+01:58:23,513 --> 01:58:26,766
+Yêu cầu có con người để truy cập.
+
+1569
+01:58:31,813 --> 01:58:33,314
+Phần của anh hết đấy.
+
+1570
+01:58:41,531 --> 01:58:42,990
+Cố gắng đừng thở.
+
+1571
+01:58:43,992 --> 01:58:45,659
+Chúng tôi đang đến
+chúng tôi đến ngay đây.
+
+1572
+01:58:45,827 --> 01:58:47,953
+CASE, nhanh lên nhanh lên.
+
+1573
+01:58:48,121 --> 01:58:50,831
+Chúng ta phải đi nhanh hơn CASE
+nhanh hơn, nhanh hơn, nhanh hơn!
+
+1574
+01:58:55,337 --> 01:58:57,046
+Cứ ở đấy nhé, cố lên.
+
+1575
+01:59:03,553 --> 01:59:06,947
+Thấy rồi, tôi thấy anh ấy rồi CASE
+bay qua phải.
+
+1576
+01:59:25,867 --> 01:59:27,409
+Cooper, Cooper!
+
+1577
+01:59:27,786 --> 01:59:28,869
+Tôi đây!
+
+1578
+01:59:52,102 --> 01:59:54,303
+Dữ liệu này chẳng hợp lí gì cả.
+
+1579
+02:00:02,529 --> 02:00:03,779
+Tôi xin lỗi.
+
+1580
+02:00:04,114 --> 02:00:06,699
+- Cái gì?
+- Mann đã nói dối!
+
+1581
+02:00:14,457 --> 02:00:16,250
+Đi, đi mau.
+
+1582
+02:00:17,335 --> 02:00:18,377
+Romilly.
+
+1583
+02:00:18,753 --> 02:00:19,795
+Romilly.
+
+1584
+02:00:20,130 --> 02:00:22,548
+Romilly, anh có nghe không, Romilly?
+
+1585
+02:00:23,133 --> 02:00:25,134
+Lùi lại đi giáo sư, lùi lại.
+
+1586
+02:00:33,059 --> 02:00:35,644
+- Romilly...
+- Romilly, anh có nghe không?
+
+1587
+02:00:38,648 --> 02:00:39,982
+Cậu canh chừng đi.
+
+1588
+02:00:41,151 --> 02:00:42,276
+Chị Lois?
+
+1589
+02:00:42,777 --> 02:00:45,679
+- Thận trọng để ở đâu vậy hả CASE?
+- An toàn trước mà Cooper.
+
+1590
+02:00:46,656 --> 02:00:50,075
+Romilly, Romilly anh có nghe không
+tôi Brand đây.
+
+1591
+02:00:52,954 --> 02:00:53,996
+Romilly?
+
+1592
+02:00:54,164 --> 02:00:56,749
+Tiến sĩ Brand, Cooper
+đã có một vụ nổ.
+
+1593
+02:00:57,375 --> 02:00:59,168
+Do tiến sĩ Mann sắp đặt trước.
+
+1594
+02:01:26,780 --> 02:01:28,822
+Là TARS, TARS, hướng 10 giờ!
+
+1595
+02:01:35,205 --> 02:01:37,164
+Báo cho tôi biết khi TARS lên tàu.
+
+1596
+02:01:40,794 --> 02:01:42,670
+Romilly đã không thể sống sót.
+
+1597
+02:01:43,880 --> 02:01:45,547
+Tôi đã không thể cứu ông ấy.
+
+1598
+02:01:45,715 --> 02:01:47,195
+- TARS đã lên tàu.
+- Giờ để tôi điều khiển.
+
+1599
+02:01:47,342 --> 02:01:50,419
+- Tìm được tàu Ranger chưa?
+- Hắn đang bay lên quỹ đạo.
+
+1600
+02:01:50,387 --> 02:01:53,389
+Nếu hắn chiếm được con tàu
+chúng ta xem như xong.
+
+1601
+02:01:54,599 --> 02:01:57,559
+- Hắn đã lừa chúng ta?
+- Hắn vẫn đang lừa chúng ta.
+
+1602
+02:01:59,562 --> 02:02:02,064
+Tôi sẽ gặp hai mẹ con dưới lầu
+ra xe đợi đi.
+
+1603
+02:02:09,906 --> 02:02:14,418
+Nhanh nào, đưa túi cho chú
+lên ghế sau đi, lên ghế sau ngay đi.
+
+1604
+02:02:19,749 --> 02:02:21,667
+Tiến sĩ Mann, trả lời đi.
+
+1605
+02:02:22,293 --> 02:02:24,378
+Tiến sĩ Mann, trả lời đi.
+
+1606
+02:02:24,546 --> 02:02:26,920
+Hắn ta không biết
+quy trình kết nối với Endurance.
+
+1607
+02:02:26,923 --> 02:02:29,825
+- Chế độ lái tự động biết đấy.
+- Trừ khi TARS đã vô hiệu hóa nó.
+
+1608
+02:02:30,635 --> 02:02:31,675
+Hay lắm.
+
+1609
+02:02:31,845 --> 02:02:34,965
+- Thiết lập lòng tin của anh bao nhiêu TARS?
+- Chắc chắn là thấp hơn anh.
+
+1610
+02:02:38,393 --> 02:02:41,933
+Không được cố kết nối
+tôi nhắc lại, không được cố kết nối.
+
+1611
+02:02:42,105 --> 02:02:43,145
+Làm ở trả...
+
+1612
+02:03:42,582 --> 02:03:45,100
+Chế độ tự động kết nối bị chặn.
+
+1613
+02:03:45,122 --> 02:03:47,792
+- Vượt quyền.
+- Không có quyền.
+
+1614
+02:03:48,505 --> 02:03:49,835
+Vượt quyền.
+
+1615
+02:03:50,340 --> 02:03:52,212
+Không có quyền.
+
+1616
+02:03:56,345 --> 02:04:00,475
+Không được cố kết nối
+tôi nhắc lại, không được cố kết nối, trả...
+
+1617
+02:04:44,269 --> 02:04:46,439
+Bay thật chậm đến Endurance.
+
+1618
+02:05:10,960 --> 02:05:12,540
+Kết nối không hoàn tất.
+
+1619
+02:05:12,714 --> 02:05:14,754
+- Vượt quyền.
+- Khóa cửa.
+
+1620
+02:05:22,557 --> 02:05:25,097
+- Hắn ta kết nối được chưa vậy?
+- Không hoàn hảo.
+
+1621
+02:05:26,936 --> 02:05:28,186
+Tiến sĩ Mann, không...
+
+1622
+02:05:49,667 --> 02:05:52,669
+Mở khóa cửa.
+
+1623
+02:06:01,221 --> 02:06:04,721
+Tiến sĩ Mann, đừng,
+tôi nhắc lại, không được mở cửa.
+
+1624
+02:06:05,058 --> 02:06:06,933
+Tôi nhắc lại, không được mở cửa.
+
+1625
+02:06:07,101 --> 02:06:09,999
+Nếu anh mở cửa
+sẽ làm giảm áp suất không khí.
+
+1626
+02:06:35,838 --> 02:06:38,560
+- Hắn mở được cửa thoát khí thì sao?
+- Không hay đâu.
+
+1627
+02:06:44,010 --> 02:06:46,800
+Được rồi, lùi lại dùng tên lửa đẩy
+tất cả mọi thứ CASE.
+
+1628
+02:06:46,810 --> 02:06:48,520
+- Tên lửa đẩy đã đầy nhiên liệu.
+- Quay lại!
+
+1629
+02:06:48,685 --> 02:06:50,850
+Chuyển tín hiệu liên lạc của tôi
+đến máy tính trên tàu đó
+
+1630
+02:06:50,853 --> 02:06:53,100
+và phát nó thông qua kênh khẩn cấp.
+
+1631
+02:06:53,106 --> 02:06:54,146
+Tiến sĩ Mann...
+
+1632
+02:06:56,734 --> 02:06:59,609
+Tôi nhắc lại, không được mở
+cửa khoang bên trong, tôi nhắc lại...
+
+1633
+02:06:59,780 --> 02:07:00,920
+Brand đấy à?
+
+1634
+02:07:01,656 --> 02:07:03,850
+Tôi không biết anh ta
+đã nói gì với cô
+
+1635
+02:07:03,860 --> 02:07:06,730
+nhưng tôi đang nắm quyền
+điểu khiển tàu Endurance.
+
+1636
+02:07:06,995 --> 02:07:09,435
+Sau đó chúng ta có thể tiếp tục
+nói về việc hoàn thành sứ mệnh.
+
+1637
+02:07:12,502 --> 02:07:14,212
+Tiến sĩ Mann, hãy nghe tôi.
+
+1638
+02:07:15,003 --> 02:07:17,003
+Điều này không chỉ liên quan đến tôi
+
+1639
+02:07:17,630 --> 02:07:20,880
+hay Cooper, điều này liên quan
+đến cả nhân loại.
+
+1640
+02:07:21,470 --> 02:07:22,890
+Có một giây phút...
+
+1641
+02:07:29,225 --> 02:07:30,557
+Nó không an...
+
+1642
+02:07:38,860 --> 02:07:39,900
+Lạy Chúa.
+
+1643
+02:07:58,212 --> 02:08:02,572
+- Cooper không thể dùng nhiên liệu để...
+- Phân tích vòng quay của tàu Endurance.
+
+1644
+02:08:07,432 --> 02:08:09,642
+- Cooper, anh đang làm gì vậy?
+- Kết nối.
+
+1645
+02:08:14,228 --> 02:08:17,200
+Tàu Endurance đang quay với tốc độ
+67 hoặc 68 vòng một phút.
+
+1646
+02:08:17,231 --> 02:08:19,850
+Được rồi, chuẩn bị dùng tên lửa đẩy
+để cân bằng tốc độ quay.
+
+1647
+02:08:19,859 --> 02:08:21,941
+- Điều đó là không thể được.
+- Không...
+
+1648
+02:08:22,110 --> 02:08:23,480
+Đó là điều cần thiết.
+
+1649
+02:08:34,916 --> 02:08:37,086
+Tàu Endurance đang lao vào khí quyển.
+
+1650
+02:08:41,130 --> 02:08:43,170
+Nó không có lớp chống nhiệt.
+
+1651
+02:08:46,302 --> 02:08:48,052
+- CASE, sẳn sàng chưa?
+- Sẳn sàng.
+
+1652
+02:08:56,480 --> 02:08:59,650
+Cooper, không có thời gian 
+mà thận trọng nữa đâu.
+
+1653
+02:09:01,192 --> 02:09:03,654
+CASE, nếu tôi ngất đi
+anh điều khiển nhé.
+
+1654
+02:09:03,820 --> 02:09:06,279
+TARS, chuẩn bị kết nối thủ công.
+
+1655
+02:09:13,329 --> 02:09:14,829
+Tàu Endurance đang bị nóng.
+
+1656
+02:09:14,997 --> 02:09:16,329
+Còn 6m.
+
+1657
+02:09:16,499 --> 02:09:18,999
+Tôi cần sang trái 3 độ, Cooper.
+
+1658
+02:09:19,168 --> 02:09:21,168
+Còn 3m.
+
+1659
+02:09:21,337 --> 02:09:23,837
+Cooper...thẳng hàng rồi.
+
+1660
+02:09:24,002 --> 02:09:25,584
+Bắt đầu quay!
+
+1661
+02:10:07,172 --> 02:10:08,382
+Cố lên TARS.
+
+1662
+02:10:16,642 --> 02:10:18,182
+Cố lên TARS!
+
+1663
+02:10:29,405 --> 02:10:31,825
+- Đã khóa kết nối, Cooper.
+- Khóa kết nối, đảo ngược hướng quay!
+
+1664
+02:10:39,707 --> 02:10:41,037
+Từ từ.
+
+1665
+02:10:42,210 --> 02:10:43,540
+Từ từ thôi.
+
+1666
+02:10:49,383 --> 02:10:50,883
+Tên lửa đẩy.
+
+1667
+02:10:58,851 --> 02:11:00,351
+Động cơ chính hoạt động.
+
+1668
+02:11:06,108 --> 02:11:08,820
+Thoát ra khỏi quỹ đạo
+cố lên nào bé cưng.
+
+1669
+02:11:16,827 --> 02:11:18,497
+Tắt động cơ chính ngay!
+
+1670
+02:11:19,750 --> 02:11:21,420
+Được rồi, đã thoát khỏi quỹ đạo.
+
+1671
+02:11:28,756 --> 02:11:31,931
+Được rồi, trò tiếp theo nào.
+
+1672
+02:11:33,470 --> 02:11:37,305
+Trò đó phải hay đấy
+chúng ta đang bị Gargantua hút về.
+
+1673
+02:11:38,224 --> 02:11:39,264
+Chết tiệt.
+
+1674
+02:11:39,767 --> 02:11:41,557
+- CASE, điều khiển đi.
+- Rõ.
+
+1675
+02:12:31,527 --> 02:12:34,100
+Cooper, chúng ta đang
+trôi về Gargantua.
+
+1676
+02:12:35,197 --> 02:12:37,159
+Tôi dùng động cơ chính nhé?
+
+1677
+02:12:37,322 --> 02:12:38,362
+Không.
+
+1678
+02:12:38,951 --> 02:12:41,201
+Chúng ta phải để tàu trôi
+càng xa càng tốt.
+
+1679
+02:12:50,004 --> 02:12:52,999
+- Để tôi lái.
+- Có cả tin xấu lẫn tin tốt.
+
+1680
+02:12:53,049 --> 02:12:56,979
+Ừ, tôi từng nghe câu đó rồi TARS
+nói thẳng ra đi.
+
+1681
+02:13:05,520 --> 02:13:08,890
+Bộ cứu hộ khẩn cấp đã hoạt động
+hệ thống đã ổn định, tất cả đều tốt.
+
+1682
+02:13:08,898 --> 02:13:09,938
+Tốt.
+
+1683
+02:13:10,358 --> 02:13:13,860
+Được rồi, bộ định vị
+đã hỏng hoàn toàn.
+
+1684
+02:13:13,861 --> 02:13:16,989
+Chúng ta không đủ nguồn lực
+để quay về Trái Đất, nhưng
+
+1685
+02:13:16,990 --> 02:13:19,240
+ta vẫn có thể bay đến
+hành tinh của Edmund.
+
+1686
+02:13:19,241 --> 02:13:20,571
+Còn nhiên liệu?
+
+1687
+02:13:20,990 --> 02:13:23,790
+Không đủ, nhưng tôi có một kế hoạch.
+
+1688
+02:13:24,121 --> 02:13:28,121
+Chúng ta nhờ hố đen Gargantua
+kéo chúng ta đến sát rìa của nó.
+
+1689
+02:13:28,626 --> 02:13:31,999
+Sau đó dùng tàu đẩy chúng ta văng ra
+thẳng đến hành tinh của Edmund.
+
+1690
+02:13:32,046 --> 02:13:34,710
+- Tự điểu khiển sao?
+- Tôi ở đây để làm việc đó mà.
+
+1691
+02:13:34,715 --> 02:13:37,427
+Tôi sẽ đưa chúng ta đến
+rất gần với quỹ đạo cho phép.
+
+1692
+02:13:37,593 --> 02:13:40,259
+- Còn sự chênh lệch thời gian thì sao?
+- Không ai trong chúng ta còn phải lo
+
+1693
+02:13:40,260 --> 02:13:42,200
+về thuyết tương đối nữa rồi
+tiến sĩ Brand.
+
+1694
+02:13:46,560 --> 02:13:48,060
+Tôi xin lỗi Cooper.
+
+1695
+02:13:51,190 --> 02:13:54,440
+Một khi chúng ta đạt được đủ tốc độ
+xung quanh Gargantua
+
+1696
+02:13:54,777 --> 02:13:56,909
+ta sẽ dùng tên lửa đẩy
+của tàu Lander 1
+
+1697
+02:13:57,113 --> 02:13:59,703
+và tàu Ranger 2 làm lực đẩy
+
+1698
+02:14:00,574 --> 02:14:02,874
+kéo chúng ta thoát khỏi
+lực hút của hố đen.
+
+1699
+02:14:04,912 --> 02:14:07,582
+Kết nối đến tàu Lander đã bị hỏng
+
+1700
+02:14:07,748 --> 02:14:10,080
+nên chúng ta sẽ phải tự điều khiển nó.
+
+1701
+02:14:11,293 --> 02:14:14,920
+Khi tàu Lander 1 hết năng lượng
+TARS sẽ phải tách ra
+
+1702
+02:14:14,922 --> 02:14:16,832
+và bị kéo vào hố đen.
+
+1703
+02:14:17,258 --> 02:14:19,218
+Sao TARS lại phải tách ra?
+
+1704
+02:14:19,382 --> 02:14:21,522
+Chúng ta phải giảm bớt trọng lượng
+để thoát khỏi lực hút này.
+
+1705
+02:14:21,595 --> 02:14:22,970
+Định luật 3 của Newton.
+
+1706
+02:14:23,140 --> 02:14:25,999
+Cách duy nhất mà loài người
+có thể đi đến được một nơi nào đó
+
+1707
+02:14:26,016 --> 02:14:27,659
+là phải để một thứ gì đó lại.
+
+1708
+02:14:27,727 --> 02:14:30,930
+Cooper, anh không thể bắt TARS
+làm việc đó thay chúng ta được.
+
+1709
+02:14:30,940 --> 02:14:34,940
+Anh ta là người máy, chúng ta
+không phải yêu cầu anh ta thứ gì cả.
+
+1710
+02:14:34,942 --> 02:14:36,234
+Cooper, anh là đồ khốn.
+
+1711
+02:14:36,610 --> 02:14:38,610
+Xin lỗi, cô ở bên đó 
+nói lời chia tay nhé.
+
+1712
+02:14:38,863 --> 02:14:41,113
+Đó là những gì
+chúng tôi định làm Brand.
+
+1713
+02:14:41,450 --> 02:14:44,070
+Đó là hy vọng duy nhất chúng ta có
+để cứu những người trên Trái Đất.
+
+1714
+02:14:44,075 --> 02:14:47,450
+Nếu tôi có thể tìm được cách
+truyền thông tin về lượng tử từ trong đó
+
+1715
+02:14:47,455 --> 02:14:49,290
+họ vẫn có thể sống sót được.
+
+1716
+02:14:50,330 --> 02:14:52,960
+Hy vọng vẫn còn ai đó để cứu.
+
+1717
+02:15:21,450 --> 02:15:23,315
+Đã đạt vận tốc tối đa.
+
+1718
+02:15:24,365 --> 02:15:26,865
+Chuẩn bị đánh lửa động cơ.
+
+1719
+02:15:27,036 --> 02:15:28,116
+Sẳn sàng chưa?
+
+1720
+02:15:28,290 --> 02:15:29,710
+Sẳn sàng.
+
+1721
+02:15:29,870 --> 02:15:31,040
+Sẳn sàng.
+
+1722
+02:15:31,210 --> 02:15:33,000
+Bộ đánh lửa động cơ chính
+3...
+
+1723
+02:15:33,167 --> 02:15:34,337
+2...
+
+1724
+02:15:34,962 --> 02:15:36,794
+1...bắt đầu.
+
+1725
+02:15:50,226 --> 02:15:51,478
+Coi nào bé cưng.
+
+1726
+02:15:52,642 --> 02:15:54,912
+Động cơ tàu Lander 1
+theo hiệu lệnh.
+
+1727
+02:15:55,150 --> 02:15:56,190
+3...
+
+1728
+02:15:56,607 --> 02:15:57,729
+2...
+
+1729
+02:15:57,900 --> 02:15:59,402
+1...bắt đầu
+
+1730
+02:16:04,740 --> 02:16:07,322
+Động cơ tàu Ranger 2
+theo hiệu lệnh.
+
+1731
+02:16:07,493 --> 02:16:09,865
+3...2...1...
+
+1732
+02:16:10,410 --> 02:16:11,580
+- Bắt đầu.
+- Đẩy!
+
+1733
+02:16:21,715 --> 02:16:24,999
+Kế hoạch nho nhỏ này
+sẽ làm chúng ta mất 51 năm đấy.
+
+1734
+02:16:25,761 --> 02:16:28,461
+Giọng ông già 120 tuổi
+nghe còn tốt chán nhỉ.
+
+1735
+02:16:43,652 --> 02:16:46,822
+Tàu Lander 1
+chuẩn bị tách ra, theo hiệu lệnh.
+
+1736
+02:16:47,490 --> 02:16:49,490
+3...2...
+
+1737
+02:16:51,122 --> 02:16:52,702
+1...bắt đầu.
+
+1738
+02:16:52,870 --> 02:16:53,950
+Tách ra.
+
+1739
+02:16:57,122 --> 02:16:59,622
+- Tạm biệt TARS.
+- Tạm biệt tiến sĩ Brand.
+
+1740
+02:16:59,792 --> 02:17:02,792
+- Hẹn gặp anh ở phía bên kia, Coop.
+- Hẹn gặp lại, Slick.
+
+1741
+02:17:11,310 --> 02:17:12,892
+Được rồi CASE.
+
+1742
+02:17:13,930 --> 02:17:17,305
+- Một cú bay táo bạo đấy.
+- Học của chuyên gia mà.
+
+1743
+02:17:17,770 --> 02:17:20,352
+- Tàu Ranger 2, chuẩn bị tách ra.
+- Cái gì?
+
+1744
+02:17:20,522 --> 02:17:23,800
+Không được, Cooper
+anh đang làm gì vậy?
+
+1745
+02:17:23,900 --> 02:17:27,610
+Định luật 3 của Newton
+phải bỏ lại một thứ gì đó.
+
+1746
+02:17:27,780 --> 02:17:30,360
+Anh nói chúng ta vẫn còn đủ
+nguồn cung cấp cho cả hai mà.
+
+1747
+02:17:30,370 --> 02:17:32,120
+Chúng ta thỏa thuận rồi mà Amelia
+
+1748
+02:17:32,492 --> 02:17:33,952
+90% thôi.
+
+1749
+02:17:35,830 --> 02:17:36,910
+Đừng.
+
+1750
+02:17:39,122 --> 02:17:40,292
+Tách ra.
+
+1751
+02:17:53,392 --> 02:17:56,142
+Được rồi, đang hướng xuống.
+
+1752
+02:17:59,940 --> 02:18:01,940
+Đang tiến vào hố đen.
+
+1753
+02:18:04,190 --> 02:18:06,440
+Mạn trái đã vào trong
+
+1754
+02:18:07,030 --> 02:18:08,695
+bay xuyên qua nó.
+
+1755
+02:18:10,280 --> 02:18:13,112
+Hướng thẳng vào bóng tối.
+
+1756
+02:18:13,450 --> 02:18:15,450
+Tôi có thể nhìn thấy nó.
+
+1757
+02:18:15,952 --> 02:18:17,324
+Một màu đen.
+
+1758
+02:18:19,460 --> 02:18:21,130
+TARS, có nghe được tôi không?
+
+1759
+02:18:21,460 --> 02:18:22,960
+Chỉ có bóng tối.
+
+1760
+02:18:24,964 --> 02:18:27,200
+TARS, nghe rõ không, hết.
+
+1761
+02:18:31,802 --> 02:18:32,972
+Được rồi.
+
+1762
+02:18:34,181 --> 02:18:35,433
+Các màn hình...
+
+1763
+02:18:37,059 --> 02:18:38,561
+đang bị nhiễu.
+
+1764
+02:18:40,270 --> 02:18:42,852
+Không thể điều khiển được cần lái
+tôi nhìn thấy rất nhiều vệt.
+
+1765
+02:18:43,442 --> 02:18:45,612
+Những vệt của ánh sáng và bóng tối.
+
+1766
+02:18:46,819 --> 02:18:49,319
+Trọng lực đang ngày càng xáo trộn.
+
+1768
+02:18:55,992 --> 02:18:58,824
+Máy tính sập rồi.
+
+1769
+02:19:09,925 --> 02:19:12,757
+Trọng lực đang gia tăng
+không thể điều khiển được cần lái nữa.
+
+1770
+02:19:46,130 --> 02:19:47,800
+Murph, nhanh lên!
+
+1771
+02:19:53,469 --> 02:20:02,255
+Thoát ra.
+
+1776
+02:21:55,215 --> 02:21:56,255
+Murph.
+
+1777
+02:22:06,226 --> 02:22:08,396
+Murph! Murph! Murph!
+
+1778
+02:22:16,778 --> 02:22:17,818
+Murph!
+
+1779
+02:22:25,037 --> 02:22:26,957
+Không! Không! Không!
+
+1780
+02:22:27,122 --> 02:22:28,412
+Murph!
+
+1781
+02:22:28,580 --> 02:22:30,082
+Murph!
+
+1782
+02:22:30,252 --> 02:22:31,292
+Không! Không!
+
+1783
+02:23:30,978 --> 02:23:32,937
+Nếu bố muốn đi thì đi đi.
+
+1784
+02:23:33,438 --> 02:23:34,608
+Không không không.
+
+1785
+02:23:36,190 --> 02:23:38,522
+Không, đừng đi, tên ngốc!
+
+1786
+02:23:38,694 --> 02:23:39,984
+Đừng đi!
+
+1787
+02:23:41,950 --> 02:23:43,620
+Mã Morse, mã Morse.
+
+1788
+02:23:44,366 --> 02:23:45,408
+Mã Morse.
+
+1789
+02:23:46,618 --> 02:23:48,408
+chấm chấm
+
+1790
+02:23:48,578 --> 02:23:49,618
+S
+
+1791
+02:23:55,752 --> 02:23:56,792
+T
+
+1792
+02:24:01,380 --> 02:24:02,460
+A
+
+1793
+02:24:02,634 --> 02:24:03,714
+gạch
+
+1794
+02:24:06,513 --> 02:24:07,843
+gạch gạch
+
+1795
+02:24:08,348 --> 02:24:09,388
+Murph!
+
+1796
+02:24:09,558 --> 02:24:11,558
+Murph, không còn
+thời gian đâu, nhanh lên!
+
+1797
+02:24:11,977 --> 02:24:13,099
+Y
+
+1798
+02:24:18,402 --> 02:24:19,442
+"Ở lại!"
+
+1799
+02:24:30,537 --> 02:24:32,869
+Coi nào Murph, coi nào!
+
+1800
+02:24:33,540 --> 02:24:35,330
+Nó nói gì? Nó nói gì Murph?
+
+1801
+02:24:36,126 --> 02:24:37,206
+Nó nói gì?
+
+1802
+02:24:47,763 --> 02:24:48,885
+"Ở lại."
+
+1803
+02:25:24,633 --> 02:25:26,193
+Nói cho hắn biết đi, Murph.
+
+1804
+02:25:26,259 --> 02:25:27,469
+Bắt hắn ở lại đi.
+
+1805
+02:25:30,806 --> 02:25:32,476
+Bắt hắn ở lại đi, Murph.
+
+1806
+02:25:41,483 --> 02:25:43,355
+Bắt hắn ở lại đi, Murph.
+
+1807
+02:25:44,820 --> 02:25:46,942
+Đừng để hắn đi, Murph!
+
+1808
+02:25:50,160 --> 02:25:52,580
+Đừng để bố đi, Murph!
+
+1809
+02:25:58,375 --> 02:26:00,707
+Không! Không! Không!
+
+1810
+02:26:21,398 --> 02:26:22,900
+Chính là bố.
+
+1811
+02:26:34,370 --> 02:26:36,410
+Bố là bóng ma của con.
+
+1812
+02:26:46,131 --> 02:26:49,133
+Cooper, nghe rõ không, Cooper?
+
+1813
+02:26:50,927 --> 02:26:53,427
+- TARS đấy à?
+- Nghe rõ.
+
+1814
+02:26:55,223 --> 02:26:57,853
+- Anh còn sống sao.
+- Đâu đó
+
+1815
+02:26:58,393 --> 02:27:00,433
+trong không gian 5 chiều của họ.
+
+1816
+02:27:00,604 --> 02:27:02,934
+Họ đã cứu chúng ta.
+
+1817
+02:27:03,106 --> 02:27:08,480
+Ừ, "họ" là những ai chứ
+và sao họ lại muốn giúp chúng ta?
+
+1818
+02:27:08,487 --> 02:27:11,360
+Tôi không biết, nhưng họ đã dựng nên
+không gian 3 chiều này
+
+1819
+02:27:11,364 --> 02:27:14,800
+trong không gian 5 chiều của họ
+để giúp chúng ta hiểu nó.
+
+1820
+02:27:14,825 --> 02:27:16,785
+Ừ, không hiệu quả rồi.
+
+1821
+02:27:16,953 --> 02:27:18,493
+Có chứ.
+
+1822
+02:27:18,660 --> 02:27:22,640
+Anh có thể nhìn thấy thời gian ở đây
+được thể hiện như một phạm trù vật lý.
+
+1823
+02:27:22,710 --> 02:27:25,942
+Anh có thể dùng lực để tác động
+xuyên qua không gian và thời gian.
+
+1824
+02:27:26,210 --> 02:27:29,700
+Dùng trọng lực để truyền tín hiệu sao?
+
+1825
+02:27:29,758 --> 02:27:31,088
+Chính xác.
+
+1826
+02:27:33,678 --> 02:27:34,800
+Trọng lực
+
+1827
+02:27:35,930 --> 02:27:39,462
+có thể đi xuyên
+không gian và thời gian.
+
+1828
+02:27:39,600 --> 02:27:40,890
+Đúng vậy.
+
+1829
+02:27:44,770 --> 02:27:46,970
+Anh có dữ liệu lượng tử chưa?
+
+1830
+02:27:47,190 --> 02:27:48,812
+Có rồi.
+
+1831
+02:27:49,780 --> 02:27:53,940
+Tôi đang truyền nó bằng bước sóng
+nhưng không gì thoát khỏi đây được Cooper.
+
+1832
+02:27:53,950 --> 02:27:56,400
+Tôi có thể làm được
+có thể làm được.
+
+1833
+02:27:56,662 --> 02:27:59,579
+Nhưng không phải thứ dữ liệu này
+quá phức tạp cho một đứa trẻ sao?
+
+1834
+02:27:59,580 --> 02:28:00,850
+Nó không phải
+một đứa trẻ bình thường.
+
+1835
+02:28:00,870 --> 02:28:02,245
+Còn gì nữa không?
+
+1836
+02:28:02,790 --> 02:28:04,960
+Coi nào bố.
+
+1837
+02:28:07,130 --> 02:28:09,300
+Murph, lửa tắt rồi, nhanh lên!
+
+1838
+02:28:09,460 --> 02:28:13,960
+Cho dù anh có liên lạc được
+cô bé cũng mất nhiều năm mới hiểu được.
+
+1839
+02:28:14,260 --> 02:28:15,720
+Tôi hiểu rồi TARS.
+
+1840
+02:28:15,890 --> 02:28:20,720
+Nhưng chúng ta phải tìm ra thứ gì đó
+nếu không người trên Trái Đất sẽ chết, nghĩ đi!
+
+1841
+02:28:20,722 --> 02:28:22,302
+Cooper
+
+1842
+02:28:22,477 --> 02:28:25,200
+họ không đưa chúng ta đến đây
+để thay đổi quá khứ đâu.
+
+1843
+02:28:28,570 --> 02:28:30,072
+Nói lại câu đó đi.
+
+1844
+02:28:30,232 --> 02:28:33,992
+Họ không đưa chúng ta đến đây
+để thay đổi quá khứ.
+
+1845
+02:28:38,120 --> 02:28:40,480
+Không, họ thậm chí
+còn không đưa chúng ta đến đây.
+
+1846
+02:28:44,710 --> 02:28:46,680
+Chính chúng ta
+đã đưa chúng ta đến đây.
+
+1847
+02:28:55,632 --> 02:28:59,974
+TARS, cho tôi tọa độ của NASA
+bằng mã nhị phân.
+
+1848
+02:29:00,220 --> 02:29:02,982
+Bằng mã nhị phân, rõ
+chuyển dữ liệu.
+
+1849
+02:29:27,002 --> 02:29:28,999
+"Đó không phải là ma"
+
+1850
+02:29:30,672 --> 02:29:32,372
+"mà là trọng lực."
+
+1851
+02:29:32,502 --> 02:29:34,372
+Anh chưa hiểu sao TARS?
+
+1852
+02:29:34,840 --> 02:29:36,930
+Chính tôi đã tự đưa mình đến đây!
+
+1853
+02:29:37,512 --> 02:29:41,112
+Chúng ta ở đây để liên lạc
+với thế giới 3 chiều.
+
+1854
+02:29:41,430 --> 02:29:42,999
+Chúng ta chính là cầu nối!
+
+1855
+02:29:50,942 --> 02:29:52,932
+Tôi đã tưởng họ chọn tôi.
+
+1856
+02:29:56,070 --> 02:29:59,940
+- Nhưng không, họ chọn con bé.
+- Để làm gì, Cooper?
+
+1857
+02:30:02,242 --> 02:30:03,999
+Để cứu thế giới.
+
+1858
+02:30:08,210 --> 02:30:12,890
+Tất cả những thứ này chính là
+phòng ngủ của con bé, từ giây từng phút.
+
+1859
+02:30:12,920 --> 02:30:14,500
+Là một cấu trúc phức tạp vô hạn.
+
+1861
+02:30:14,505 --> 02:30:19,425
+Họ truy cập vào vô cực không gian 
+và thời gian, hoàn toàn không có giới hạn.
+
+1862
+02:30:19,430 --> 02:30:24,400
+Nhưng họ không thể tìm ra chính xác
+thời gian và địa điểm, họ không thể liên lạc.
+
+1863
+02:30:25,602 --> 02:30:28,765
+Đó là lí do tôi ở đây
+tôi sẽ tìm ra cách để nói với Murph
+
+1864
+02:30:28,770 --> 02:30:30,372
+cũng như cách tôi tìm ra
+được giây phút này.
+
+1865
+02:30:30,438 --> 02:30:32,770
+- Bằng cách nào đây Cooper?
+- Tình yêu, TARS, là tình yêu.
+
+1866
+02:30:32,940 --> 02:30:37,525
+Như Brand từng nói, mối liên kết giữa
+tôi và Murph là tuyệt đối, đó là chìa khóa!
+
+1867
+02:30:37,530 --> 02:30:39,405
+Chúng ta ở đây để làm gì?
+
+1868
+02:30:40,320 --> 02:30:42,395
+Tìm ra cách để nói cho nó biết.
+
+1869
+02:30:44,990 --> 02:30:46,320
+Cái đồng hồ.
+
+1870
+02:30:49,460 --> 02:30:50,630
+Cái đồng hồ.
+
+1871
+02:30:52,000 --> 02:30:53,125
+Đúng rồi.
+
+1872
+02:30:55,632 --> 02:30:58,632
+Chúng ta sẽ lưu dữ liệu vào
+kim giây của cái đồng hồ.
+
+1873
+02:31:02,260 --> 02:31:05,572
+TARS, dịch dữ liệu sang mã Morse
+rồi đọc cho tôi.
+
+1874
+02:31:05,642 --> 02:31:09,999
+Đang dịch sang mã Morse
+Cooper, nếu cô bé không quay lại thì sao?
+
+1875
+02:31:11,600 --> 02:31:14,370
+Có, nó sẽ quay lại.
+
+1876
+02:31:15,480 --> 02:31:17,302
+Murph, tôi nhìn thấy xe anh ấy rồi!
+
+1877
+02:31:18,320 --> 02:31:19,690
+Anh ấy đang về, Murph!
+
+1878
+02:31:21,320 --> 02:31:23,352
+Được rồi, tôi xuống đây.
+
+1879
+02:31:24,620 --> 02:31:26,120
+Làm sao anh biết được?
+
+1880
+02:31:29,332 --> 02:31:31,364
+Vì tôi đã đưa nó cho con bé.
+
+1881
+02:31:36,542 --> 02:31:39,142
+Rõ, mã Morse sẽ là:
+chấm chấm gạch chấm
+
+1882
+02:31:42,550 --> 02:31:43,672
+chấm chấm
+
+1883
+02:31:45,010 --> 02:31:46,680
+gạch chấm
+
+1884
+02:31:47,142 --> 02:31:48,812
+chấm gạch chấm chấm
+
+1885
+02:31:49,180 --> 02:31:51,850
+chấm gạch chấm chấm
+
+1886
+02:31:52,350 --> 02:31:53,680
+gạch gạch gạch
+
+1887
+02:31:54,020 --> 02:31:56,270
+gạch gạch gạch
+
+1888
+02:32:14,540 --> 02:32:15,870
+Bố đã quay lại!
+
+1889
+02:32:16,792 --> 02:32:20,962
+Đó chính là bố, em đã không biết
+chính là bố.
+
+1890
+02:32:22,052 --> 02:32:24,012
+Bố sẽ cứu chúng ta.
+
+1891
+02:33:06,760 --> 02:33:08,012
+Tìm ra rồi!
+
+1892
+02:33:11,762 --> 02:33:13,094
+Truyền thống ấy mà.
+
+1893
+02:33:17,690 --> 02:33:19,312
+Tìm ra rồi!
+
+1894
+02:33:24,030 --> 02:33:25,530
+Có thành công không nhỉ?
+
+1895
+02:33:25,700 --> 02:33:27,532
+Tôi nghĩ là có thể.
+
+1896
+02:33:28,910 --> 02:33:30,200
+Sao anh biết?
+
+1897
+02:33:30,370 --> 02:33:33,945
+Vì các tầng không gian đang
+bắt đầu đóng lại rồi.
+
+1898
+02:33:37,584 --> 02:33:39,584
+Anh vẫn chưa hiểu sao, TARS?
+
+1899
+02:33:40,753 --> 02:33:42,585
+Họ không phải là "sinh vật".
+
+1900
+02:33:43,252 --> 02:33:44,584
+Họ chính là chúng ta.
+
+1901
+02:33:46,632 --> 02:33:49,762
+Những gì tôi đang làm cho Murph
+họ đang làm nó cho tôi.
+
+1902
+02:33:50,302 --> 02:33:51,804
+Cho tất cả chúng ta.
+
+1903
+02:33:51,970 --> 02:33:54,220
+Cooper, con người không thể
+tạo nên thứ này.
+
+1904
+02:33:54,390 --> 02:33:56,765
+Không đúng, chỉ chưa thôi.
+
+1905
+02:33:57,142 --> 02:33:58,602
+Nhưng một ngày nào đó.
+
+1906
+02:33:59,270 --> 02:34:02,482
+Không phải tôi và anh
+nhưng sẽ có ai đó.
+
+1907
+02:34:03,150 --> 02:34:07,492
+Một nền văn minh đã tiến hóa
+vượt qua không gian 4 chiều của chúng ta.
+
+1908
+02:34:13,782 --> 02:34:15,282
+Giờ thì sao?
+
+1909
+02:35:17,890 --> 02:35:19,350
+Ông Cooper?
+
+1910
+02:35:23,562 --> 02:35:25,272
+Được rồi, từ từ thôi.
+
+1911
+02:35:25,690 --> 02:35:27,815
+Nhẹ nhàng thôi ông Cooper.
+
+1912
+02:35:27,982 --> 02:35:33,224
+Hãy nhớ, ông không còn trai tráng gì nữa
+tính ra thì ông đã 124 tuổi rồi.
+
+1913
+02:35:40,040 --> 02:35:41,372
+Từ từ thôi thưa ông.
+
+1914
+02:35:42,290 --> 02:35:44,580
+Ông cực kỳ may mắn đấy.
+
+1915
+02:35:44,920 --> 02:35:48,255
+Tàu Ranger đã tìm thấy ông
+với chỉ vài phút dưỡng khí còn lại.
+
+1916
+02:36:02,440 --> 02:36:03,770
+Tôi đang ở đâu?
+
+1917
+02:36:05,442 --> 02:36:06,982
+Trạm Cooper.
+
+1918
+02:36:08,400 --> 02:36:10,150
+Hiên đang trong quỹ đạo Sao Thổ.
+
+1919
+02:36:11,942 --> 02:36:13,982
+Trạm Cooper à.
+
+1920
+02:36:16,450 --> 02:36:18,750
+Cảm ơn vì đã đặt nó theo tên tôi.
+
+1921
+02:36:22,292 --> 02:36:23,372
+Sao chứ?
+
+1922
+02:36:23,540 --> 02:36:26,999
+Trạm này không phải đặt theo tên ông
+mà là đặt theo tên con gái ông.
+
+1923
+02:36:27,252 --> 02:36:30,400
+Mặc dù bà ấy luôn khẳng định
+tầm quan trọng của ông.
+
+1924
+02:36:30,420 --> 02:36:32,130
+Nó còn sống sao?
+
+1925
+02:36:34,090 --> 02:36:35,965
+Bà ấy sẽ tới đây trong vài tuần nữa.
+
+1926
+02:36:37,010 --> 02:36:39,640
+Bà ấy đã quá già để có thể
+di chuyển giữa các trạm
+
+1927
+02:36:39,642 --> 02:36:42,022
+nhưng khi bà ấy nghe 
+là ông đã được tìm thấy thì...
+
+1928
+02:36:43,230 --> 02:36:45,942
+Chúng tôi đang nói về
+bà Murphy Cooper đấy ạ.
+
+1929
+02:36:46,812 --> 02:36:48,312
+Đúng, chính là nó.
+
+1930
+02:36:50,440 --> 02:36:52,940
+Chúng tôi sẽ cho ông xuất viện
+trong vòng vài ngày tới.
+
+1931
+02:36:55,612 --> 02:36:58,412
+Tôi chắc ông sẽ rất thích thú
+xem thử chúng ta đang có những gì.
+
+1932
+02:36:59,370 --> 02:37:03,730
+Thật ra thì, cháu đã làm
+bài luận về ông ở trung học.
+
+1933
+02:37:03,660 --> 02:37:05,992
+Cháu biết tất cả những gì về ông
+khi còn ở Trái Đất.
+
+1934
+02:37:07,670 --> 02:37:08,840
+À, vâng.
+
+1935
+02:37:09,000 --> 02:37:10,252
+Phải rồi.
+
+1936
+02:37:12,670 --> 02:37:18,010
+Ông đi theo cháu, chúng cháu có
+một thứ rất tuyệt vời cho ông.
+
+1937
+02:37:21,350 --> 02:37:25,390
+Khi cháu đưa ra lời đề nghị này
+với bà Cooper
+
+1938
+02:37:26,310 --> 02:37:29,300
+cháu rất mừng khi nghe nói
+bà ấy nghĩ nó thật hoàn hảo.
+
+1939
+02:37:32,482 --> 02:37:35,772
+Chúng cứ đến liên tục.
+những cơn gió đầy bụi.
+
+1940
+02:37:35,950 --> 02:37:38,870
+Tất nhiên là cháu không
+gặp trực tiếp bà ấy.
+
+1941
+02:37:39,030 --> 02:37:41,030
+chúng tôi luôn phải úp dĩa lại
+
+1942
+02:37:41,200 --> 02:37:43,950
+cả cốc chén cũng vậy
+úp lại hết.
+
+1943
+02:37:44,120 --> 02:37:49,042
+Cha tôi là một nông dân
+cũng giống như mọi người vào thời đó.
+
+1944
+02:37:49,212 --> 02:37:51,674
+Chỉ là không có nhiều lương thực.
+
+1945
+02:37:51,840 --> 02:37:59,882
+Chúng tôi bận vài lớp khăn quanh 
+mũi và miệng để tránh hít quá nhiều bụi.
+
+1947
+02:38:00,055 --> 02:38:03,515
+Tôi cũng đã rất vui
+vì vẫn còn hy vọng.
+
+1948
+02:38:03,680 --> 02:38:07,890
+Tôi không quan tâm ai nói gì
+không phóng đại gì cả, lúc đó rất tệ.
+
+1949
+02:38:08,060 --> 02:38:11,730
+Bà ấy nói rằng
+ông thích làm nông lắm.
+
+1950
+02:38:12,060 --> 02:38:13,730
+- Thật à, phải không vậy?
+- Vâng.
+
+1951
+02:38:13,900 --> 02:38:15,110
+Ông lại đây ạ.
+
+1952
+02:38:15,692 --> 02:38:20,652
+Không đâu như ở nhà, mọi thứ
+đều ở nguyên trạng thái lúc...
+
+1953
+02:38:27,040 --> 02:38:29,080
+- Này, đây có phải...?
+- À, vâng.
+
+1954
+02:38:29,252 --> 02:38:32,452
+Chúng tôi đã tìm được nó gần Sao Thổ
+khi chúng tôi tìm ra ông.
+
+1955
+02:38:32,422 --> 02:38:35,192
+Nguồn của nó bị hỏng
+nhưng chúng tôi có thể thay nguồn khác.
+
+1956
+02:38:35,252 --> 02:38:37,422
+Được, làm ơn.
+
+1957
+02:38:38,632 --> 02:38:39,962
+Thiết lập.
+
+1958
+02:38:40,430 --> 02:38:41,932
+Thiết lập chung.
+
+1959
+02:38:42,432 --> 02:38:44,264
+Thiết lập bảo mật.
+
+1960
+02:38:46,975 --> 02:38:49,265
+Trung thực, thiết lập mới:
+
+1961
+02:38:50,440 --> 02:38:52,062
+95%
+
+1962
+02:38:52,400 --> 02:38:54,900
+Xác nhận, có muốn thêm
+tùy chỉnh nào nữa không?
+
+1963
+02:38:55,772 --> 02:38:56,894
+Vui tính:
+
+1964
+02:38:58,402 --> 02:38:59,902
+75%
+
+1965
+02:39:00,280 --> 02:39:01,610
+Xác nhận.
+
+1966
+02:39:02,280 --> 02:39:05,410
+Tự hủy trong vòng 10...9...
+
+1967
+02:39:05,580 --> 02:39:07,500
+Thôi 60% vậy.
+
+1968
+02:39:09,792 --> 02:39:11,922
+Xác nhận 60%.
+
+1969
+02:39:12,540 --> 02:39:15,625
+- Cốc cốc...
+- Muốn xuống 55% không?
+
+1970
+02:39:20,510 --> 02:39:22,640
+Thế này có giống hồi trước không?
+
+1971
+02:39:24,850 --> 02:39:27,270
+Hồi trước đâu có sạch thế này, Slick.
+
+1972
+02:39:31,770 --> 02:39:35,440
+Tôi không quan tâm đến những thứ
+giả tạo để gợi nhớ quá khứ này.
+
+1973
+02:39:37,522 --> 02:39:39,812
+Tôi muốn biết chúng ta đang ở đâu.
+
+1974
+02:39:41,450 --> 02:39:42,990
+Chúng ta đang đi đâu.
+
+1975
+02:39:47,535 --> 02:39:50,620
+Ông Cooper, cả gia đình đang ở đây rồi.
+
+1976
+02:39:50,792 --> 02:39:51,872
+Gia đình?
+
+1977
+02:39:52,040 --> 02:39:55,999
+Vâng, họ đến thăm bà ấy
+bà ấy đã ngủ đông gần 2 năm nay rồi.
+
+1978
+02:40:28,992 --> 02:40:30,864
+Con nói với họ
+bố thích làm nông à?
+
+1979
+02:40:36,832 --> 02:40:38,502
+Đó là bố Murph.
+
+1980
+02:40:40,962 --> 02:40:42,952
+Bố chính là bóng ma của con.
+
+1981
+02:40:44,050 --> 02:40:45,675
+Con biết.
+
+1982
+02:40:47,470 --> 02:40:52,380
+Mọi người không tin con
+họ nghĩ con đã tự làm tất cả.
+
+1983
+02:40:52,350 --> 02:40:53,390
+Nhưng...
+
+1984
+02:40:56,270 --> 02:40:58,230
+con biết đó là ai.
+
+1985
+02:41:03,192 --> 02:41:05,362
+Chẳng ai tin con cả.
+
+1986
+02:41:05,862 --> 02:41:08,282
+Nhưng con biết bố sẽ quay về.
+
+1987
+02:41:10,872 --> 02:41:12,082
+Sao con biết được?
+
+1988
+02:41:14,080 --> 02:41:17,210
+Vì bố đã hứa với con.
+
+1989
+02:41:23,260 --> 02:41:25,260
+Giờ bố ở đây rồi Murph.
+
+1990
+02:41:26,550 --> 02:41:27,880
+Bố ở đây rồi.
+
+1991
+02:41:29,350 --> 02:41:30,680
+Không.
+
+1992
+02:41:32,770 --> 02:41:36,900
+Không bố mẹ nào
+nên nhìn thấy con mình chết.
+
+1993
+02:41:39,812 --> 02:41:42,482
+Con có lũ trẻ ở đây rồi.
+
+1994
+02:41:45,280 --> 02:41:46,780
+Bố đi đi.
+
+1995
+02:41:49,702 --> 02:41:51,202
+Đi đâu?
+
+1996
+02:41:54,702 --> 02:41:56,482
+Tìm Brand.
+
+1997
+02:42:06,130 --> 02:42:07,952
+Cô ấy đang ở ngoài đó
+
+1998
+02:42:14,180 --> 02:42:15,930
+dựng một khu trại.
+
+1999
+02:42:42,422 --> 02:42:44,132
+Cô đơn
+
+2000
+02:42:45,300 --> 02:42:47,970
+trong một thiên hà xa lạ.
+
+2001
+02:42:58,850 --> 02:43:03,822
+Có thể ngay lúc này đây
+cô ấy đang chợp mắt một giấc dài
+
+2002
+02:43:21,875 --> 02:43:24,707
+dưới ánh mặt trời mới của chúng ta
+
+2003
+02:43:40,180 --> 02:43:42,420
+ở ngôi nhà mới của chúng ta.
