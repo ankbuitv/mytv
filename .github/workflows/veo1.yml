@@ -12,7 +12,7 @@ concurrency:
 
 jobs:
   live:
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
       - name: Connect Tailscale
@@ -406,6 +406,7 @@ jobs:
           import ipaddress
           import json
           import math
+          import shutil
           import os
           import re
           import secrets
@@ -943,6 +944,108 @@ jobs:
               return pending_ident or None
 
 
+          _notice_state = {"key": None}
+
+
+          def maybe_prepare_notice(config, program, logo_path):
+              """Trong Break: nếu film kế tiếp bật thẻ thông báo, dựng sẵn file
+              ident + thẻ thông báo (NOTICE_SEC giây) rồi dùng nó làm ident của lần chuyển tới."""
+              if program.get("epg_kind") != "break":
+                  return
+              nxt = config.get("nextEpg")
+              if not isinstance(nxt, dict) or nxt.get("kind") != "film":
+                  return
+              nt = nxt.get("notice")
+              if not isinstance(nt, dict) or nt.get("enabled") is not True:
+                  return
+              lines = [re.sub(r"[\r\n\t]+", " ", str(x)).strip()[:200] for x in (nt.get("lines") or [])]
+              lines = [x for x in lines if x][:4]
+              if not lines:
+                  return
+              key = signature({"occ": program.get("occurrence"), "lines": lines, "logo": str(logo_path)})
+              if _notice_state["key"] == key:
+                  return
+              _notice_state["key"] = key
+              threading.Thread(target=_build_notice_combo, args=(lines, logo_path), daemon=True).start()
+
+
+          def _build_notice_combo(lines, logo_path):
+              global pending_ident
+              try:
+                  base = peek_ident()
+                  if not base:
+                      log("Thẻ thông báo: chưa có ident để ghép; bỏ qua.")
+                      return
+                  ipath, idur = base
+                  if Path(ipath).name.startswith("combo_"):
+                      return
+                  tag = uuid.uuid4().hex[:8]
+                  out = ROOT / f"combo_{tag}.mp4"
+                  fdir = Path(ensure_title_font())
+                  cand = fdir / "VeoTitle.ttf"
+                  if not cand.is_file():
+                      cand = next(iter(sorted(fdir.glob("*.ttf"))), None) or Path(FONT)
+                  fontfile = ROOT / "ntc_font.ttf"       # tên an toàn cho filtergraph
+                  if not fontfile.is_file() or fontfile.stat().st_size != Path(cand).stat().st_size:
+                      shutil.copyfile(cand, fontfile)
+                  logo = Path(logo_path) if (logo_path and Path(logo_path).is_file()) else (ASSETS / "logo.png")
+                  n = len(lines)
+                  y0 = 360 - (n * 44) // 2
+                  draws = []
+                  for i, text in enumerate(lines):
+                      tf = ROOT / f"ntc_{tag}_{i}.txt"
+                      tf.write_text(text, encoding="utf-8")
+                      draws.append(
+                          f"drawtext=fontfile={fontfile}:textfile={tf}:expansion=none:"
+                          f"fontcolor=0xEBEBEB:fontsize={22 if i == 0 else 16}:x=515:y={y0 + i * 44}"
+                      )
+                  has_a = local_has_audio(Path(ipath))
+                  cmd = ["ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error", "-y",
+                         "-i", str(ipath),
+                         "-f", "lavfi", "-t", str(NOTICE_SEC), "-i", "color=c=black:s=1280x720:r=30",
+                         "-loop", "1", "-framerate", "30", "-t", str(NOTICE_SEC), "-i", str(logo),
+                         "-f", "lavfi", "-t", str(NOTICE_SEC), "-i", "anullsrc=r=44100:cl=stereo"]
+                  ia = "0:a:0"
+                  if not has_a:
+                      cmd += ["-f", "lavfi", "-t", f"{idur:.2f}", "-i", "anullsrc=r=44100:cl=stereo"]
+                      ia = "4:a"
+                  fc = (
+                      "[0:v]scale=1280:720:force_original_aspect_ratio=decrease,"
+                      "pad=1280:720:(ow-iw)/2:(oh-ih)/2,fps=30,setsar=1,format=yuv420p[iv];"
+                      f"[{ia}]aresample=44100,aformat=channel_layouts=stereo[ia];"
+                      "[2:v]scale=150:-1,format=rgba[lg];"
+                      "[1:v][lg]overlay=300:(H-h)/2,"
+                      f"drawbox=x=490:y={y0 - 16}:w=2:h={n * 44 + 16}:color=0xC8C8C8:t=fill,"
+                      + ",".join(draws) + ","
+                      f"fade=t=in:st=0:d=0.5,fade=t=out:st={NOTICE_SEC - 0.5}:d=0.5,setsar=1,format=yuv420p[nv];"
+                      "[iv][ia][nv][3:a]concat=n=2:v=1:a=1[v][a]"
+                  )
+                  cmd += ["-filter_complex", fc, "-map", "[v]", "-map", "[a]",
+                          "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+                          "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(out)]
+                  r = subprocess.run(cmd, capture_output=True, text=True, timeout=240)
+                  if r.returncode != 0 or not out.is_file():
+                      log("Thẻ thông báo: FFmpeg lỗi: " + sanitize((r.stderr or "")[-300:]))
+                      return
+                  dur = ident_file_duration(out) or (idur + NOTICE_SEC)
+                  pending_ident = (out, float(dur))
+                  log(f"Thẻ thông báo sẵn sàng: ident + thẻ = {dur:.1f}s.")
+                  for old in ROOT.glob("combo_*.mp4"):
+                      try:
+                          if old != out and time.time() - old.stat().st_mtime > 3600:
+                              old.unlink()
+                      except OSError:
+                          pass
+                  for old in ROOT.glob("ntc_*.txt"):
+                      try:
+                          if time.time() - old.stat().st_mtime > 3600:
+                              old.unlink()
+                      except OSError:
+                          pass
+              except Exception as exc:
+                  log("Thẻ thông báo lỗi: " + type(exc).__name__)
+
+
           def program_lead(config, item):
               """Số giây cần chạy sớm để chương trình lên hình đúng giờ."""
               if item.get("type") == "waiting":
@@ -954,7 +1057,7 @@ jobs:
                   url = resolve_source(config, name)
                   itype = source_input_type(config, name)
               lead = startup_estimate(startup_key(url, itype))
-              ident = peek_ident()
+              ident = None if item.get("kind") == "break" else peek_ident()
               if ident:
                   # ident khởi động + chạy hết, rồi vòng lặp (≈0,25s) mới mở chương trình
                   lead += startup_estimate("ident") + ident[1] + 0.25
@@ -1151,6 +1254,13 @@ jobs:
                           "occurrence": occurrence,
                           "waiting": waiting,
                           "title": str(item.get("title", "")),
+                          "titleEn": str(item.get("titleEn", "") or ""),
+                          "epg_kind": str(item.get("kind", "") or ""),
+                          "show_title": item.get("showTitle", True) is not False,
+                          "break_clips": [
+                              u for u in (item.get("breakClips") or [])
+                              if isinstance(u, str) and valid_url(u)
+                          ][:30],
                           "start": str(item.get("start", "")),
                           "end": str(item.get("end", "")),
                           "is_skip": item is skip_item,
@@ -2252,26 +2362,68 @@ jobs:
               return st.timestamp(), en.timestamp()
 
 
+          LOGO_SCALE = 0.92          # logo + chữ nhỏ hơn 8% so với v13
+          LOGO_REVEAL_AT = 10.0      # vào phim 10 giây mới quét vệt sáng + hiện logo
+          LOGO_SWEEP_EVERY = 1800.0  # lặp vệt sáng mỗi 30 phút (chỉ trong film)
+          NOTICE_SEC = 6.0           # thẻ thông báo kiểu HBO sau ident
+          _break_cd_cache = {}
+
+
+          def _hm(value):
+              return str(value or "")[:5]
+
+
+          def break_countdown_lead(config):
+              nxt = config.get("nextEpg") if isinstance(config, dict) else None
+              if isinstance(nxt, dict):
+                  try:
+                      return float(program_lead(config, nxt))
+                  except Exception:
+                      return 0.0
+              return 0.0
+
+
           def make_title_info(config, program):
-              """Thông tin để vẽ title. None = không hiện (manual/OBS/ngoài lịch/tắt)."""
+              """Thông tin để vẽ chữ trên hình. None = không vẽ gì."""
               pt = config.get("programTitle") if isinstance(config, dict) else None
               pt = pt if isinstance(pt, dict) else {}
               if pt.get("enabled", True) is False:
                   return None
               if program.get("reason") != "epg" or program.get("kind") != "source":
                   return None
+              ek = program.get("epg_kind") or ""
+              ns = config.get("nextShow") if isinstance(config.get("nextShow"), dict) else None
+              if ns is None:
+                  nxt = config.get("nextEpg") if isinstance(config.get("nextEpg"), dict) else None
+                  if nxt is not None and nxt.get("kind") != "break" and not (
+                      str(nxt.get("start")) == str(program.get("start"))
+                      and str(nxt.get("end")) == str(program.get("end"))
+                  ):
+                      ns = nxt
+              n_main = ass_text((ns.get("titleEn") or ns.get("title"))) if ns else ""
+              n_time = _hm(ns.get("start")) if ns else ""
+              start_ts, end_ts = occurrence_window(program)
+
+              if ek == "break":
+                  # Break: chỉ "Tên phim (EN)  mm:ss" sát logo, về 00:00 thì mờ đi rồi ident.
+                  if not n_main or not end_ts:
+                      return None
+                  pi = pending_ident if pending_ident else None
+                  key = (str(program.get("occurrence")), round(pi[1]) if pi else 0)
+                  if key not in _break_cd_cache:
+                      if len(_break_cd_cache) > 50:
+                          _break_cd_cache.clear()
+                      _break_cd_cache[key] = float(int(end_ts - break_countdown_lead(config)))
+                  return {"type": "break", "n1": n_main, "cd_end": _break_cd_cache[key],
+                          "start": start_ts, "end": end_ts}
+
+              if program.get("show_title") is False:
+                  return None
               l1, l2 = title_lines(program)
               if not l1:
                   return None
-              nxt = config.get("nextEpg") if isinstance(config.get("nextEpg"), dict) else None
-              n1 = n2 = ""
-              if nxt is not None and not (
-                  str(nxt.get("start")) == str(program.get("start"))
-                  and str(nxt.get("end")) == str(program.get("end"))
-                  and nxt.get("title") == program.get("title")
-              ):
-                  n1, n2 = title_lines(nxt)
-              start_ts, end_ts = occurrence_window(program)
+              if l2 and l2.casefold() == l1.casefold():
+                  l2 = ""     # tên Việt = tên Anh (vd M3GAN): ẩn dòng 2
               try:
                   every = max(0.0, min(float(pt.get("nextEvery", 10)), 120.0))
               except (TypeError, ValueError):
@@ -2281,17 +2433,18 @@ jobs:
               except (TypeError, ValueError):
                   before = 2.0
               return {
-                  "l1": l1, "l2": l2, "n1": n1, "n2": n2,
+                  "type": "film" if ek == "film" else "show",
+                  "l1": l1, "l2": l2,
+                  "n1": "NEXT" if n_main else "",
+                  "n2": (n_main + (" · " + n_time if n_time else "")) if n_main else "",
                   "start": start_ts, "end": end_ts,
                   "every": every, "before": before,
               }
 
-
           def title_signature(info):
               if not info:
                   return ""
-              return signature({k: info[k] for k in ("l1", "l2", "n1", "n2", "start", "end", "every", "before")})
-
+              return signature({k: v for k, v in info.items() if k != "pos0"})
 
           def _ass_t(sec):
               sec = max(0.0, sec)
@@ -2355,22 +2508,90 @@ jobs:
           """
 
 
+          def film_segments(info, t0, intro=True, horizon=12 * 3600):
+              """Film: title lên sau khi logo quét xong (giây 11 của phim); NEXT 10 giây ở
+              giữa phim và suốt 2 phút cuối."""
+              end_t = (info["end"] - t0) if info.get("end") else horizon
+              end_t = min(max(end_t, 0.0), horizon)
+              pos0 = float(info.get("pos0") or 0.0)
+              first = max(0.4 if intro else 0.0, LOGO_REVEAL_AT + 1.1 - pos0)
+              if end_t <= first + 0.5:
+                  return []
+              nexts = []
+              if info.get("n1") and info.get("start") and info.get("end"):
+                  mid = (info["start"] + info["end"]) / 2.0 - t0
+                  if mid > first + 1:
+                      nexts.append((mid, min(mid + TITLE_NEXT_SHOW, end_t)))
+                  if info["before"] > 0:
+                      nexts.append((max(first, end_t - info["before"] * 60.0), end_t))
+              segs = []
+              cur = first
+              anim_first = intro or first > 1.0
+              is_first = True
+              for a, b in sorted(nexts):
+                  if a > cur + 0.5:
+                      segs.append(("title", cur, a, anim_first if is_first else True))
+                      is_first = False
+                  a = max(a, cur)
+                  if b > a:
+                      segs.append(("next", a, b, True))
+                      is_first = False
+                  cur = max(cur, b)
+              if cur < end_t - 0.5:
+                  segs.append(("title", cur, end_t, anim_first if is_first else True))
+              return segs
+
+
+          def _mmss(sec):
+              sec = max(0, int(sec))
+              if sec >= 3600:
+                  return f"{sec // 3600}:{sec % 3600 // 60:02d}:{sec % 60:02d}"
+              return f"{sec // 60:02d}:{sec % 60:02d}"
+
+
           def build_title_ass(info, t0, intro, logo_box):
               """logo_box = (x_trái, y_tâm) của logo trong hệ 1280x720; None nếu tắt logo."""
               if logo_box is None:
                   x, cy = 1260, 668
               else:
                   x, cy = logo_box[0] - 10, logo_box[1]
-              y1, y2 = cy + 3, cy + 5
               glow = r"\bord2\3c&H000000&\3a&H10&\shad1.4\4a&H80&\blur0.6"
+              fs1 = round(30 * LOGO_SCALE)
+              fs2 = round(20 * LOGO_SCALE)
               out = [TITLE_HDR]
-              for kind, a, b, anim in title_segments(info, t0, intro):
+              if info.get("type") == "break":
+                  rem0 = float(info["cd_end"]) - t0
+                  a = 0.0
+                  first = True
+                  name = info["n1"]
+                  while rem0 - a > 0.02 and a < 4 * 3600:
+                      r = rem0 - a
+                      shown = max(0, int(math.floor(r - 1e-6)))
+                      step = r - shown
+                      b = a + step
+                      if shown == 0:
+                          fx = rf"\fad(0,{int(max(100, min(800, step * 1000)))})"
+                      elif first:
+                          fx = r"\fad(300,0)"
+                      else:
+                          fx = ""
+                      out.append(
+                          f"Dialogue: 0,{_ass_t(a)},{_ass_t(b)},T,,0,0,0,,"
+                          f"{{\\an6\\pos({x},{cy})\\fn{TITLE_FONT_NAME}\\fs{round(19 * LOGO_SCALE)}\\b0\\1c&HF0F0F0&{glow}{fx}}}"
+                          f"{name}\\h\\h\\h{{\\fs{round(24 * LOGO_SCALE)}\\b1\\1c&HFFFFFF&}}{_mmss(shown)}\n"
+                      )
+                      first = False
+                      a = b
+                  return "".join(out)
+
+              y1, y2 = cy + 3, cy + 5
+              segs = film_segments(info, t0, intro) if info.get("type") == "film" else title_segments(info, t0, intro)
+              for kind, a, b, anim in segs:
                   if kind == "title":
                       l1, l2 = info["l1"], info["l2"]
                   else:
-                      l1 = "Tiếp theo: " + info["n1"]
-                      l2 = ("Next: " + info["n2"]) if info.get("n2") else ""
-                  ya = y1 if l2 else cy + 11   # một dòng: căn giữa theo tâm logo
+                      l1, l2 = info["n1"], info.get("n2", "")   # NEXT to, tên phim nhỏ ở dưới
+                  ya = y1 if l2 else cy + 11
                   if anim:
                       m1 = rf"\move({x},{ya + 10},{x},{ya},0,380)\alpha&HFF&\t(0,330,\alpha&H00&)"
                       m2 = rf"\move({x},{y2 + 9},{x},{y2 - 2},120,500)\alpha&HFF&\t(120,450,\alpha&H00&)"
@@ -2380,24 +2601,23 @@ jobs:
                   fade = r"\fad(0,300)"
                   out.append(
                       f"Dialogue: 0,{_ass_t(a)},{_ass_t(b)},T,,0,0,0,,"
-                      f"{{\\an3\\fn{TITLE_FONT_NAME}\\fs30{glow}{m1}{fade}}}{l1}\n"
+                      f"{{\\an3\\fn{TITLE_FONT_NAME}\\fs{fs1}{glow}{m1}{fade}}}{l1}\n"
                   )
                   if l2:
                       out.append(
                           f"Dialogue: 0,{_ass_t(a)},{_ass_t(b)},T,,0,0,0,,"
-                          f"{{\\an9\\fn{TITLE_FONT_NAME}\\fs20\\1c&HEAEAEA&{glow}{m2}{fade}}}{l2}\n"
+                          f"{{\\an9\\fn{TITLE_FONT_NAME}\\fs{fs2}\\1c&HEAEAEA&{glow}{m2}{fade}}}{l2}\n"
                       )
               return "".join(out)
-
 
           def logo_box_720(logo_file, width, enabled):
               if not enabled:
                   return None
               size = image_size(logo_file) if logo_file else None
               if not size or size[0] <= 0:
-                  lw, lh = width, width * 0.6
+                  lw, lh = width * LOGO_SCALE, width * LOGO_SCALE * 0.6
               else:
-                  lw, lh = width, width * size[1] / size[0]
+                  lw, lh = width * LOGO_SCALE, width * LOGO_SCALE * size[1] / size[0]
               # overlay=W-w-20:H-h-20 trên khung 1920x1080 -> đổi sang hệ 1280x720
               k = 1280 / 1920
               left = (1920 - 20 - lw) * k
@@ -2423,6 +2643,24 @@ jobs:
           # ================================================================================
 
 
+          def logo_sweep_geq(pos0):
+              """geq trên logo đã pad 16px: ẩn trước giây 10, rồi một vệt sáng chéo quét
+              trái->phải (0,9s), logo lộ dần sau vệt; lặp lại mỗi 30 phút."""
+              p = (
+                  f"st(0,if(lt(T+{pos0:.3f},{LOGO_REVEAL_AT}),-1,mod(T+{pos0:.3f}-{LOGO_REVEAL_AT},{LOGO_SWEEP_EVERY})));"
+                  "st(1,ld(0)/0.9);"
+                  "st(2,(X-16)+0.35*(Y-16)-(-40+ld(1)*(W+48)));"
+                  "st(3,if(lt(ld(0),0),0,if(gte(ld(1),1),1,clip(1-max(ld(2),0)/18,0,1))));"
+                  "st(4,if(lt(ld(0),0)+gt(ld(1),1.25),0,exp(-pow(ld(2)/7,2))*if(lt(ld(1),1),1,max(0,1-(ld(1)-1)*4))));"
+              )
+              return (
+                  f"geq=r='{p}min(255,r(X,Y)+255*ld(4))'"
+                  f":g='{p}min(255,g(X,Y)+255*ld(4))'"
+                  f":b='{p}min(255,b(X,Y)+255*ld(4))'"
+                  f":a='{p}max(alpha(X,Y)*ld(3),230*ld(4))'"
+              )
+
+
           def build_filters(
               config,
               mode,
@@ -2433,6 +2671,7 @@ jobs:
               seek_seconds=0.0,
               deinterlace=False,
               title_path=None,
+              logo_fx=None,
           ):
               logo_cfg = config.get("logo", {})
               fallback_banner = config.get("banner", {})
@@ -2446,6 +2685,7 @@ jobs:
               except (ValueError, TypeError):
                   width = 75
               width = max(24, min(width, 400))
+              width = max(20, int(round(width * LOGO_SCALE)))
               logo_enabled = bool(logo_cfg.get("enabled", True))
 
               banner_enabled = False
@@ -2508,7 +2748,13 @@ jobs:
                   )
                   current = "withad"
 
-              if logo_enabled and mode != "ident":
+              if logo_enabled and mode != "ident" and logo_fx is not None:
+                  # Film: vệt sáng quét qua rồi logo hiện ra (giây 10 của phim, lặp mỗi 30 phút).
+                  parts.append(f"[1:v]scale={width}:-1,format=rgba,pad=iw+32:ih+32:16:16:color=black@0,"
+                               + logo_sweep_geq(float(logo_fx.get("pos0") or 0.0)) + "[logo]")
+                  parts.append(f"[{current}][logo]overlay=W-w-4:H-h-4:shortest=1[withlogo]")
+                  current = "withlogo"
+              elif logo_enabled and mode != "ident":
                   parts.append(f"[1:v]scale={width}:-1,format=rgba[logo]")
                   parts.append(
                       f"[{current}][logo]"
@@ -2836,6 +3082,8 @@ jobs:
               seamless=False,
               title_info=None,
               title_intro=True,
+              film_fx=False,
+              break_clips=None,
           ):
               global process, last_start, current_udpxy, current_run_id
               call_args = dict(locals())
@@ -2933,7 +3181,20 @@ jobs:
                       cmd += ["-cenc_decryption_key", clearkey]
                   if is_udpxy(resolved_src):
                       cmd += ["-err_detect", "ignore_err", "-reconnect", "1", "-reconnect_streamed", "1", "-reconnect_delay_max", "5"]
-                  cmd += ["-i", resolved_src]
+                  clips = [u for u in (break_clips or []) if u] if mode == "main" else []
+                  if len(clips) > 1:
+                      lst = ROOT / ("brk_" + hashlib.sha1("|".join(clips).encode()).hexdigest()[:10] + ".txt")
+                      lst.write_text(
+                          "ffconcat version 1.0\n"
+                          + "".join("file '" + u.replace("'", "%27") + "'\n" for u in clips),
+                          encoding="utf-8",
+                      )
+                      cmd += ["-f", "concat", "-safe", "0",
+                              "-protocol_whitelist", "file,http,https,tcp,tls,crypto",
+                              "-i", str(lst)]
+                      log(f"Break: phát lần lượt {len(clips)} clip, hết thì lặp lại.")
+                  else:
+                      cmd += ["-i", resolved_src]
 
               cmd += [
                   "-loop", "1",
@@ -3041,6 +3302,7 @@ jobs:
                           lw = max(24, min(int(lcfg.get("width", 75)), 400))
                       except (TypeError, ValueError):
                           lw = 75
+                      title_info = dict(title_info, pos0=applied_seek)
                       title_path = write_title_ass(
                           title_info, time.time() + lead, title_intro,
                           logo_file, lw, bool(lcfg.get("enabled", True)),
@@ -3062,6 +3324,7 @@ jobs:
                       seek_seconds=applied_seek if mode == "main" else 0.0,
                       deinterlace=bool(live_info and live_info.get("ok") and live_info.get("deint")),
                       title_path=title_path,
+                      logo_fx={"pos0": applied_seek} if (film_fx and mode == "main") else None,
                   ),
               ]
               if extra_renditions:
@@ -4825,7 +5088,10 @@ jobs:
                               stop_event.wait(0.5)
                               continue
 
-                      if schedule_changed or manual_ident_requested:
+                      if (schedule_changed and not manual_ident_requested
+                              and program.get("epg_kind") == "break"):
+                          log("Lịch chuyển sang Break: không phát ident (để dành ident trước phim).")
+                      elif schedule_changed or manual_ident_requested:
                           if schedule_changed and pending_ident:
                               chosen = pending_ident
                           else:
@@ -4918,6 +5184,11 @@ jobs:
                           stop_ffmpeg()
                           current_key = None
                           current_mode = None
+
+                      try:
+                          maybe_prepare_notice(effective_config, program, logo_path)
+                      except Exception as exc:
+                          log("Không chuẩn bị được thẻ thông báo: " + type(exc).__name__)
 
                       now = time.monotonic()
                       can_try_source = (
@@ -5114,7 +5385,7 @@ jobs:
                                   with lock:
                                       played = parse_out_time(shared.get("ffmpeg_out_time", ""))
                                   target = main_seek_offset + played + lead
-                              elif is_vod_main and effective_config.get("epgResume", True) is not False:
+                              elif is_vod_main and effective_config.get("epgResume", True) is not False and program.get("epg_kind") != "break":
                                   el = epg_elapsed(program)
                                   if el is not None:
                                       el -= epg_shift.get(program["occurrence"], 0.0)
@@ -5154,6 +5425,8 @@ jobs:
                               seamless=seamless_ok,
                               title_info=title_info_now,
                               title_intro=not seamless_ok,
+                              film_fx=(not use_backup and desired_mode == "main" and program.get("epg_kind") == "film"),
+                              break_clips=(program.get("break_clips") if (not use_backup and program.get("epg_kind") == "break") else None),
                           )
                           current_key = desired_key
                           current_mode = "backup" if use_backup else desired_mode
