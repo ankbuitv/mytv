@@ -953,10 +953,14 @@ jobs:
               if program.get("epg_kind") != "break":
                   return
               nxt = config.get("nextEpg")
-              if not isinstance(nxt, dict) or nxt.get("kind") != "film":
+              if not isinstance(nxt, dict) or nxt.get("kind") == "break":
                   return
               nt = nxt.get("notice")
               if not isinstance(nt, dict) or nt.get("enabled") is not True:
+                  k = ("skip", program.get("occurrence"))
+                  if _notice_state.get("skip") != k:
+                      _notice_state["skip"] = k
+                      log("Thẻ thông báo: chương trình kế tiếp chưa bật thẻ (sửa chương trình → tick «Hiện thẻ thông báo»).")
                   return
               lines = [re.sub(r"[\r\n\t]+", " ", str(x)).strip()[:200] for x in (nt.get("lines") or [])]
               lines = [x for x in lines if x][:4]
@@ -3307,7 +3311,10 @@ jobs:
                           title_info, time.time() + lead, title_intro,
                           logo_file, lw, bool(lcfg.get("enabled", True)),
                       )
-                      log(f"Title: \"{title_info['l1']}\" / \"{title_info['l2']}\"" + (" · có Tiếp theo" if title_info.get("n1") else ""))
+                      if title_info.get("type") == "break":
+                          log(f"Break: đếm ngược tới \"{title_info.get('n1', '')}\" (còn {int(title_info['cd_end'] - time.time())}s).")
+                      else:
+                          log(f"Title: \"{title_info.get('l1', '')}\" / \"{title_info.get('l2', '')}\"" + (" · có Tiếp theo" if title_info.get("n1") else ""))
                   except Exception as exc:
                       log("Không tạo được title chương trình: " + type(exc).__name__)
                       title_path = None
