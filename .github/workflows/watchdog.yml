@@ -31,7 +31,7 @@ jobs:
             // ĐỔI tên này thành đúng tên file YAML VeoTV của bro.
             // Ví dụ nếu file là .github/workflows/live.yml
             // thì ghi: live.yml
-            const workflowFile = "rtmp.yml";
+            const workflowFile = "veo1.yml";
 
             // Workflow đích sẽ chạy từ nhánh mặc định.
             const { data: repository } = await github.rest.repos.get({
