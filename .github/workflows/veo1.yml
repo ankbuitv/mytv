@@ -413,6 +413,7 @@ jobs:
           import signal
           import socket
           import subprocess
+          import sys
           import threading
           import time
           import urllib.error
@@ -944,47 +945,274 @@ jobs:
               return pending_ident or None
 
 
+
+          REVIEW_RENDER_SRC = '#!/usr/bin/env python3\n# VeoTV review_render.py — dựng màn "TỐI NAY" kiểu Box Hits và thẻ "TIẾP THEO" kiểu HBO.\n# python3 review_render.py job.json  (job: {"mode":"review"|"card", ...})\nimport json, math, os, random, subprocess, sys, urllib.request, wave\nfrom pathlib import Path\nimport numpy as np\nfrom PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops\n\nW, H, FPS = 1280, 720, 30\nPINK = (255, 62, 176); CYAN = (64, 214, 255)\nFONT_URL = "https://raw.githubusercontent.com/JulietaUla/Montserrat/master/fonts/ttf/Montserrat-{}.ttf"\nJOB = {}\nFDIR = Path(".")\n\n\ndef fonts_ready():\n    FDIR.mkdir(parents=True, exist_ok=True)\n    for w in ("ExtraBold", "SemiBold", "Medium"):\n        p = FDIR / f"Montserrat-{w}.ttf"\n        if not p.is_file() or p.stat().st_size < 50000:\n            try:\n                data = urllib.request.urlopen(FONT_URL.format(w), timeout=30).read()\n                if len(data) > 50000:\n                    p.write_bytes(data)\n            except Exception:\n                pass\n\n\ndef F(w, s):\n    for p in (FDIR / f"Montserrat-{w}.ttf", Path(JOB.get("fallback_font", "")),\n              Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")):\n        try:\n            if str(p) and p.is_file():\n                return ImageFont.truetype(str(p), s)\n        except Exception:\n            pass\n    return ImageFont.load_default()\n\n\ndef T(s, font, fill, sp=0):\n    asc, dsc = font.getmetrics()\n    w = int(sum(font.getlength(c) + sp for c in s)) + 8\n    im = Image.new("RGBA", (max(1, w), asc + dsc + 14), (0, 0, 0, 0)); d = ImageDraw.Draw(im); x = 2\n    for c in s:\n        d.text((x, 8), c, font=font, fill=fill); x += font.getlength(c) + sp\n    return im\n\n\ndef italic(im, s=0.2):\n    w, h = im.size\n    return im.transform((int(w + s * h) + 2, h), Image.AFFINE, (1, s, -s * h, 0, 1, 0), Image.BICUBIC)\n\n\ndef wrap(s, font, maxw, n=2):\n    s = " ".join(str(s or "").split())\n    if not s:\n        return []\n    out = []; cur = ""\n    for w_ in s.split():\n        t = (cur + " " + w_).strip()\n        if font.getlength(t) <= maxw:\n            cur = t\n        else:\n            if cur:\n                out.append(cur)\n            cur = w_\n            if len(out) == n:\n                break\n    if len(out) < n and cur:\n        out.append(cur)\n    out = out[:n]\n    if " ".join(out) != s:\n        while out and font.getlength(out[-1] + "…") > maxw and " " in out[-1]:\n            out[-1] = out[-1].rsplit(" ", 1)[0]\n        out[-1] = out[-1].rstrip(",.;:") + "…"\n    return out\n\n\ndef sc(base, im, x, y, al=1.0):\n    if al <= 0.004:\n        return\n    x = int(round(x)); y = int(round(y))\n    bx0, by0 = max(0, x), max(0, y); bx1, by1 = min(base.width, x + im.width), min(base.height, y + im.height)\n    if bx1 <= bx0 or by1 <= by0:\n        return\n    c = im.crop((bx0 - x, by0 - y, bx1 - x, by1 - y))\n    if al < 0.996:\n        c = c.copy(); c.putalpha(c.getchannel("A").point(lambda q: int(q * al)))\n    base.alpha_composite(c, (bx0, by0))\n\n\ndef cl(x): return min(1.0, max(0.0, x))\ndef ease(x, p=3): return 1 - (1 - cl(x)) ** p\ndef eio(x): x = cl(x); return x * x * (3 - 2 * x)\ndef scaled(im, s): return im.resize((max(1, int(im.width * s)), max(1, int(im.height * s))), Image.BICUBIC)\n\n\ndef load_logo():\n    try:\n        lg = Image.open(JOB["logo"]).convert("RGBA")\n        bb = lg.getbbox()\n        return lg.crop(bb) if bb else lg\n    except Exception:\n        im = T("VEOTV", F("ExtraBold", 120), (255, 255, 255))\n        return im.crop(im.getbbox())\n\n\ndef fetch_img(url, idx):\n    if not url:\n        return None\n    p = Path(JOB.get("work", ".")) / f"rv_img_{idx}.jpg"\n    try:\n        if not url.startswith("https://"):\n            return None\n        data = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "VeoTV"}), timeout=20).read()\n        p.write_bytes(data)\n        return Image.open(p).convert("RGB")\n    except Exception:\n        return None\n\n\ndef fill_crop(im, w, h):\n    r = w / h; iw, ih = im.size\n    im = im.crop(((iw - ih * r) / 2, 0, (iw + ih * r) / 2, ih)) if iw / ih > r else im.crop((0, (ih - iw / r) / 3, iw, (ih - iw / r) / 3 + iw / r))\n    return im.resize((w, h), Image.LANCZOS)\n\n\ndef placeholder(w, h, label, i):\n    cols = [(120, 40, 200), (200, 40, 120), (30, 120, 200), (200, 110, 30)]\n    a = np.linspace(0, 1, w)[None, :, None] * np.ones((h, 1, 1))\n    c1 = np.array(cols[i % 4]); c2 = c1 * 0.25\n    im = Image.fromarray((c2 + (c1 - c2) * a).astype(np.uint8))\n    d = ImageDraw.Draw(im); f = F("ExtraBold", int(h * 0.45))\n    t = (label or "?")[:2].upper(); d.text(((w - f.getlength(t)) / 2, h * 0.18), t, font=f, fill=(255, 255, 255))\n    return im\n\n\ndef mux(frames_fn, n_frames, audio_path, out):\n    ff = JOB.get("ffmpeg", "ffmpeg")\n    p = subprocess.Popen([ff, "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",\n                          "-i", audio_path, "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19",\n                          "-pix_fmt", "yuv420p", "-g", "60", "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-ac", "2",\n                          "-shortest", "-movflags", "+faststart", out], stdin=subprocess.PIPE)\n    for f in range(n_frames):\n        p.stdin.write(frames_fn(f))\n    p.stdin.close(); p.wait()\n    return p.returncode\n\n\n# ---------------------------------------------------------------- âm thanh\ndef lowpass(x, sr, fc):\n    X = np.fft.rfft(x, axis=0); f = np.fft.rfftfreq(x.shape[0], 1 / sr)\n    X[f > fc] = 0\n    return np.fft.irfft(X, n=x.shape[0], axis=0)\n\n\ndef band(x, sr, lo, hi):\n    X = np.fft.rfft(x); f = np.fft.rfftfreq(x.shape[0], 1 / sr)\n    X[(f < lo) | (f > hi)] = 0\n    return np.fft.irfft(X, n=x.shape[0])\n\n\ndef music(total, beat_from, hits, booms, sr=44100):\n    n = int(total * sr); t = np.arange(n) / sr; out = np.zeros((n, 2))\n    bpm = 120.0; bt = 60 / bpm; bar = 4 * bt\n    prog = [(57, [57, 60, 64]), (53, [53, 57, 60]), (48, [55, 60, 64]), (55, [55, 59, 62])]  # Am F C G\n    def hz(m): return 440 * 2 ** ((m - 69) / 12)\n    pad = np.zeros(n); bass = np.zeros(n)\n    for b in range(int(total / bar) + 2):\n        root, ch = prog[b % 4]; s0 = int(b * bar * sr); s1 = min(n, int((b + 1) * bar * sr))\n        if s0 >= n:\n            break\n        tt = t[s0:s1] - b * bar\n        env = np.minimum(1, tt / 0.25) * np.minimum(1, (bar - tt) / 0.2)\n        for m in ch:\n            for det in (-0.08, 0.08):\n                fr = hz(m + 12) * (1 + det / 100)\n                ph = 2 * np.pi * fr * tt\n                pad[s0:s1] += (np.sin(ph) + 0.5 * np.sin(2 * ph) + 0.25 * np.sin(3 * ph)) * env * 0.05\n        for k in range(8):\n            a = s0 + int(k * bt / 2 * sr); e = min(s1, a + int(bt / 2 * sr * 0.9))\n            if a >= e:\n                continue\n            tb = t[a:e] - t[a]\n            bass[a:e] += np.tanh(2.5 * np.sin(2 * np.pi * hz(root - 12) * tb)) * np.exp(-tb * 5) * 0.28\n    pad = lowpass(pad, sr, 2400)\n    on = np.clip((t - beat_from + 0.3) / 0.3, 0, 1)\n    out += (pad * (0.55 + 0.45 * on))[:, None]\n    out += (bass * on)[:, None]\n    rg = np.random.default_rng(5)\n    k0 = beat_from\n    while k0 < total - 0.4:\n        a = int(k0 * sr); e = min(n, a + int(0.35 * sr)); tk = t[a:e] - t[a]\n        out[a:e] += (np.sin(2 * np.pi * (50 + 90 * np.exp(-tk * 30)) * tk) * np.exp(-tk * 9) * 0.75)[:, None]\n        h = int((k0 + bt / 2) * sr); he = min(n, h + int(0.06 * sr))\n        if h < n:\n            nz = band(rg.normal(0, 1, he - h), sr, 6000, 16000) if he - h > 32 else np.zeros(he - h)\n            out[h:he] += (nz * np.exp(-np.arange(he - h) / sr * 60) * 0.5)[:, None]\n        k0 += bt\n    # riser vào đầu\n    a = 0; e = int(min(1.05, total) * sr); nz = band(rg.normal(0, 1, e), sr, 500, 7000)\n    out[a:e] += (nz * np.linspace(0, 1, e) ** 2 * 0.25)[:, None]\n    for t0 in hits:\n        k = int(0.7 * sr); s = max(0, int(t0 * sr)); e = min(n, s + k)\n        if e <= s:\n            continue\n        x = band(rg.normal(0, 1, k), sr, 300, 4500)[: e - s]; tw = np.arange(e - s) / sr\n        x = x * np.sin(np.pi * np.clip(tw / 0.7, 0, 1)) ** 2 * 0.45 / (np.abs(x).max() + 1e-9)\n        out[s:e, 0] += x * np.linspace(1.2, 0.5, e - s); out[s:e, 1] += x * np.linspace(0.5, 1.2, e - s)\n    for t0 in booms:\n        k = int(1.3 * sr); s = int(t0 * sr); e = min(n, s + k)\n        if e <= s:\n            continue\n        tb = np.arange(e - s) / sr\n        out[s:e] += (np.sin(2 * np.pi * (46 + 50 * np.exp(-tb * 9)) * tb) * np.exp(-tb * 3) * 0.6)[:, None]\n    fade = np.clip((total - t) / 1.4, 0, 1) * np.clip(t / 0.05, 0, 1)\n    out *= fade[:, None]\n    out /= (np.abs(out).max() + 1e-9) * 1.12\n    return out, sr\n\n\ndef write_wav(path, a, sr):\n    with wave.open(path, "wb") as w:\n        w.setnchannels(2); w.setsampwidth(2); w.setframerate(sr)\n        w.writeframes((np.clip(a, -1, 1) * 32767).astype(np.int16).tobytes())\n\n\n# ---------------------------------------------------------------- màn REVIEW (Box Hits)\ndef render_review():\n    shows = JOB["shows"][:4]\n    N = len(shows)\n    head = str(JOB.get("header") or "TỐI NAY").upper()\n    chan = str(JOB.get("channel") or "VEOTV 1").upper()\n    lg = load_logo()\n    def logo(h): return lg.resize((max(1, int(lg.width * h / lg.height)), max(1, int(h))), Image.LANCZOS)\n    THW, THH = 136, 76; TX = THW + 20; fd = F("Medium", 17)\n    def blurv(im, r=3.2, k=0.7):\n        a = np.asarray(im.filter(ImageFilter.GaussianBlur(r))).astype(np.float32); a[..., :3] *= k\n        return Image.fromarray(a.astype(np.uint8))\n    for i, it in enumerate(shows):\n        src = fetch_img(it.get("backdrop"), f"{i}b") or fetch_img(it.get("poster"), f"{i}p")\n        th = fill_crop(src, THW, THH) if src else placeholder(THW, THH, it.get("vi"), i)\n        row = Image.new("RGBA", (1060, THH + 4), (0, 0, 0, 0))\n        sc(row, th.convert("RGBA"), 0, 0)\n        tm = T(it.get("tm", ""), F("ExtraBold", 17), (255, 255, 255)); sc(row, tm, TX, -9); x = TX + tm.width + 6\n        if it.get("tag"):\n            tg = T(it["tag"].upper(), F("ExtraBold", 14), PINK + (255,), 1.5); sc(row, tg, x, -7); x += tg.width + 6\n        if it.get("premiere"):\n            sc(row, T("MỚI", F("ExtraBold", 14), CYAN + (255,), 1.5), x, -7)\n        title = str(it.get("vi") or "").upper()\n        tf = F("ExtraBold", 27)\n        while tf.size > 18 and tf.getlength(title) > 840:\n            tf = F("ExtraBold", tf.size - 1)\n        sc(row, italic(T(title, tf, (255, 255, 255))), TX - 6, 12)\n        sc(row, T(str(it.get("sub") or "").upper(), F("SemiBold", 13), (195, 195, 215), 1.5), TX, 48)\n        it["row"] = row; it["rowb"] = blurv(row)\n        ls = wrap(it.get("desc", ""), fd, 860, 2)\n        dm = Image.new("RGBA", (900, max(1, len(ls)) * 24 + 8), (0, 0, 0, 0)); dd = ImageDraw.Draw(dm)\n        for j, l in enumerate(ls):\n            dd.text((2, j * 24 + 2), l, font=fd, fill=(222, 222, 234))\n        it["ds"] = dm; it["dh"] = 56 if ls else 0\n    LOGO_TL = logo(92); BUG = logo(52)\n    HDR = T(head, F("SemiBold", 34), PINK + (255,), 1.5)\n    FOOT = T("LỊCH CHIẾU CÓ THỂ THAY ĐỔI  ·  GIỜ VIỆT NAM", F("SemiBold", 10), (160, 160, 185), 2.5)\n    WORD = T(head, F("SemiBold", 120), (255, 255, 255), 1)\n    WB = [WORD] + [WORD.filter(ImageFilter.GaussianBlur(r)) for r in (3, 7, 12)]\n    WG = WORD.filter(ImageFilter.GaussianBlur(24)); WG.putalpha(WG.getchannel("A").point(lambda q: int(q * 0.6)))\n    SUBL = T("TRÊN " + chan, F("ExtraBold", 22), (255, 255, 255), 6)\n    gf = F("ExtraBold", 300 if len(head) <= 8 else 230)\n    m = Image.new("L", (int(gf.getlength(head)) + 120, 520)); ImageDraw.Draw(m).text((40, 40), head, font=gf, fill=255); m = m.crop(m.getbbox())\n    G = Image.new("RGBA", (m.width + 40, m.height + 50), (0, 0, 0, 0))\n    for k in range(26, 0, -1):\n        c = 14 + k; G.paste(Image.new("RGBA", m.size, (c + 12, c - 4, c + 34, 255)), (int(k * 0.7), int(k * 1.4)), m)\n    gy = np.linspace(0, 1, m.height)[:, None, None]; face = (np.array([150, 92, 190]) * (1 - gy) + np.array([62, 30, 100]) * gy) * np.ones((1, m.width, 1))\n    G.paste(Image.fromarray(face.astype(np.uint8)).convert("RGBA"), (0, 0), m)\n    if G.width > 1180:\n        G = scaled(G, 1180 / G.width)\n    GL = logo(210); GLG = logo(290).filter(ImageFilter.GaussianBlur(30)); GLG.putalpha(GLG.getchannel("A").point(lambda q: min(255, int(q * 1.3))))\n    SWL = W + 700; st = Image.new("L", (SWL, H), 0); d = ImageDraw.Draw(st); rnd = random.Random(4)\n    for i in range(130):\n        x0 = rnd.uniform(-0.6 * H, SWL); a = rnd.choice([25, 35, 50, 70, 110, 160])\n        d.line([(x0, -10), (x0 + 0.62 * (H + 20), H + 10)], fill=a, width=1 if a < 100 else 2)\n    st = st.filter(ImageFilter.GaussianBlur(0.7)); STREAK = Image.new("RGBA", (SWL, H), (255, 205, 235, 0)); STREAK.putalpha(st)\n    mx = np.clip((np.arange(W) / W - 0.38) * 1.9, 0, 1)[None, :] * np.ones((H, 1)); SMASK = Image.fromarray((mx * 255).astype(np.uint8))\n    gw, gh = 320, 180; gy_, gx_ = np.mgrid[0:gh, 0:gw].astype(np.float32); U = gx_ / gw; V = gy_ / gh\n    def blob(cx, cy, r, col, al):\n        g = np.clip(1 - np.sqrt(((U - cx) * 16 / 9) ** 2 + (V - cy) ** 2) / r, 0, 1) ** 1.8 * al\n        return g[..., None] * np.array(col, np.float32)\n    def up(a): return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).resize((W, H), Image.BICUBIC).convert("RGBA")\n    def bg_intro(t, glow=0.0):\n        a = np.zeros((gh, gw, 3), np.float32) + np.array([22, 8, 34])\n        a += blob(0.40 + 0.02 * math.sin(t), 0.48, 0.55, (255, 120, 40), 0.55) + blob(0.62, 0.50, 0.55, (30, 200, 190), 0.5) \\\n            + blob(0.92, 0.35, 0.6, (160, 40, 220), 0.6) + blob(0.05, 0.6, 0.6, (120, 30, 170), 0.45)\n        if glow > 0:\n            a += blob(0.5, 0.5, 0.45, (255, 70, 200), 0.5 * glow) + blob(0.56, 0.46, 0.3, (60, 220, 255), 0.35 * glow)\n        a *= (1 - 0.45 * V[..., None] ** 2)\n        return up(a)\n    def bg_page(t):\n        a = np.zeros((gh, gw, 3), np.float32) + np.array([12, 7, 28]) * (1 - 0.4 * V[..., None])\n        a += blob(0.58, 0.02, 0.7, (110, 40, 200), 0.55) + blob(0.03, 0.95, 0.5, (60, 20, 120), 0.5)\n        for col, off, wd, sp, ph, am in [(PINK, 1.62, 0.11, 0.35, 0.0, 1.0), (CYAN, 1.82, 0.07, 0.28, 2.0, 0.9),\n                                         ((130, 60, 255), 1.40, 0.16, 0.22, 4.1, 0.7), (PINK, 2.02, 0.05, 0.4, 1.1, 0.6)]:\n            c = off - 1.2 * U + 0.06 * np.sin(U * 2.6 + t * sp + ph) + 0.03 * np.sin(U * 7 + t * sp * 1.7)\n            g = np.exp(-((V - c) / wd) ** 2) * np.clip((U - 0.32) * 2.2, 0, 1) ** 1.2 * am\n            a += g[..., None] * np.array(col, np.float32) * 0.95\n        fr = up(a)\n        ox = int((t * 28) % 700); c = STREAK.crop((ox, 0, ox + W, H)); c.putalpha(ImageChops.multiply(c.getchannel("A"), SMASK)); fr.alpha_composite(c)\n        return fr\n    P0 = 2.9; HL0 = P0 + 0.9; SEG = float(JOB.get("seg", 6.0)); OUT0 = HL0 + SEG * N - 0.3; OUT_SW = OUT0 + 0.45; TOTAL = OUT0 + 0.9 + 2.6\n    X0, Y0 = 110, 212 if N >= 4 else 240\n    GAP = 20\n    def hval(t):\n        hv = (t - HL0) / SEG\n        if hv < 0:\n            return 0.0\n        b = int(hv)\n        if b >= N - 1:\n            return float(N - 1)\n        return b + eio(((hv - b) * SEG - (SEG - 0.55)) / 0.55)\n    def giant(fr, s, al, cy=H / 2 + 8):\n        gi = scaled(G, s); sc(fr, gi, W / 2 - gi.width / 2 + 10 * s, cy - gi.height / 2 - 40 * s, al * 0.92)\n        g = scaled(GLG, s); sc(fr, g, W / 2 - g.width / 2, cy - g.height / 2 + 70 * s, al)\n        l = scaled(GL, s); sc(fr, l, W / 2 - l.width / 2, cy - l.height / 2 + 70 * s, al)\n    def intro(t):\n        gon = ease((t - 1.05) / 0.35, 4)\n        fr = bg_intro(t, gon)\n        if t < 1.35:\n            if t < 1.05:\n                u = ease((t - 0.25) / 0.5); al = u; s = 1.07 - 0.07 * u; b = 3 * (1 - u)\n            else:\n                u = ease((t - 1.05) / 0.25, 2); al = 1 - u; s = 1 + 0.6 * u; b = min(3, 3 * u)\n            g = scaled(WG, s); sc(fr, g, W / 2 - g.width / 2, H / 2 - g.height / 2 - 10, al)\n            i = int(b); f = b - i\n            for lv, w_ in ((i, 1 - f), (min(3, i + 1), f)):\n                if w_ > 0.01:\n                    im = scaled(WB[lv], s); sc(fr, im, W / 2 - im.width / 2, H / 2 - im.height / 2 - 10, al * w_)\n        if t >= 1.05:\n            s = 1.6 - 0.6 * gon + 0.04 * cl((t - 1.4) / 1.6)\n            giant(fr, s, cl((t - 1.05) / 0.12))\n            sa = ease((t - 1.5) / 0.4); sc(fr, SUBL, W / 2 - SUBL.width / 2, 640 + 14 * (1 - sa), sa)\n        return fr\n    def page(t):\n        fr = bg_page(t)\n        sc(fr, LOGO_TL, X0, 52)\n        hp = ease((t - P0 - 0.35) / 0.5); sc(fr, HDR, X0 + LOGO_TL.width + 24 - 30 * (1 - hp), 52 + LOGO_TL.height / 2 - HDR.height / 2 + 2, hp)\n        sc(fr, FOOT, W / 2 - FOOT.width / 2, 688, ease((t - P0 - 0.8) / 0.6) * 0.8)\n        h = hval(t); hon = cl((t - HL0 + 0.4) / 0.4)\n        y = Y0; tops = []\n        for i, it in enumerate(shows):\n            e = eio(max(0.0, 1 - abs(h - i))) * hon\n            ri = ease((t - P0 - 0.25 - i * 0.09) / 0.55, 4); dy = 50 * (1 - ri)\n            tops.append(y)\n            sc(fr, it["rowb"], X0, y + dy, ri * (1 - e)); sc(fr, it["row"], X0, y + dy, ri * e)\n            dh = int(it["dh"] * e)\n            if dh > 2:\n                sc(fr, it["ds"].crop((0, 0, it["ds"].width, min(it["ds"].height, dh))), X0 + TX, y + dy + THH + 2, eio((e - 0.3) / 0.7))\n            y += THH + GAP + it["dh"] * e\n        a = int(h); b = min(N - 1, a + 1); fz = h - a\n        ly = tops[a] * (1 - fz) + tops[b] * fz - 11\n        la = 1 - 0.9 * math.sin(math.pi * fz)\n        lw = int((1170 - X0) * ease((t - HL0 + 0.4) / 0.7))\n        if lw > 2 and la > 0.05:\n            fr.alpha_composite(Image.new("RGBA", (lw, 2), CYAN + (int(235 * la),)), (X0, int(round(ly))))\n        return fr\n    def outro(t):\n        u = t - OUT_SW; fr = bg_intro(t, 1.0)\n        giant(fr, 1.1 - 0.1 * ease(u / 1.4), 1.0)\n        sa = ease((u - 0.3) / 0.4); sc(fr, SUBL, W / 2 - SUBL.width / 2, 640 + 14 * (1 - sa), sa)\n        return fr\n    def slab(fr, u):\n        SL = 340; SW = W + SL + 260; x0 = -SW + (W + SL + SW) * u; e = 18\n        ov = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(ov)\n        d.polygon([(x0 - e, 0), (x0 + SW, 0), (x0 + SW - SL, H), (x0 - SL - e, H)], fill=PINK + (255,))\n        d.polygon([(x0, 0), (x0 + SW + e, 0), (x0 + SW - SL + e, H), (x0 - SL, H)], fill=CYAN + (255,))\n        d.polygon([(x0, 0), (x0 + SW, 0), (x0 + SW - SL, H), (x0 - SL, H)], fill=(0, 0, 0, 255))\n        fr.alpha_composite(ov)\n    def render(t):\n        if t < P0:\n            fr = intro(t)\n        elif t < P0 + 0.6:\n            u = ease((t - P0) / 0.6, 5); fr = Image.new("RGBA", (W, H), (0, 0, 0, 255))\n            sc(fr, intro(t), 0, -H * u); sc(fr, page(t), 0, H * (1 - u))\n        elif t < OUT_SW:\n            fr = page(t)\n        else:\n            fr = outro(t)\n        if t > 1.3 and not JOB.get("no_bug"):\n            sc(fr, BUG, W - BUG.width - 62, 34, cl((t - 1.3) / 0.3) * 0.95)\n        if t < 0.5:\n            slab(fr, 0.5 + 0.5 * ease(t / 0.5, 3))\n        if OUT0 <= t <= OUT0 + 0.9:\n            slab(fr, eio((t - OUT0) / 0.9))\n        a = np.asarray(fr.convert("RGB")).astype(np.float32)\n        if t > TOTAL - 0.7:\n            a *= max(0, (TOTAL - t) / 0.7)\n        return a\n    def blur_win(t): return t < 1.6 or P0 - 0.05 < t < P0 + 1.3 or OUT0 - 0.05 < t < OUT0 + 1.5\n    def frame(f):\n        t = f / FPS\n        if blur_win(t):\n            a = sum(render(t + k * 0.7 / (FPS * 3)) for k in range(3)) / 3\n        else:\n            a = render(t)\n        return np.clip(a, 0, 255).astype(np.uint8).tobytes()\n    aud, sr = music(TOTAL, P0, [0.0, P0 - 0.2, OUT0 + 0.1] + [HL0 + SEG * i - 0.5 for i in range(1, N)], [1.08, OUT_SW])\n    wav = str(Path(JOB.get("work", ".")) / "rv_aud.wav"); write_wav(wav, aud, sr)\n    tmp = JOB["out"] + ".part.mp4"\n    rc = mux(frame, int(TOTAL * FPS), wav, tmp)\n    if rc == 0 and os.path.getsize(tmp) > 10000:\n        os.replace(tmp, JOB["out"])\n        print(json.dumps({"ok": True, "dur": round(TOTAL, 2)}))\n        return 0\n    print(json.dumps({"ok": False, "rc": rc})); return 1\n\n\n# ---------------------------------------------------------------- thẻ TIẾP THEO kiểu HBO (PNG)\ndef render_card():\n    it = JOB.get("show") or {}\n    lines = [str(x) for x in (JOB.get("lines") or []) if str(x).strip()][:4]\n    fr = Image.new("RGBA", (W, H), (0, 0, 0, 255))\n    a = np.zeros((H, W, 3), np.float32)\n    yy, xx = np.mgrid[0:H, 0:W]; r = np.sqrt(((xx - 380) / 900) ** 2 + ((yy - 360) / 600) ** 2)\n    a += (np.clip(1 - r, 0, 1) ** 2)[..., None] * np.array([34, 30, 44], np.float32)\n    fr = Image.fromarray(a.astype(np.uint8)).convert("RGBA")\n    src = fetch_img(it.get("poster"), "cp") or fetch_img(it.get("backdrop"), "cb")\n    x_text = 150\n    if src:\n        pw, ph = 250, 375\n        po = fill_crop(src, pw, ph).convert("RGBA")\n        sh = Image.new("RGBA", (pw + 80, ph + 80), (0, 0, 0, 0)); ImageDraw.Draw(sh).rectangle((40, 48, pw + 40, ph + 48), fill=(0, 0, 0, 200))\n        sh = sh.filter(ImageFilter.GaussianBlur(18)); sc(fr, sh, 150 - 40, (H - ph) / 2 - 40)\n        sc(fr, po, 150, (H - ph) / 2)\n        ImageDraw.Draw(fr).rectangle((150, (H - ph) / 2, 150 + pw - 1, (H + ph) / 2 - 1), outline=(255, 255, 255, 60))\n        x_text = 150 + pw + 60\n    maxw = W - x_text - 110\n    blocks = []\n    blocks.append(("lab", T("TIẾP THEO", F("SemiBold", 16), (205, 205, 215), 5)))\n    vi = str(it.get("vi") or it.get("en") or "").upper()\n    tf = F("ExtraBold", 50)\n    tl = wrap(vi, tf, maxw, 2)\n    if len(tl) > 1:\n        tf = F("ExtraBold", 42); tl = wrap(vi, tf, maxw, 2)\n    for l in tl:\n        blocks.append(("tt", T(l, tf, (255, 255, 255), 1)))\n    en = str(it.get("en") or "")\n    if en and en.upper() != vi:\n        blocks.append(("en", T(en, F("SemiBold", 22), (175, 175, 190), 0.5)))\n    meta = "  ·  ".join([x for x in [str(it.get("genre") or "").upper(), str(it.get("dur") or ""), str(it.get("cert") or "")] if x])\n    if meta:\n        blocks.append(("mt", T(meta, F("SemiBold", 14), (150, 150, 165), 2.5)))\n    blocks.append(("rule", None))\n    for l in wrap(it.get("desc", ""), F("Medium", 19), maxw, 4):\n        blocks.append(("ds", T(l, F("Medium", 19), (220, 220, 228))))\n    if lines:\n        blocks.append(("gap", None))\n        for i, l in enumerate(lines):\n            blocks.append(("nt", T(l, F("SemiBold" if i == 0 else "Medium", 17 if i == 0 else 15), (200, 200, 210) if i == 0 else (150, 150, 165))))\n    sp = {"lab": 6, "tt": -6, "en": 4, "mt": 10, "rule": 22, "ds": -2, "gap": 18, "nt": 0}\n    hh = sum((b.height if b is not None else 0) + sp[k] for k, b in blocks)\n    y = (H - hh) / 2\n    for k, b in blocks:\n        if k == "rule":\n            ImageDraw.Draw(fr).rectangle((x_text + 2, y + 8, x_text + 72, y + 10), fill=(255, 255, 255, 200)); y += sp[k]; continue\n        if k == "gap":\n            y += sp[k]; continue\n        sc(fr, b, x_text, y); y += b.height + sp[k]\n    lg = load_logo(); lg = lg.resize((max(1, int(lg.width * 46 / lg.height)), 46), Image.LANCZOS)\n    sc(fr, lg, W - lg.width - 70, 50, 0.9)\n    fr.convert("RGB").save(JOB["out"])\n    print(json.dumps({"ok": True}))\n    return 0\n\n\ndef main():\n    global JOB, FDIR\n    JOB = json.load(open(sys.argv[1], encoding="utf-8"))\n    FDIR = Path(JOB.get("fonts", "fonts"))\n    fonts_ready()\n    return render_review() if JOB.get("mode") == "review" else render_card()\n\n\nif __name__ == "__main__":\n    sys.exit(main())\n'
+          _tool_state = {"ok": None}
+          _review_state = {"busy": False, "ready": {}, "fail": {}}
+
+
+          def review_tool():
+              """Ghi review_render.py + bảo đảm có numpy/Pillow (cài 1 lần nếu thiếu)."""
+              p = ROOT / "review_render.py"
+              try:
+                  if not p.is_file() or p.read_text(encoding="utf-8") != REVIEW_RENDER_SRC:
+                      p.write_text(REVIEW_RENDER_SRC, encoding="utf-8")
+              except OSError:
+                  return None
+              if _tool_state["ok"] is None:
+                  chk = [sys.executable, "-c", "import numpy, PIL"]
+                  ok = subprocess.run(chk, capture_output=True).returncode == 0
+                  if not ok:
+                      log("Review: cài numpy + Pillow cho bộ dựng (1 lần)...")
+                      for extra in ([], ["--break-system-packages"]):
+                          subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--user", "numpy", "pillow"] + extra,
+                                         capture_output=True, timeout=300)
+                          if subprocess.run(chk, capture_output=True).returncode == 0:
+                              ok = True
+                              break
+                  _tool_state["ok"] = ok
+                  if not ok:
+                      log("Review: không cài được numpy/Pillow; break thường sẽ thay cho Review, thẻ HBO dùng bản chữ đơn giản.")
+              return p if _tool_state["ok"] else None
+
+
+          def run_tool(job, timeout):
+              tool = review_tool()
+              if tool is None:
+                  return False
+              job = dict(job)
+              job.setdefault("fonts", str(ROOT / "rv_fonts"))
+              job.setdefault("work", str(ROOT))
+              job.setdefault("ffmpeg", "ffmpeg")
+              try:
+                  cand = Path(ensure_title_font()) / "VeoTitle.ttf"
+                  job.setdefault("fallback_font", str(cand))
+              except Exception:
+                  pass
+              jp = ROOT / ("job_" + uuid.uuid4().hex[:8] + ".json")
+              jp.write_text(json.dumps(job, ensure_ascii=False), encoding="utf-8")
+              try:
+                  r = subprocess.run(["nice", "-n", "10", sys.executable, str(tool), str(jp)],
+                                     capture_output=True, text=True, timeout=timeout)
+                  if r.returncode != 0:
+                      log("Bộ dựng lỗi: " + sanitize((r.stderr or r.stdout or "")[-300:]))
+                      return False
+                  return True
+              except Exception as exc:
+                  log("Bộ dựng lỗi: " + type(exc).__name__)
+                  return False
+              finally:
+                  try:
+                      jp.unlink()
+                  except OSError:
+                      pass
+
+
+          def _secs_until(item, day_off=0):
+              try:
+                  st = time_seconds(item["start"])
+              except Exception:
+                  return None
+              now = datetime.now(TZ)
+              cur = now.hour * 3600 + now.minute * 60 + now.second
+              return st - cur + 86400 * int(day_off or 0)
+
+
+          def _fmt_dur(m):
+              try:
+                  m = int(round(float(m)))
+              except (TypeError, ValueError):
+                  return ""
+              return f"{m} PHÚT" if m > 0 else ""
+
+
+          def _review_key(item):
+              return (str(item.get("start")), str(item.get("end")))
+
+
+          def _show_entry(x):
+              kind = x.get("kind") or ""
+              live = x.get("inputType") == "live"
+              vi = str(x.get("title") or x.get("titleEn") or "").strip()
+              en = str(x.get("titleEn") or "").strip()
+              genre = str(x.get("genre") or "").strip()
+              tag = genre or ("TRỰC TIẾP" if live else ("PHIM" if kind == "film" else "CHƯƠNG TRÌNH"))
+              parts = []
+              if en and en.casefold() != vi.casefold():
+                  parts.append(en)
+              if live and genre:
+                  parts.append("TRỰC TIẾP")
+              d = _fmt_dur(x.get("dur"))
+              if d:
+                  parts.append(d)
+              return {"tm": _hm(x.get("start")), "tag": tag, "vi": vi, "sub": "  ·  ".join(parts),
+                      "desc": str(x.get("desc") or "")[:400], "poster": str(x.get("poster") or ""),
+                      "backdrop": str(x.get("backdrop") or ""), "premiere": x.get("premiere") is True}
+
+
+          def review_shows(config, item, day_off):
+              """N chương trình (không break/review) bắt đầu từ lúc Review chạy."""
+              lst = config.get("upcomingShows")
+              if not isinstance(lst, list):
+                  return []
+              try:
+                  base = int(day_off) * 1440 + time_seconds(item["start"]) / 60.0
+              except Exception:
+                  base = -1
+              out = []
+              for x in lst:
+                  if not isinstance(x, dict):
+                      continue
+                  try:
+                      m = int(x.get("day", 0)) * 1440 + time_seconds(x["start"]) / 60.0
+                  except Exception:
+                      continue
+                  if m + 0.01 < base:
+                      continue
+                  out.append(_show_entry(x))
+              try:
+                  n = max(2, min(4, int(item.get("reviewCount", 4))))
+              except (TypeError, ValueError):
+                  n = 4
+              return out[:n]
+
+
+          def review_header(item):
+              try:
+                  h = int(str(item.get("start", "0")).split(":")[0])
+              except ValueError:
+                  h = 20
+              t = str(item.get("reviewTitle") or "").strip().upper()
+              return t[:16] if t else ("TỐI NAY" if h >= 16 or h < 3 else "HÔM NAY")
+
+
+          def maybe_prepare_review(config, program, logo_path):
+              """Dựng sẵn màn REVIEW (4 chương trình tiếp theo) trước giờ phát ~20 phút."""
+              target = None
+              if program.get("epg_kind") == "review" and program.get("reason") == "epg":
+                  target = (program.get("_item") or {}, 0)
+              else:
+                  nxt = config.get("nextEpg")
+                  if isinstance(nxt, dict) and nxt.get("kind") == "review":
+                      left = _secs_until(nxt, config.get("nextEpgDay", 0))
+                      if left is not None and -60 < left <= 20 * 60:
+                          target = (nxt, int(config.get("nextEpgDay", 0) or 0))
+              if not target or not target[0]:
+                  return
+              item, day_off = target
+              shows = review_shows(config, item, day_off)
+              if len(shows) < 2:
+                  return
+              job = {"mode": "review", "shows": shows, "header": review_header(item),
+                     "channel": str(config.get("channelName") or "VEOTV 1"),
+                     "logo": str(logo_path or (ASSETS / "logo.png")), "no_bug": True}
+              sig = signature(job)
+              out = ROOT / f"review_{sig[:12]}.mp4"
+              k = _review_key(item)
+              if out.is_file():
+                  _review_state["ready"][k] = out
+                  return
+              if _review_state["busy"] or _review_state["fail"].get(sig, 0) > time.time():
+                  return
+              _review_state["busy"] = True
+              job["out"] = str(out)
+
+              def work():
+                  try:
+                      t0 = time.time()
+                      log(f"Review: đang dựng màn {job['header']} ({len(shows)} chương trình)...")
+                      if run_tool(job, 900) and out.is_file():
+                          _review_state["ready"][k] = out
+                          log(f"Review: xong sau {time.time() - t0:.0f}s ({ident_file_duration(out) or 0:.1f}s video).")
+                          for old in ROOT.glob("review_*.mp4"):
+                              try:
+                                  if old != out and time.time() - old.stat().st_mtime > 6 * 3600:
+                                      old.unlink()
+                              except OSError:
+                                  pass
+                      else:
+                          _review_state["fail"][sig] = time.time() + 300
+                          log("Review: dựng lỗi; sẽ thử lại sau 5 phút (trong lúc đó phát clip break).")
+                  finally:
+                      _review_state["busy"] = False
+
+              threading.Thread(target=work, daemon=True).start()
+
+
+          def review_clip_for(program):
+              if program.get("epg_kind") != "review":
+                  return None
+              p = _review_state["ready"].get((str(program.get("start")), str(program.get("end"))))
+              return p if (p and Path(p).is_file()) else None
+
+
           _notice_state = {"key": None}
 
 
           def maybe_prepare_notice(config, program, logo_path):
-              """Trong Break: nếu film kế tiếp bật thẻ thông báo, dựng sẵn file
-              ident + thẻ thông báo (NOTICE_SEC giây) rồi dùng nó làm ident của lần chuyển tới."""
-              if program.get("epg_kind") != "break":
-                  return
+              """Trước phim ~15 phút (đang Break hay chương trình bất kỳ): dựng sẵn
+              ident + thẻ TIẾP THEO kiểu HBO (poster, tên, mô tả EPG, dòng thông báo)
+              rồi dùng nó làm ident của lần chuyển tới phim."""
               nxt = config.get("nextEpg")
-              if not isinstance(nxt, dict) or nxt.get("kind") == "break":
+              if not isinstance(nxt, dict) or nxt.get("kind") in ("break", "review"):
+                  return
+              if (str(nxt.get("start")) == str(program.get("start"))
+                      and str(nxt.get("end")) == str(program.get("end"))):
                   return
               nt = nxt.get("notice")
-              if not isinstance(nt, dict) or nt.get("enabled") is not True:
-                  k = ("skip", program.get("occurrence"))
+              nt = nt if isinstance(nt, dict) else {}
+              is_film = nxt.get("kind") == "film"
+              enabled = nt.get("enabled") is True or (is_film and nt.get("enabled") is not False)
+              if not enabled:
+                  k = ("skip", nxt.get("start"), nxt.get("title"))
                   if _notice_state.get("skip") != k:
                       _notice_state["skip"] = k
-                      log("Thẻ thông báo: chương trình kế tiếp chưa bật thẻ (sửa chương trình → tick «Hiện thẻ thông báo»).")
+                      log("Thẻ TIẾP THEO: chương trình kế tiếp tắt thẻ (sửa chương trình → tick «Hiện thẻ thông báo»).")
+                  return
+              left = _secs_until(nxt, config.get("nextEpgDay", 0))
+              if left is None or left > 15 * 60 or left < 3:
                   return
               lines = [re.sub(r"[\r\n\t]+", " ", str(x)).strip()[:200] for x in (nt.get("lines") or [])]
               lines = [x for x in lines if x][:4]
-              if not lines:
+              show = {
+                  "vi": str(nxt.get("title") or nxt.get("titleEn") or "").strip(),
+                  "en": str(nxt.get("titleEn") or "").strip(),
+                  "genre": str(nxt.get("genre") or "").strip(),
+                  "dur": _fmt_dur(nxt.get("dur")),
+                  "cert": str(nxt.get("cert") or "").strip()[:12],
+                  "desc": str(nxt.get("desc") or "").strip()[:600],
+                  "poster": str(nxt.get("poster") or ""),
+                  "backdrop": str(nxt.get("backdrop") or ""),
+              }
+              if not show["vi"] and not lines:
                   return
-              key = signature({"occ": program.get("occurrence"), "lines": lines, "logo": str(logo_path)})
+              key = signature({"s": nxt.get("start"), "lines": lines, "show": show, "logo": str(logo_path)})
               if _notice_state["key"] == key:
                   return
               _notice_state["key"] = key
-              threading.Thread(target=_build_notice_combo, args=(lines, logo_path), daemon=True).start()
+              threading.Thread(target=_build_notice_combo, args=(lines, logo_path, show), daemon=True).start()
 
 
-          def _build_notice_combo(lines, logo_path):
+          def _build_notice_combo(lines, logo_path, show=None):
               global pending_ident
               try:
                   base = peek_ident()
-                  if not base:
-                      log("Thẻ thông báo: chưa có ident để ghép; bỏ qua.")
-                      return
-                  ipath, idur = base
-                  if Path(ipath).name.startswith("combo_"):
+                  if base and Path(base[0]).name.startswith("combo_"):
                       return
                   tag = uuid.uuid4().hex[:8]
                   out = ROOT / f"combo_{tag}.mp4"
+                  logo = Path(logo_path) if (logo_path and Path(logo_path).is_file()) else (ASSETS / "logo.png")
+                  card = ROOT / f"card_{tag}.png"
+                  nsec = NOTICE_SEC + (2.0 if (show or {}).get("desc") else 0.0)
+                  if show and run_tool({"mode": "card", "show": show, "lines": lines, "logo": str(logo), "out": str(card)}, 180) and card.is_file():
+                      if _combo_from_card(base, card, nsec, out):
+                          return
+                  if not lines:
+                      lines = [x for x in [(show or {}).get("vi"), (show or {}).get("en")] if x][:2]
+                  if not base or not lines:
+                      log("Thẻ thông báo: chưa có ident / nội dung để ghép; bỏ qua.")
+                      return
+                  ipath, idur = base
                   fdir = Path(ensure_title_font())
                   cand = fdir / "VeoTitle.ttf"
                   if not cand.is_file():
@@ -1048,6 +1276,66 @@ jobs:
                           pass
               except Exception as exc:
                   log("Thẻ thông báo lỗi: " + type(exc).__name__)
+
+
+          def _combo_from_card(base, card, nsec, out):
+              """ident (nếu có) + thẻ PNG nsec giây (mờ vào/ra) -> 1 file dùng làm ident."""
+              global pending_ident
+              cmd = ["ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error", "-y"]
+              if base:
+                  ipath, idur = base
+                  has_a = local_has_audio(Path(ipath))
+                  cmd += ["-i", str(ipath)]
+                  cmd += ["-loop", "1", "-framerate", "30", "-t", f"{nsec:.2f}", "-i", str(card),
+                          "-f", "lavfi", "-t", f"{nsec:.2f}", "-i", "anullsrc=r=44100:cl=stereo"]
+                  ia = "0:a:0"
+                  if not has_a:
+                      cmd += ["-f", "lavfi", "-t", f"{idur:.2f}", "-i", "anullsrc=r=44100:cl=stereo"]
+                      ia = "3:a"
+                  fc = ("[0:v]scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,fps=30,setsar=1,format=yuv420p[iv];"
+                        f"[{ia}]aresample=44100,aformat=channel_layouts=stereo[ia];"
+                        f"[1:v]scale=1280:720,fps=30,fade=t=in:st=0:d=0.5,fade=t=out:st={nsec - 0.5:.2f}:d=0.5,setsar=1,format=yuv420p[nv];"
+                        "[iv][ia][nv][2:a]concat=n=2:v=1:a=1[v][a]")
+              else:
+                  cmd += ["-loop", "1", "-framerate", "30", "-t", f"{nsec:.2f}", "-i", str(card),
+                          "-f", "lavfi", "-t", f"{nsec:.2f}", "-i", "anullsrc=r=44100:cl=stereo"]
+                  fc = (f"[0:v]scale=1280:720,fps=30,fade=t=in:st=0:d=0.5,fade=t=out:st={nsec - 0.5:.2f}:d=0.5,setsar=1,format=yuv420p[v];"
+                        "[1:a]aresample=44100[a]")
+              cmd += ["-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+                      "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(out)]
+              try:
+                  r = subprocess.run(cmd, capture_output=True, text=True, timeout=240)
+              except Exception as exc:
+                  log("Thẻ TIẾP THEO: FFmpeg lỗi " + type(exc).__name__)
+                  return False
+              if r.returncode != 0 or not out.is_file():
+                  log("Thẻ TIẾP THEO: FFmpeg lỗi: " + sanitize((r.stderr or "")[-300:]))
+                  return False
+              dur = ident_file_duration(out) or ((base[1] if base else 0) + nsec)
+              pending_ident = (out, float(dur))
+              log(f"Thẻ TIẾP THEO (HBO) sẵn sàng: {'ident + ' if base else ''}thẻ = {dur:.1f}s.")
+              for old in list(ROOT.glob("combo_*.mp4")) + list(ROOT.glob("card_*.png")):
+                  try:
+                      if old != out and time.time() - old.stat().st_mtime > 3600:
+                          old.unlink()
+                  except OSError:
+                      pass
+              return True
+
+
+          def _break_input(program):
+              ek = program.get("epg_kind")
+              if ek == "break":
+                  return program.get("break_clips")
+              if ek == "review":
+                  rv = review_clip_for(program)
+                  clips = list(program.get("break_clips") or [])
+                  if rv:
+                      log(f"Review: phát màn {review_header(program.get('_item') or {})}.")
+                      return [str(rv), str(rv)]   # cùng định dạng, lặp nếu slot dài hơn 31s
+                  log("Review: chưa dựng xong; phát clip break thay thế.")
+                  return clips
+              return None
 
 
           def program_lead(config, item):
@@ -1268,6 +1556,7 @@ jobs:
                           "start": str(item.get("start", "")),
                           "end": str(item.get("end", "")),
                           "is_skip": item is skip_item,
+                          "_item": item,
                           "backup_url": str(
                               item.get("backupUrl") or config.get("backupUrl") or ""
                           ),
@@ -2399,7 +2688,7 @@ jobs:
               ns = config.get("nextShow") if isinstance(config.get("nextShow"), dict) else None
               if ns is None:
                   nxt = config.get("nextEpg") if isinstance(config.get("nextEpg"), dict) else None
-                  if nxt is not None and nxt.get("kind") != "break" and not (
+                  if nxt is not None and nxt.get("kind") not in ("break", "review") and not (
                       str(nxt.get("start")) == str(program.get("start"))
                       and str(nxt.get("end")) == str(program.get("end"))
                   ):
@@ -2408,6 +2697,8 @@ jobs:
               n_time = _hm(ns.get("start")) if ns else ""
               start_ts, end_ts = occurrence_window(program)
 
+              if ek == "review":
+                  return None
               if ek == "break":
                   # Break: chỉ "Tên phim (EN)  mm:ss" sát logo, về 00:00 thì mờ đi rồi ident.
                   if not n_main or not end_ts:
@@ -5096,7 +5387,7 @@ jobs:
                               continue
 
                       if (schedule_changed and not manual_ident_requested
-                              and program.get("epg_kind") == "break"):
+                              and program.get("epg_kind") in ("break", "review")):
                           log("Lịch chuyển sang Break: không phát ident (để dành ident trước phim).")
                       elif schedule_changed or manual_ident_requested:
                           if schedule_changed and pending_ident:
@@ -5196,6 +5487,10 @@ jobs:
                           maybe_prepare_notice(effective_config, program, logo_path)
                       except Exception as exc:
                           log("Không chuẩn bị được thẻ thông báo: " + type(exc).__name__)
+                      try:
+                          maybe_prepare_review(effective_config, program, logo_path)
+                      except Exception as exc:
+                          log("Không chuẩn bị được Review: " + type(exc).__name__)
 
                       now = time.monotonic()
                       can_try_source = (
@@ -5392,7 +5687,7 @@ jobs:
                                   with lock:
                                       played = parse_out_time(shared.get("ffmpeg_out_time", ""))
                                   target = main_seek_offset + played + lead
-                              elif is_vod_main and effective_config.get("epgResume", True) is not False and program.get("epg_kind") != "break":
+                              elif is_vod_main and effective_config.get("epgResume", True) is not False and program.get("epg_kind") not in ("break", "review"):
                                   el = epg_elapsed(program)
                                   if el is not None:
                                       el -= epg_shift.get(program["occurrence"], 0.0)
@@ -5433,7 +5728,7 @@ jobs:
                               title_info=title_info_now,
                               title_intro=not seamless_ok,
                               film_fx=(not use_backup and desired_mode == "main" and program.get("epg_kind") == "film"),
-                              break_clips=(program.get("break_clips") if (not use_backup and program.get("epg_kind") == "break") else None),
+                              break_clips=(None if use_backup else _break_input(program)),
                           )
                           current_key = desired_key
                           current_mode = "backup" if use_backup else desired_mode
