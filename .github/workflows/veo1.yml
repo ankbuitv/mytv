@@ -1277,7 +1277,7 @@ jobs:
                       cmd += ["-f", "lavfi", "-t", f"{idur:.2f}", "-i", "anullsrc=r=44100:cl=stereo"]
                       ia = "4:a"
                   fc = (
-                      "[0:v]scale=1280:720:force_original_aspect_ratio=decrease,"
+                      "[0:v]scale=\'trunc(iw*sar/2)*2\':ih,setsar=1,scale=1280:720:force_original_aspect_ratio=decrease,"
                       "pad=1280:720:(ow-iw)/2:(oh-ih)/2,fps=30,setsar=1,format=yuv420p[iv];"
                       f"[{ia}]aresample=44100,aformat=channel_layouts=stereo[ia];"
                       "[2:v]scale=150:-1,format=rgba[lg];"
@@ -1327,7 +1327,7 @@ jobs:
                   if not has_a:
                       cmd += ["-f", "lavfi", "-t", f"{idur:.2f}", "-i", "anullsrc=r=44100:cl=stereo"]
                       ia = "3:a"
-                  fc = ("[0:v]scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,fps=30,setsar=1,format=yuv420p[iv];"
+                  fc = ("[0:v]scale=\'trunc(iw*sar/2)*2\':ih,setsar=1,scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,fps=30,setsar=1,format=yuv420p[iv];"
                         f"[{ia}]aresample=44100,aformat=channel_layouts=stereo[ia];"
                         f"[1:v]scale=1280:720,fps=30,fade=t=in:st=0:d=0.5,fade=t=out:st={nsec - 0.5:.2f}:d=0.5,setsar=1,format=yuv420p[nv];"
                         "[iv][ia][nv][2:a]concat=n=2:v=1:a=1[v][a]")
@@ -3036,6 +3036,8 @@ jobs:
 
               parts = [
                   "[0:v]" + ("yadif=0:-1:1," if deinterlace else "") + "setpts=PTS-STARTPTS,fps=30,"
+                  # pixel không vuông (vd 964x768 SAR 4:3): giãn về pixel vuông trước, tránh hình méo
+                  "scale=\'trunc(iw*sar/2)*2\':ih,setsar=1,"
                   "scale=1920:1080:"
                   "force_original_aspect_ratio=decrease,"
                   "pad=1920:1080:(ow-iw)/2:(oh-ih)/2,"
