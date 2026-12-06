@@ -787,6 +787,147 @@ jobs:
               return SRT_TS_RE.sub(_repl, text)
 
 
+          # ===== SRT mở rộng (v15.3): tag {tren} {chay} {mo} {bat} {hop} ... -> ASS =====
+          SRTX_MACRO_RE = re.compile(r"\{(tren|top|giua|duoi|chay|chaykhung|mo|fade|bat|pop|truot|go|hop|to|nho|nghieng|nhapnhay|mau=#?[0-9A-Fa-f]{6})\}")
+          SRTX_HTML_RE = re.compile(r"</?(b|i|u|s)>|<font\s+color=\"?#?([0-9A-Fa-f]{6})\"?\s*>|</font>", re.I)
+          SRTX_FS = 49  # = FontSize 13 của bản SRT cũ, quy về khung 1080p
+
+
+          def _srtx_has_ext(text):
+              return bool(SRTX_MACRO_RE.search(text) or "{\\" in text)
+
+
+          def _ass_color(hexrgb):
+              hexrgb = hexrgb.lstrip("#")
+              return f"&H{hexrgb[4:6]}{hexrgb[2:4]}{hexrgb[0:2]}&".upper()
+
+
+          def _ass_time(sec):
+              sec = max(0.0, sec)
+              h = int(sec // 3600)
+              m = int(sec % 3600 // 60)
+              return f"{h}:{m:02d}:{sec % 60:05.2f}"
+
+
+          def _text_width_px(plain, size):
+              try:
+                  from PIL import ImageFont
+                  for p in ("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",):
+                      if Path(p).is_file():
+                          return ImageFont.truetype(p, int(size)).getlength(plain)
+              except Exception:
+                  pass
+              return len(plain) * size * 0.56
+
+
+          def _srtx_html(line):
+              def rep(m):
+                  tag = m.group(0).lower()
+                  if m.group(2):
+                      return "{\\c" + _ass_color(m.group(2)) + "}"
+                  if tag == "</font>":
+                      return "{\\c&HFFFFFF&}"
+                  name = m.group(1).lower()
+                  val = "0" if tag.startswith("</") else "1"
+                  return "{\\" + {"b": "b", "i": "i", "u": "u", "s": "s"}[name] + val + "}"
+              return SRTX_HTML_RE.sub(rep, line)
+
+
+          def _srtx_event(start, end, body):
+              """Một cue SRT -> (style, text ASS). body có thể chứa macro + tag ASS gốc."""
+              macros = [m.group(1) for m in SRTX_MACRO_RE.finditer(body)]
+              text = SRTX_MACRO_RE.sub("", body).strip()
+              text = _srtx_html(text).replace("\r", "").replace("\n", "\\N")
+              plain = re.sub(r"\{[^}]*\}", "", text).replace("\\N", " ")
+              dur_ms = max(200, int((end - start) * 1000))
+              style = "Hop" if "hop" in macros else "D"
+              size = SRTX_FS * (1.3 if "to" in macros else 0.8 if "nho" in macros else 1.0)
+              an = 8 if ("tren" in macros or "top" in macros) else 5 if "giua" in macros else 2
+              y = {8: 60, 5: 540, 2: 1080 - 75}[an]
+              pre = ""
+              an_tag = an  # \\an chỉ ăn lần đầu nên gom lại, thêm ở cuối
+              if "to" in macros or "nho" in macros:
+                  pre += f"\\fs{size:.0f}"
+              if "nghieng" in macros:
+                  pre += "\\i1"
+              for mc in macros:
+                  if mc.startswith("mau="):
+                      pre += "\\c" + _ass_color(mc[4:])
+              if "mo" in macros or "fade" in macros:
+                  pre += "\\fad(300,300)"
+              if "bat" in macros or "pop" in macros:
+                  pre += "\\fscx40\\fscy40\\t(0,220,\\fscx108\\fscy108)\\t(220,320,\\fscx100\\fscy100)"
+              if "nhapnhay" in macros:
+                  step = 500
+                  for t in range(0, dur_ms, step * 2):
+                      pre += f"\\t({t + step},{t + step + 1},\\alpha&HB0&)\\t({t + step * 2},{t + step * 2 + 1},\\alpha&H00&)"
+              if "truot" in macros:
+                  pre += f"\\move({960 - 260},{y},960,{y},0,350)\\fad(250,200)"
+              if "chay" in macros:
+                  w = _text_width_px(plain, size)
+                  anchor = {8: 7, 5: 4, 2: 1}[an]
+                  an_tag = anchor
+                  pre += f"\\q2\\move(1920,{y},{-int(w) - 40},{y})"
+              elif "chaykhung" in macros:
+                  w = _text_width_px(plain, size)
+                  x0, x1 = 960 - 560, 960 + 560
+                  anchor = {8: 7, 5: 4, 2: 1}[an]
+                  top = y if an == 8 else y - size if an == 5 else y - size - 10
+                  clip = f"\\clip({x0},{int(top - 20)},{x1},{int(top + size + 30)})"
+                  if w > (x1 - x0):
+                      dist = int(w - (x1 - x0)) + 8
+                      hold = min(1500, dur_ms // 4)
+                      an_tag = anchor
+                      pre += f"\\q2{clip}\\move({x0},{y},{x0 - dist},{y},{hold},{max(hold + 300, dur_ms - hold)})"
+                  else:
+                      pre += f"\\q2{clip}"
+              if "go" in macros:
+                  # gõ chữ: lần lượt hiện từng ký tự
+                  chars = list(plain)
+                  per = max(20, min(80, int(dur_ms * 0.5 / max(1, len(chars)))))
+                  out = []
+                  for i, ch in enumerate(chars):
+                      out.append(f"{{\\alpha&HFF&\\t({i * per},{i * per + 1},\\alpha&H00&)}}{ch}")
+                  text = "".join(out)
+              if an_tag != 2:
+                  pre = f"\\an{an_tag}" + pre
+              if pre:
+                  text = "{" + pre + "}" + text
+              return style, text
+
+
+          def srt_to_ass_extended(text):
+              head = (
+                  "[Script Info]\nScriptType: v4.00+\nPlayResX: 1920\nPlayResY: 1080\n"
+                  "ScaledBorderAndShadow: yes\nWrapStyle: 0\n\n[V4+ Styles]\n"
+                  "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, "
+                  "Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, "
+                  "Alignment, MarginL, MarginR, MarginV, Encoding\n"
+                  f"Style: D,DejaVu Sans,{SRTX_FS},&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,4.5,1.9,2,90,90,75,1\n"
+                  f"Style: Hop,DejaVu Sans,{SRTX_FS},&H00FFFFFF,&H00FFFFFF,&H64000000,&H64000000,0,0,0,0,100,100,0,0,3,10,0,2,90,90,75,1\n\n"
+                  "[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n"
+              )
+              events = []
+              blocks = re.split(r"\n\s*\n", text.replace("\r\n", "\n").replace("\r", "\n").strip())
+              for blk in blocks:
+                  m = SRT_TS_RE.search(blk)
+                  if not m:
+                      continue
+                  g = list(map(int, m.groups()))
+                  st = g[0] * 3600 + g[1] * 60 + g[2] + g[3] / 1000
+                  en = g[4] * 3600 + g[5] * 60 + g[6] + g[7] / 1000
+                  body = blk[m.end():].strip("\n")
+                  if not body.strip() or en <= st:
+                      continue
+                  try:
+                      style, t = _srtx_event(st, en, body)
+                  except Exception:
+                      style, t = "D", _srtx_html(body).replace("\n", "\\N")
+                  layer = 1 if "\\an8" in t or "\\an5" in t else 0
+                  events.append(f"Dialogue: {layer},{_ass_time(st)},{_ass_time(en)},{style},,0,0,0,,{t}")
+              return head + "\n".join(events) + "\n", len(events)
+
+
           def download_subtitle(url, offset_sec=0.0):
               if not url or not valid_direct_url(url):
                   return None, ""
@@ -813,6 +954,15 @@ jobs:
                   srt_path = ROOT / "current.srt"
                   srt_path.write_text(text, encoding="utf-8")
                   digest = hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
+                  if _srtx_has_ext(text):
+                      try:
+                          ass_text, n_ev = srt_to_ass_extended(text)
+                          ass_path = ROOT / "current_x.ass"
+                          ass_path.write_text(ass_text, encoding="utf-8")
+                          log(f"Phụ đề có tag mở rộng ({{tren}}/{{chay}}/...): đã đổi sang ASS, {n_ev} dòng.")
+                          srt_path = ass_path
+                      except Exception as exc:
+                          log("Đổi phụ đề mở rộng lỗi, dùng SRT thường: " + type(exc).__name__)
                   log(f"Đã tải phụ đề .srt ({len(raw)} bytes, offset={offset_sec:+.1f}s).")
                   if offset_sec:
                       log(f"⚠ Phụ đề đang lệch {offset_sec:+.1f}s: số dương = hiện MUỘN hơn, số âm = hiện SỚM hơn.")
@@ -3050,13 +3200,18 @@ jobs:
                   sub_chain = f"[{current}]"
                   if seek_seconds and seek_seconds > 1.0:
                       sub_chain += f"setpts=PTS-STARTPTS+{seek_seconds:.2f}/TB,"
-                  sub_chain += (
-                      f"subtitles={safe_srt}:charenc=UTF-8:"
-                      "force_style='FontName=DejaVu Sans,FontSize=13,"
-                      "PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,"
-                      "BackColour=&H80000000,BorderStyle=1,Outline=1.2,"
-                      "Shadow=0.5,MarginV=20'"
-                  )
+                  if subtitle_path.suffix.lower() == ".ass":
+                      # SRT mở rộng đã đổi sang ASS: giữ nguyên style/hiệu ứng, không force_style
+                      safe_fd = str(ensure_title_font()).replace("\\", "/").replace(":", "\\:")
+                      sub_chain += f"subtitles=filename={safe_srt}:fontsdir={safe_fd}"
+                  else:
+                      sub_chain += (
+                          f"subtitles={safe_srt}:charenc=UTF-8:"
+                          "force_style='FontName=DejaVu Sans,FontSize=13,"
+                          "PrimaryColour=&H00FFFFFF,OutlineColour=&H00000000,"
+                          "BackColour=&H80000000,BorderStyle=1,Outline=1.2,"
+                          "Shadow=0.5,MarginV=20'"
+                      )
                   if seek_seconds and seek_seconds > 1.0:
                       sub_chain += ",setpts=PTS-STARTPTS"
                   parts.append(sub_chain + "[subbed]")
