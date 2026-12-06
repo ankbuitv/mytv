@@ -1,6 +1,7 @@
 1
 00:00:06,636 --> 00:00:13,631
-<font color="#FFC800"><b>[VEOTV]</b></font>
+{tren}{chaykhung}.: Gấu Paddington 2 (2017) :.
+{nhapnhay}{go}{duoi}<font color="#FFC800"><b>[VEOTV]</b></font>
 
 2
 00:01:12,200 --> 00:01:14,300
@@ -8088,6 +8089,3 @@ Vị trí, không xác định.
 02:24:25,100 --> 02:24:26,700
 Vị trí, đã tìm thấy.
 
-1895
-02:24:26,783 --> 02:24:31,624
-<font color="#FFC800"><b>[VEOTV]</b></font>
