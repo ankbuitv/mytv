@@ -29,6 +29,8 @@ jobs:
           sudo apt-get -o Acquire::Retries=3 install -y --fix-missing \
             ffmpeg \
             nginx \
+            python3-numpy \
+            openssl \
             fonts-dejavu-core \
             curl \
             ca-certificates
@@ -75,6 +77,9 @@ jobs:
           TUNNEL_ID: ${{ vars.TUNNEL_ID }}
           CONTROL_USER: ${{ secrets.CONTROL_USER }}
           CONTROL_PASSWORD: ${{ secrets.CONTROL_PASSWORD }}
+          # v15.4: khoá dấu mờ (giữ cố định, đừng đổi) + danh sách token người xem (JSON)
+          WM_SECRET: ${{ secrets.WM_SECRET }}
+          VIEWERS: ${{ secrets.VIEWERS }}
         run: |
           set -eu
           umask 077
@@ -85,7 +90,8 @@ jobs:
             TUNNEL_CREDENTIALS \
             TUNNEL_ID \
             CONTROL_USER \
-            CONTROL_PASSWORD
+            CONTROL_PASSWORD \
+            WM_SECRET
           do
             if [ -z "${!var:-}" ]; then
               echo "Thiếu cấu hình: $var"
@@ -102,6 +108,26 @@ jobs:
             echo "TUNNEL_ID không đúng định dạng."
             exit 1
           fi
+
+          if [ "${#WM_SECRET}" -lt 16 ]; then
+            echo "WM_SECRET phải có ít nhất 16 ký tự."
+            exit 1
+          fi
+
+          if [ -z "${VIEWERS:-}" ]; then
+            echo ">>> CẢNH BÁO: chưa có secret VIEWERS -> chưa ai xem được (link cũ đã tắt)."
+          fi
+
+          if ! nginx -V 2>&1 | grep -q -- '--with-http_secure_link_module'; then
+            echo "nginx trên runner thiếu module secure_link; không thể bảo vệ đoạn .ts."
+            exit 1
+          fi
+
+          # Khoá ký link đoạn .ts: tạo mới mỗi lượt chạy, chỉ sống trong RAM runner.
+          SL_SECRET="$(openssl rand -hex 24)"
+          export SL_SECRET
+          export WM_REF_DIR=/tmp/veotv-wmref
+          mkdir -p "$WM_REF_DIR"
 
           if [ "${#CONTROL_PASSWORD}" -lt 12 ]; then
             echo "CONTROL_PASSWORD phải có ít nhất 12 ký tự."
@@ -120,7 +146,7 @@ jobs:
             "$ROOT/ads/videos" \
             "$ROOT/ads/images" \
             "$ROOT/www/livestream01/720" \
-            "$ROOT/www/livestream01/1080"
+            "$ROOT/www/livestream01/720b"
 
           cleanup() {
             for pid in \
@@ -304,8 +330,6 @@ jobs:
           #EXT-X-VERSION:3
           #EXT-X-STREAM-INF:BANDWIDTH=3300000,RESOLUTION=1280x720
           720/index.m3u8
-          #EXT-X-STREAM-INF:BANDWIDTH=5800000,RESOLUTION=1920x1080
-          1080/index.m3u8
           EOF
 
           cat > "$ROOT/nginx.conf" <<'EOF'
@@ -320,6 +344,11 @@ jobs:
           http {
             server_tokens off;
             access_log off;
+            client_body_temp_path /tmp/veotv/nginx-tmp/body;
+            proxy_temp_path /tmp/veotv/nginx-tmp/proxy;
+            fastcgi_temp_path /tmp/veotv/nginx-tmp/fastcgi;
+            uwsgi_temp_path /tmp/veotv/nginx-tmp/uwsgi;
+            scgi_temp_path /tmp/veotv/nginx-tmp/scgi;
 
             types {
               application/vnd.apple.mpegurl m3u8;
@@ -349,10 +378,44 @@ jobs:
                 add_header X-Frame-Options "DENY" always;
               }
 
-              location /livestream01/ {
-                add_header Cache-Control "no-store, no-cache, must-revalidate, max-age=0" always;
+              # v15.4: playlist riêng theo token -> supervisor (cổng 8092)
+              location /live/ {
+                proxy_pass http://127.0.0.1:8092;
+                proxy_http_version 1.1;
+                proxy_set_header Host $host;
+                proxy_set_header X-Real-IP $http_cf_connecting_ip;
+                proxy_buffering off;
+                add_header Cache-Control "no-store" always;
+                add_header X-Content-Type-Options "nosniff" always;
+              }
+
+              # Đoạn video: chỉ mở được bằng link đã ký, hết hạn sau vài phút.
+              # no-store: Cloudflare không cache video (đúng điều khoản gói Free).
+              location /s/ {
+                secure_link $arg_md5,$arg_expires;
+                secure_link_md5 "$secure_link_expires$uri __SL_SECRET__";
+                if ($secure_link = "") { return 403; }
+                if ($secure_link = "0") { return 410; }
+                alias /tmp/veotv/www/livestream01/;
+                add_header Cache-Control "no-store" always;
                 add_header Access-Control-Allow-Origin "*" always;
                 add_header X-Content-Type-Options "nosniff" always;
+              }
+
+              # Control Room vẫn đọc trạng thái + ảnh xem trước
+              location = /livestream01/status.json {
+                add_header Cache-Control "no-store" always;
+                add_header Access-Control-Allow-Origin "*" always;
+              }
+
+              location = /livestream01/preview.jpg {
+                add_header Cache-Control "no-store" always;
+                add_header Access-Control-Allow-Origin "*" always;
+              }
+
+              # Link cũ không token: tắt
+              location /livestream01/ {
+                return 404;
               }
 
               location / {
@@ -362,6 +425,8 @@ jobs:
           }
           EOF
 
+          mkdir -p "$ROOT/nginx-tmp"
+          sed -i "s/__SL_SECRET__/${SL_SECRET}/" "$ROOT/nginx.conf"
           nginx -t -c "$ROOT/nginx.conf"
           nginx -c "$ROOT/nginx.conf" -g 'daemon off;' &
           NGINX_PID=$!
@@ -386,10 +451,9 @@ jobs:
           echo "Server: rtmp://$TS_IP:1935/live"
           echo "Stream key: channel?user=publisher&pass=MAT_KHAU_CUA_BRO"
           echo ""
-          echo "========= HLS ========="
-          echo "Master: https://ott0.ankworks.bond/livestream01/manifest.m3u8"
-          echo "720p:   https://ott0.ankworks.bond/livestream01/720/index.m3u8"
-          echo "1080p:  https://ott0.ankworks.bond/livestream01/1080/index.m3u8"
+          echo "========= XEM (VLC) ========="
+          echo "Link riêng: https://ott0.ankworks.bond/live/<TOKEN>/index.m3u8"
+          echo "Link cũ /livestream01/*.m3u8 đã tắt."
           echo ""
           echo "========= CONTROL ========="
           echo "https://ott0.ankworks.bond/control/"
@@ -461,9 +525,9 @@ jobs:
           # Chạy sớm (pre-roll): bắt đầu chương trình kế trước giờ để hình lên ĐÚNG giờ.
           PREROLL_MAX = 60.0          # tối đa chạy sớm 60 giây
           PREROLL_MARGIN = 0.3        # cộng thêm cho vòng lặp 0,5 giây
-          HLS_SEGMENT_SECONDS = 2.0   # khớp -hls_time 2
+          HLS_SEGMENT_SECONDS = 4.0   # khớp -hls_time 4 (v15.4: GOP 4s)
           EPG_RESUME_MIN = 8.0        # vào giữa chương trình quá 8s thì tua tới đúng giờ EPG
-          STITCH_LIST_SIZE = 12       # số segment trong playlist công khai
+          STITCH_LIST_SIZE = 8        # số segment trong playlist (8 x 4s = 32s)
           SEAMLESS_WARM_TIMEOUT = 60.0  # chờ FFmpeg mới tối đa 60s trước khi chuyển liền mạch
           SEAMLESS_WARM_SEGMENTS = 2  # FFmpeg mới phải ra đủ 2 segment mới được chuyển
           STARTUP_DEFAULT = {"ident": 1.0, "obs": 2.0, "vod": 2.0, "live": 4.0, "udpxy": 6.0}
@@ -571,6 +635,8 @@ jobs:
               os.environ.get("CONTROL_PASSWORD", ""),
               os.environ.get("TUNNEL_CREDENTIALS", ""),
               os.environ.get("TAILSCALE_AUTHKEY", ""),
+              os.environ.get("WM_SECRET", ""),
+              os.environ.get("SL_SECRET", ""),
           ]
 
 
@@ -833,9 +899,11 @@ jobs:
               return SRTX_HTML_RE.sub(rep, line)
 
 
-          def _srtx_event(start, end, body):
+          def _srtx_event(start, end, body, line_idx=0, line_cnt=1, inherit=None):
               """Một cue SRT -> (style, text ASS). body có thể chứa macro + tag ASS gốc."""
               macros = [m.group(1) for m in SRTX_MACRO_RE.finditer(body)]
+              if inherit and not any(m in ("tren", "top", "giua", "duoi") for m in macros):
+                  macros = [inherit] + macros
               text = SRTX_MACRO_RE.sub("", body).strip()
               text = _srtx_html(text).replace("\r", "").replace("\n", "\\N")
               plain = re.sub(r"\{[^}]*\}", "", text).replace("\\N", " ")
@@ -844,6 +912,14 @@ jobs:
               size = SRTX_FS * (1.3 if "to" in macros else 0.8 if "nho" in macros else 1.0)
               an = 8 if ("tren" in macros or "top" in macros) else 5 if "giua" in macros else 2
               y = {8: 60, 5: 540, 2: 1080 - 75}[an]
+              step = int(size * 1.35)
+              if an == 8:
+                  y += line_idx * step
+              elif an == 2:
+                  y -= (line_cnt - 1 - line_idx) * step
+              else:
+                  y += int((line_idx - (line_cnt - 1) / 2) * step)
+              moving = any(m in macros for m in ("chay", "chaykhung", "truot"))
               pre = ""
               an_tag = an  # \\an chỉ ăn lần đầu nên gom lại, thêm ở cuối
               if "to" in macros or "nho" in macros:
@@ -889,7 +965,9 @@ jobs:
                   for i, ch in enumerate(chars):
                       out.append(f"{{\\alpha&HFF&\\t({i * per},{i * per + 1},\\alpha&H00&)}}{ch}")
                   text = "".join(out)
-              if an_tag != 2:
+              if line_cnt > 1 and not moving and "\\pos(" not in body:
+                  pre = f"\\pos(960,{y})" + pre
+              if an_tag != 2 or (line_cnt > 1 and not moving):
                   pre = f"\\an{an_tag}" + pre
               if pre:
                   text = "{" + pre + "}" + text
@@ -919,12 +997,23 @@ jobs:
                   body = blk[m.end():].strip("\n")
                   if not body.strip() or en <= st:
                       continue
-                  try:
-                      style, t = _srtx_event(st, en, body)
-                  except Exception:
-                      style, t = "D", _srtx_html(body).replace("\n", "\\N")
-                  layer = 1 if "\\an8" in t or "\\an5" in t else 0
-                  events.append(f"Dialogue: {layer},{_ass_time(st)},{_ass_time(en)},{style},,0,0,0,,{t}")
+                  lines = [ln for ln in body.split("\n") if ln.strip()]
+                  tagged = [ln for ln in lines if SRTX_MACRO_RE.match(ln.strip())]
+                  if len(lines) > 1 and len(tagged) >= 2:
+                      parts = [ln.strip() for ln in lines]   # mỗi dòng 1 hiệu ứng riêng
+                  else:
+                      parts = [body]
+                  inherit = None
+                  for idx, part in enumerate(parts):
+                      try:
+                          style, t = _srtx_event(st, en, part, idx, len(parts), inherit)
+                          pos = [m.group(1) for m in SRTX_MACRO_RE.finditer(part) if m.group(1) in ("tren", "top", "giua", "duoi")]
+                          if pos:
+                              inherit = pos[0]
+                      except Exception:
+                          style, t = "D", _srtx_html(part).replace("\n", "\\N")
+                      layer = 1 if "\\an8" in t or "\\an5" in t or "\\an7" in t else 0
+                      events.append(f"Dialogue: {layer},{_ass_time(st)},{_ass_time(en)},{style},,0,0,0,,{t}")
               return head + "\n".join(events) + "\n", len(events)
 
 
@@ -1007,6 +1096,7 @@ jobs:
                               datetime.now(TZ).isoformat(timespec="seconds")
                           )
                           shared["config_error"] = ""
+                      refresh_viewers(config)
                   except Exception as exc:
                       error_name = type(exc).__name__
                       if isinstance(exc, urllib.error.HTTPError):
@@ -3152,6 +3242,7 @@ jobs:
               deinterlace=False,
               title_path=None,
               logo_fx=None,
+              wm_run=None,
           ):
               logo_cfg = config.get("logo", {})
               fallback_banner = config.get("banner", {})
@@ -3270,9 +3361,13 @@ jobs:
                   )
                   current = "bannered"
 
-              parts.append(f"[{current}]split=2[a][b]")
-              parts.append("[a]scale=1280:720:flags=fast_bilinear,format=yuv420p[v720]")
-              parts.append("[b]format=yuv420p[v1080]")
+              parts.append(f"[{current}]scale=1280:720:flags=fast_bilinear,format=yuv420p,split=2[wa][wb]")
+              wm = wm_filter_parts(wm_run, width + (32 if (logo_enabled and mode != "ident" and logo_fx is not None) else 0))
+              if wm:
+                  parts += wm
+              else:
+                  parts.append("[wa]null[v720]")
+                  parts.append("[wb]null[v1080]")
               return ";".join(parts)
 
 
@@ -3298,9 +3393,10 @@ jobs:
                   "-tune", "zerolatency",
                   "-x264-params", "sliced-threads=1:rc-lookahead=0:sync-lookahead=0",
                   "-b:v", bitrate,
-                  "-g", "60",
-                  "-keyint_min", "60",
+                  "-g", "250",
+                  "-keyint_min", "25",
                   "-sc_threshold", "0",
+                  "-force_key_frames", f"expr:gte(t,n_forced*{int(HLS_SEGMENT_SECONDS)})",
               ]
               if video_only:
                   args += ["-an"]
@@ -3316,8 +3412,8 @@ jobs:
                   args += ["-t", str(duration)]
               args += [
                   "-f", "hls",
-                  "-hls_time", "2",
-                  "-hls_list_size", "12",
+                  "-hls_time", str(int(HLS_SEGMENT_SECONDS)),
+                  "-hls_list_size", "8",
                   "-hls_delete_threshold", "30",
                   "-hls_flags",
                   "delete_segments+temp_file+omit_endlist",
@@ -3339,8 +3435,8 @@ jobs:
                   "-ar", "44100",
                   "-ac", "2",
                   "-f", "hls",
-                  "-hls_time", "2",
-                  "-hls_list_size", "12",
+                  "-hls_time", str(int(HLS_SEGMENT_SECONDS)),
+                  "-hls_list_size", "8",
                   "-hls_delete_threshold", "30",
                   "-hls_flags",
                   "delete_segments+temp_file+omit_endlist",
@@ -3370,10 +3466,504 @@ jobs:
               lines += [
                   f'#EXT-X-STREAM-INF:BANDWIDTH=3300000,RESOLUTION=1280x720{audio_attr}',
                   "720/index.m3u8",
-                  f'#EXT-X-STREAM-INF:BANDWIDTH=5800000,RESOLUTION=1920x1080{audio_attr}',
-                  "1080/index.m3u8",
               ]
               manifest.write_text("\n".join(lines) + "\n", encoding="utf-8")
+              LIVE_RENDITIONS[:] = [dict(label=str(r.get("label", "")), lang=str(r.get("lang", "")), default=bool(r.get("default"))) for r in (audio_renditions or [])]
+
+
+
+          # ======================================================================
+          # v15.4: link riêng theo token người xem + dấu mờ A/B (forensic watermark)
+          # ======================================================================
+          # - FFmpeg ra 2 bản 720p: thư mục 720 = bản A (bit 0), 720b = bản B (bit 1).
+          # - Hai bản giống hệt nhau, chỉ khác một cặp ô siêu mờ (trái/phải đảo sáng-tối)
+          #   nằm quanh logo góc dưới phải. Ô nhảy vị trí mỗi đoạn 4s theo công thức bí mật.
+          # - Mỗi người xem có token riêng. Playlist của họ ghép đoạn A/B theo mã Golay(24,12)
+          #   của số định danh (wid). Đoạn .ts phát qua nginx secure_link, hết hạn sau ít phút.
+          WM_SECRET = os.environ.get("WM_SECRET", "")
+          SL_SECRET = os.environ.get("SL_SECRET", "")
+          WM_BW, WM_BH, WM_PAD = 140, 36, 10
+          WM_ALPHA = float(os.environ.get("WM_ALPHA", "0.03") or 0.03)
+          WM_DIR = ROOT / "wm"
+          WM_REF_DIR = Path(os.environ.get("WM_REF_DIR", "/tmp/veotv-wmref"))  # ngoài ROOT để không bị xoá khi dọn dẹp
+          WM_RUNS = {}        # run_id -> số đoạn toàn cục của đoạn 0
+          WM_RUN_ZONES = {}   # run_id -> [(x, y)] 6 vùng trên khung 1280x720
+          LIVE_RENDITIONS = []
+          LIVE_SIG_TTL = 180  # giây; dư cho bộ đệm VLC và lúc Pause/Play
+          LIVE_SEG_RE = re.compile(r"^([A-Za-z0-9_-]+)_(\d{6})\.ts$")
+          GOLAY_A = [
+              0b110111000101, 0b101110001011, 0b011100010111, 0b111000101101,
+              0b110001011011, 0b100010110111, 0b000101101111, 0b001011011101,
+              0b010110111001, 0b101101110001, 0b011011100011, 0b111111111110,
+          ]
+
+
+          def wm_seed():
+              if not WM_SECRET:
+                  return 0.0
+              d = hmac.new(WM_SECRET.encode("utf-8"), b"veotv-wm-zone", hashlib.sha256).digest()
+              return (int.from_bytes(d[:4], "big") % 100000) / 100.0
+
+
+          WM_S = wm_seed()
+
+
+          def wm_zone(g):
+              """Vùng (0..5) của đoạn toàn cục g. Phải khớp hệt biểu thức trong FFmpeg."""
+              v = abs(math.sin((g % 9973) * 12.9898 + WM_S)) * 43758.5453
+              return int(math.floor(v)) % 6
+
+
+          def wm_zones_for(logo_w1080):
+              lw = int(max(48, logo_w1080 * 2 / 3 + 12))
+              R, B, gx = 1280 - 12, 720 - 12, 14
+              z = [
+                  (R - lw - gx - WM_BW, B - WM_BH),
+                  (R - lw - gx - WM_BW, B - lw),
+                  (R - WM_BW, B - lw - gx - WM_BH),
+                  (R - WM_BW - 70, B - lw - gx - WM_BH - 56),
+                  (R - lw - gx - WM_BW - 50, B - lw - gx - WM_BH - 20),
+                  (R - WM_BW - 16, B - lw - gx - WM_BH - 112),
+              ]
+              return [(max(WM_PAD, int(x)), max(WM_PAD, int(y))) for x, y in z]
+
+
+          def wm_mask_rows(sign):
+              """RGBA của ô dấu mờ: mép mờ dần, nửa trái sáng/tối ngược nửa phải."""
+              w, h = WM_BW + 2 * WM_PAD, WM_BH + 2 * WM_PAD
+              def sm(u):
+                  u = min(1.0, max(0.0, u))
+                  return u * u * (3 - 2 * u)
+              rows = []
+              for yy in range(h):
+                  fy = sm(min(yy, h - 1 - yy) / (2.0 * WM_PAD))
+                  row = bytearray()
+                  for xx in range(w):
+                      fx = sm(min(xx, w - 1 - xx) / (2.0 * WM_PAD))
+                      left = sm((w / 2 + 8 - xx) / 16.0)          # 1 bên trái, 0 bên phải
+                      c = left if sign > 0 else 1.0 - left
+                      v = int(round(255 * c))
+                      row += bytes((v, v, v, int(round(255 * WM_ALPHA * fx * fy))))
+                  rows.append(bytes(row))
+              return w, h, b"".join(rows)
+
+
+          def wm_prepare():
+              if not WM_SECRET:
+                  log("Chưa có WM_SECRET: tắt dấu mờ A/B (2 bản giống nhau).")
+                  return False
+              WM_DIR.mkdir(parents=True, exist_ok=True)
+              for name, sign in (("A", 1), ("B", -1)):
+                  w, h, raw = wm_mask_rows(sign)
+                  rp = WM_DIR / f"{name}.rgba"
+                  rp.write_bytes(raw)
+                  subprocess.run(
+                      ["ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error", "-y",
+                       "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{w}x{h}", "-i", str(rp),
+                       "-frames:v", "1", str(WM_DIR / f"{name}.png")],
+                      check=True, timeout=30,
+                  )
+              log(f"Dấu mờ A/B sẵn sàng (độ đậm {WM_ALPHA:.3f}, ô {WM_BW}x{WM_BH}, 6 vùng quanh logo).")
+              return True
+
+
+          WM_READY = False
+
+
+          def wm_filter_parts(run_id, logo_w1080):
+              """Nhánh [wa]/[wb] -> [v720] (A) và [v1080] (B, cũng 720p)."""
+              if not (WM_READY and run_id):
+                  return None
+              base = int(time.time() // HLS_SEGMENT_SECONDS)
+              zones = wm_zones_for(logo_w1080)
+              WM_RUNS[run_id] = base
+              WM_RUN_ZONES[run_id] = zones
+              if len(WM_RUNS) > 400:
+                  for k in list(WM_RUNS)[:100]:
+                      WM_RUNS.pop(k, None)
+                      WM_RUN_ZONES.pop(k, None)
+              seg = int(HLS_SEGMENT_SECONDS)
+              z = (f"mod(floor(abs(sin(mod({base}+floor(t/{seg}),9973)*12.9898+{WM_S:.2f}))*43758.5453),6)")
+              def pick(vals):
+                  e = str(vals[5])
+                  for i in range(4, -1, -1):
+                      e = f"if(eq({z},{i}),{vals[i]},{e})"
+                  return e
+              xe = pick([x - WM_PAD for x, _ in zones])
+              ye = pick([y - WM_PAD for _, y in zones])
+              a, b = WM_DIR / "A.png", WM_DIR / "B.png"
+              return [
+                  f"movie={a},format=rgba[wma]",
+                  f"movie={b},format=rgba[wmb]",
+                  f"[wa][wma]overlay=x='{xe}':y='{ye}':eval=frame:eof_action=repeat,format=yuv420p[v720]",
+                  f"[wb][wmb]overlay=x='{xe}':y='{ye}':eval=frame:eof_action=repeat,format=yuv420p[v1080]",
+              ]
+
+
+          def golay24(wid):
+              m = int(wid) & 0xFFF
+              p = 0
+              for i in range(12):
+                  if (m >> (11 - i)) & 1:
+                      p ^= GOLAY_A[i]
+              return [(m >> (11 - i)) & 1 for i in range(12)] + [(p >> (11 - i)) & 1 for i in range(12)]
+
+
+          def seg_global(name):
+              m = LIVE_SEG_RE.match(name)
+              if not m:
+                  return None, None
+              base = WM_RUNS.get(m.group(1))
+              if base is None:
+                  return m.group(1), None
+              return m.group(1), base + int(m.group(2))
+
+
+          # ---------------- người xem ----------------
+          viewer_lock = threading.Lock()
+          VIEWERS = {}          # token -> {"name", "wid", "max"}
+          viewer_sessions = {}  # token -> {ip: lần cuối}
+          viewer_bad = {}       # ip -> [lần sai]
+          viewer_warned = set()
+          TOKEN_RE = re.compile(r"^[A-Za-z0-9_-]{16,128}$")
+
+
+          def parse_viewers(raw):
+              out = {}
+              if isinstance(raw, str):
+                  try:
+                      raw = json.loads(raw)
+                  except Exception:
+                      return out
+              if not isinstance(raw, list):
+                  return out
+              for v in raw:
+                  if not isinstance(v, dict) or v.get("enabled", True) is False:
+                      continue
+                  tok = str(v.get("token") or "").strip()
+                  if not TOKEN_RE.match(tok):
+                      continue
+                  try:
+                      wid = int(v.get("wid"))
+                  except (TypeError, ValueError):
+                      wid = int.from_bytes(hashlib.sha256(tok.encode()).digest()[:2], "big")
+                  try:
+                      mx = int(v.get("max", 2))
+                  except (TypeError, ValueError):
+                      mx = 2
+                  out[tok] = {"name": str(v.get("name") or "?")[:60], "wid": wid % 4096, "max": max(1, min(mx, 10))}
+              return out
+
+
+          ENV_VIEWERS = parse_viewers(os.environ.get("VIEWERS", "") or "[]")
+
+
+          def refresh_viewers(config=None):
+              merged = dict(ENV_VIEWERS)
+              if isinstance(config, dict):
+                  merged.update(parse_viewers(config.get("viewers")))
+              seen = {}
+              for tok, v in merged.items():
+                  other = seen.get(v["wid"])
+                  if other and (other, v["name"]) not in viewer_warned:
+                      viewer_warned.add((other, v["name"]))
+                      log(f"CẢNH BÁO: '{other}' và '{v['name']}' trùng số wid {v['wid']} -> không phân biệt được khi truy vết.")
+                  seen[v["wid"]] = v["name"]
+              with viewer_lock:
+                  changed = set(merged) != set(VIEWERS)
+                  VIEWERS.clear()
+                  VIEWERS.update(merged)
+                  for tok in list(viewer_sessions):
+                      if tok not in VIEWERS:
+                          viewer_sessions.pop(tok, None)
+              if changed:
+                  log(f"Danh sách người xem: {len(merged)} token.")
+              wm_write_meta()
+
+
+          def viewer_admit(tok, v, ip):
+              now = time.time()
+              new = False
+              with viewer_lock:
+                  ses = viewer_sessions.setdefault(tok, {})
+                  for k in [k for k, t in ses.items() if now - t > 45]:
+                      ses.pop(k, None)
+                  if ip not in ses:
+                      if len(ses) >= v["max"]:
+                          return False
+                      new = True
+                  ses[ip] = now
+              if new:
+                  masked = ip.rsplit(".", 1)[0] + ".x" if "." in ip else ip[:12] + "…"
+                  log(f"Người xem {v['name']} (#{v['wid']}) bắt đầu xem từ {masked}.")
+                  try:
+                      WM_REF_DIR.mkdir(parents=True, exist_ok=True)
+                      with open(WM_REF_DIR / "viewers.jsonl", "a", encoding="utf-8") as fh:
+                          fh.write(json.dumps({"t": round(now, 1), "wid": v["wid"], "name": v["name"], "ip": masked}, ensure_ascii=False) + "\n")
+                  except OSError:
+                      pass
+              return True
+
+
+          def viewer_bad_attempt(ip):
+              now = time.time()
+              with viewer_lock:
+                  lst = [t for t in viewer_bad.get(ip, []) if now - t < 60]
+                  lst.append(now)
+                  viewer_bad[ip] = lst
+                  if len(viewer_bad) > 2000:
+                      viewer_bad.clear()
+                  return len(lst) > 20
+
+
+          def sign_path(path, exp):
+              raw = f"{exp}{path} {SL_SECRET}".encode("utf-8")
+              return base64.urlsafe_b64encode(hashlib.md5(raw).digest()).decode("ascii").rstrip("=")
+
+
+          def signed_url(path, exp):
+              return f"{path}?md5={sign_path(path, exp)}&expires={exp}"
+
+
+          def _snapshot(folder):
+              with stitch_run_lock:
+                  st = stitch_state.get(folder)
+                  if not st or not st["entries"]:
+                      return None
+                  return list(st["entries"]), st["seq"], st["dseq"]
+
+
+          def build_viewer_video(v):
+              snap = _snapshot("720")
+              if not snap:
+                  return None
+              entries, seq, dseq = snap
+              cw = golay24(v["wid"])
+              exp = int(time.time()) + LIVE_SIG_TTL
+              body = []
+              target = HLS_SEGMENT_SECONDS
+              for name, d, disc in entries:
+                  _, g = seg_global(name)
+                  bit = cw[g % 24] if g is not None else 0
+                  folder = "720b" if bit else "720"
+                  if not (LIVE_DIR / folder / name).is_file():
+                      break  # bản B chưa ghi xong đoạn cuối -> dừng ở đây, VLC tải lại sau
+                  if disc:
+                      body.append("#EXT-X-DISCONTINUITY")
+                  body.append(f"#EXTINF:{d:.6f},")
+                  body.append(signed_url(f"/s/{folder}/{name}", exp))
+                  target = max(target, d)
+              if not body:
+                  return None
+              head = [
+                  "#EXTM3U", "#EXT-X-VERSION:3",
+                  f"#EXT-X-TARGETDURATION:{int(math.ceil(target))}",
+                  f"#EXT-X-MEDIA-SEQUENCE:{seq}",
+                  f"#EXT-X-DISCONTINUITY-SEQUENCE:{dseq}",
+              ]
+              return "\n".join(head + body) + "\n"
+
+
+          def build_viewer_audio(idx):
+              snap = _snapshot(f"audio/{idx}")
+              if not snap:
+                  return None
+              entries, seq, dseq = snap
+              exp = int(time.time()) + LIVE_SIG_TTL
+              lines = ["#EXTM3U", "#EXT-X-VERSION:3", f"#EXT-X-TARGETDURATION:{int(math.ceil(HLS_SEGMENT_SECONDS))}",
+                       f"#EXT-X-MEDIA-SEQUENCE:{seq}", f"#EXT-X-DISCONTINUITY-SEQUENCE:{dseq}"]
+              for name, d, disc in entries:
+                  if disc:
+                      lines.append("#EXT-X-DISCONTINUITY")
+                  lines.append(f"#EXTINF:{d:.6f},")
+                  lines.append(signed_url(f"/s/audio/{idx}/{name}", exp))
+              return "\n".join(lines) + "\n"
+
+
+          def build_viewer_master():
+              lines = ["#EXTM3U", "#EXT-X-VERSION:3"]
+              with stitch_lock:
+                  n_audio = sum(1 for f in stitch_active["variants"] if str(f).startswith("audio/"))
+              attr = ""
+              if n_audio and LIVE_RENDITIONS:
+                  has_def = any(r["default"] for r in LIVE_RENDITIONS[:n_audio])
+                  for i, r in enumerate(LIVE_RENDITIONS[:n_audio]):
+                      d = "YES" if (r["default"] or (not has_def and i == 0)) else "NO"
+                      name = (r["label"] or f"Audio {i + 1}").replace('"', "'")
+                      lang = re.sub(r"[^A-Za-z-]", "", r["lang"])[:8] or "und"
+                      lines.append(f'#EXT-X-MEDIA:TYPE=AUDIO,GROUP-ID="audio",NAME="{name}",LANGUAGE="{lang}",'
+                                   f'DEFAULT={d},AUTOSELECT=YES,URI="a{i}.m3u8"')
+                  attr = ',AUDIO="audio"'
+              lines += [f"#EXT-X-STREAM-INF:BANDWIDTH=3000000,RESOLUTION=1280x720{attr}", "v.m3u8"]
+              return "\n".join(lines) + "\n"
+
+
+          LIVE_PATH_RE = re.compile(r"^/live/([A-Za-z0-9_-]{16,128})/(index|v|a(\d{1,2}))\.m3u8$")
+
+
+          class LiveHandler(BaseHTTPRequestHandler):
+              server_version = "VeoTV"
+              sys_version = ""
+
+              def log_message(self, *args):
+                  pass
+
+              def reply(self, code, body, ctype="text/plain; charset=utf-8"):
+                  self.send_response(code)
+                  self.send_header("Content-Type", ctype)
+                  self.send_header("Content-Length", str(len(body)))
+                  self.send_header("Cache-Control", "no-store")
+                  self.send_header("Access-Control-Allow-Origin", "*")
+                  self.send_header("X-Content-Type-Options", "nosniff")
+                  self.end_headers()
+                  if self.command != "HEAD":
+                      self.wfile.write(body)
+
+              def do_HEAD(self):
+                  self.do_GET()
+
+              def do_GET(self):
+                  ip = (self.headers.get("X-Real-IP") or self.client_address[0] or "?").strip()[:64]
+                  m = LIVE_PATH_RE.match(urlsplit(self.path).path)
+                  if not m:
+                      return self.reply(404, b"Not found")
+                  tok = m.group(1)
+                  with viewer_lock:
+                      v = VIEWERS.get(tok)
+                  if not v:
+                      if viewer_bad_attempt(ip):
+                          return self.reply(429, b"Too many requests")
+                      return self.reply(404, b"Not found")
+                  if not viewer_admit(tok, v, ip):
+                      return self.reply(429, "Token này đã xem trên quá nhiều thiết bị cùng lúc.".encode("utf-8"))
+                  kind = m.group(2)
+                  try:
+                      if kind == "index":
+                          text = build_viewer_master()
+                      elif kind == "v":
+                          text = build_viewer_video(v)
+                      else:
+                          text = build_viewer_audio(int(m.group(3)))
+                  except Exception as exc:
+                      log("Playlist người xem lỗi: " + type(exc).__name__)
+                      text = None
+                  if not text:
+                      return self.reply(503, "Kênh đang khởi động, thử lại sau vài giây.".encode("utf-8"))
+                  self.reply(200, text.encode("utf-8"), "application/vnd.apple.mpegurl")
+
+
+          # ---------------- lưu dữ liệu đối chiếu để truy vết ----------------
+          wm_ref_buf = []
+          wm_ref_chunk = [0]
+
+
+          def wm_write_meta():
+              if not WM_READY:
+                  return
+              try:
+                  WM_REF_DIR.mkdir(parents=True, exist_ok=True)
+                  with viewer_lock:
+                      names = {str(v["wid"]): v["name"] for v in VIEWERS.values()}
+                  meta = {
+                      "version": "15.4", "seg": HLS_SEGMENT_SECONDS, "bw": WM_BW, "bh": WM_BH, "pad": WM_PAD,
+                      "alpha": WM_ALPHA, "golay_a": GOLAY_A, "viewers": names,
+                  }
+                  tmp = WM_REF_DIR / "meta.json.tmp"
+                  tmp.write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
+                  os.replace(tmp, WM_REF_DIR / "meta.json")
+              except Exception:
+                  pass
+
+
+          def wm_measure(path, x, y):
+              w, h = WM_BW + 2 * WM_PAD, WM_BH + 2 * WM_PAD
+              zf, tf = Path("/dev/shm/veotv_wz.raw"), Path("/dev/shm/veotv_wt.raw")
+              r = subprocess.run(
+                  ["nice", "-n", "19", "ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error", "-y",
+                   "-threads", "1", "-i", str(path), "-filter_complex",
+                   f"[0:v]format=gray,split[a][b];[a]crop={w}:{h}:{x}:{y}[z];[b]scale=64:36:flags=area[t]",
+                   "-map", "[z]", "-f", "rawvideo", str(zf), "-map", "[t]", "-f", "rawvideo", str(tf)],
+                  capture_output=True, timeout=60,
+              )
+              if r.returncode != 0:
+                  return None
+              import numpy as np
+              z = np.frombuffer(zf.read_bytes(), np.uint8)
+              t = np.frombuffer(tf.read_bytes(), np.uint8)
+              n = min(len(z) // (w * h), len(t) // (64 * 36))
+              if n < 5:
+                  return None
+              zm = z[: n * w * h].reshape(n, h, w).mean(0)
+              tm = t[: n * 64 * 36].reshape(n, 36, 64).mean(0)
+              return np.round(zm).astype(np.uint8), np.round(tm).astype(np.uint8), n
+
+
+          def wm_flush():
+              if not wm_ref_buf:
+                  return
+              import numpy as np
+              items = wm_ref_buf[:]
+              wm_ref_buf.clear()
+              WM_REF_DIR.mkdir(parents=True, exist_ok=True)
+              k = wm_ref_chunk[0]
+              wm_ref_chunk[0] += 1
+              np.savez_compressed(
+                  WM_REF_DIR / f"ref_{int(time.time())}_{k:04d}.npz",
+                  order=np.array([it["order"] for it in items], np.int64),
+                  g=np.array([it["g"] for it in items], np.int64),
+                  xy=np.array([[it["x"], it["y"]] for it in items], np.int32),
+                  t=np.array([it["t"] for it in items], np.float64),
+                  n=np.array([it["n"] for it in items], np.int32),
+                  zm=np.stack([it["zm"] for it in items]),
+                  th=np.stack([it["th"] for it in items]),
+                  name=np.array([it["name"] for it in items]),
+              )
+              wm_write_meta()
+
+
+          def wm_ref_loop():
+              if not WM_READY or os.environ.get("WM_REF", "1") == "0":
+                  return
+              try:
+                  import numpy  # noqa: F401
+              except Exception:
+                  log("Thiếu numpy: không lưu dữ liệu đối chiếu watermark.")
+                  return
+              done = collections.OrderedDict()
+              order = 0
+              last_flush = time.monotonic()
+              while not stop_event.wait(1.0):
+                  snap = _snapshot("720")
+                  for name, _d, _disc in (snap[0] if snap else []):
+                      if name in done:
+                          continue
+                      done[name] = True
+                      while len(done) > 4000:
+                          done.popitem(last=False)
+                      run, g = seg_global(name)
+                      zones = WM_RUN_ZONES.get(run)
+                      if g is None or not zones:
+                          continue
+                      x, y = zones[wm_zone(g)]
+                      try:
+                          res = wm_measure(LIVE_DIR / "720" / name, x - WM_PAD, y - WM_PAD)
+                      except Exception:
+                          res = None
+                      if not res:
+                          continue
+                      order += 1
+                      wm_ref_buf.append({"order": order, "g": g, "x": x, "y": y, "t": time.time(), "n": res[2],
+                                         "zm": res[0], "th": res[1], "name": name})
+                  if len(wm_ref_buf) >= 150 or (wm_ref_buf and time.monotonic() - last_flush > 60):
+                      try:
+                          wm_flush()
+                      except Exception as exc:
+                          log("Lưu đối chiếu watermark lỗi: " + type(exc).__name__)
+                      last_flush = time.monotonic()
+              try:
+                  wm_flush()
+              except Exception:
+                  pass
 
 
           # ---------------- Ghép playlist công khai (chuyển liền mạch) ----------------
@@ -3381,7 +3971,7 @@ jobs:
           # đang phát vào index.m3u8 công khai, chèn #EXT-X-DISCONTINUITY khi đổi FFmpeg.
           LIVE_DIR = ROOT / "www" / "livestream01"
           stitch_lock = threading.Lock()
-          stitch_active = {"run": None, "variants": ["720", "1080"], "skip": {}}
+          stitch_active = {"run": None, "variants": ["720", "720b"], "skip": {}}
           stitch_state = {}
 
 
@@ -3815,18 +4405,19 @@ jobs:
                       deinterlace=bool(live_info and live_info.get("ok") and live_info.get("deint")),
                       title_path=title_path,
                       logo_fx={"pos0": applied_seek} if (film_fx and mode == "main") else None,
+                      wm_run=run_id,
                   ),
               ]
               if extra_renditions:
                   write_master_manifest(extra_renditions)
-                  cmd += output_args("[v720]", audio_map, "720", "2800k", run_id, duration, video_only=True)
-                  cmd += output_args("[v1080]", audio_map, "1080", "5000k", run_id, duration, video_only=True)
+                  cmd += output_args("[v720]", audio_map, "720", "2600k", run_id, duration, video_only=True)
+                  cmd += output_args("[v1080]", audio_map, "720b", "2600k", run_id, duration, video_only=True)
                   for idx, rend in enumerate(extra_renditions):
                       cmd += audio_output_args(rend["map"], idx, run_id)
               else:
                   write_master_manifest(None)
-                  cmd += output_args("[v720]", audio_map, "720", "2800k", run_id, duration)
-                  cmd += output_args("[v1080]", audio_map, "1080", "5000k", run_id, duration)
+                  cmd += output_args("[v720]", audio_map, "720", "2600k", run_id, duration)
+                  cmd += output_args("[v1080]", audio_map, "720b", "2600k", run_id, duration)
 
               log(
                   "Khởi động FFmpeg: "
@@ -3862,7 +4453,7 @@ jobs:
                   daemon=True,
               ).start()
 
-              variants = ["720", "1080"] + [f"audio/{i}" for i in range(len(extra_renditions))]
+              variants = ["720", "720b"] + [f"audio/{i}" for i in range(len(extra_renditions))]
               if seamless:
                   # Chạy song song: FFmpeg cũ vẫn phát cho tới khi FFmpeg mới ra đủ segment.
                   warm_ok = False
@@ -3888,7 +4479,7 @@ jobs:
                   a0, b0 = _last(old_run), _last(run_id)
                   ta = tb = None
                   t_wait = time.monotonic()
-                  while time.monotonic() - t_wait < 2.6 and (ta is None or tb is None):
+                  while time.monotonic() - t_wait < HLS_SEGMENT_SECONDS + 0.6 and (ta is None or tb is None):
                       if ta is None and _last(old_run) != a0:
                           ta = time.monotonic()
                       if tb is None and _last(run_id) != b0:
@@ -3900,12 +4491,12 @@ jobs:
                           # Cắt ngay sau segment của FFmpeg cũ: lặp lại ~(2-δ)s thay vì nhảy.
                           a1 = _last(old_run)
                           t_cut = time.monotonic()
-                          while _last(old_run) == a1 and time.monotonic() - t_cut < 2.6:
+                          while _last(old_run) == a1 and time.monotonic() - t_cut < HLS_SEGMENT_SECONDS + 0.6:
                               time.sleep(0.04)
                       else:
                           b1 = _last(run_id)
                           t_cut = time.monotonic()
-                          while _last(run_id) == b1 and time.monotonic() - t_cut < 2.6:
+                          while _last(run_id) == b1 and time.monotonic() - t_cut < HLS_SEGMENT_SECONDS + 0.6:
                               time.sleep(0.04)
                       stitch_once()
                   stitch_switch(run_id, variants, seamless=True)
@@ -3957,7 +4548,7 @@ jobs:
               now = time.time()
               folders = [
                   ROOT / "www" / "livestream01" / "720",
-                  ROOT / "www" / "livestream01" / "1080",
+                  ROOT / "www" / "livestream01" / "720b",
               ]
               audio_root = ROOT / "www" / "livestream01" / "audio"
               if audio_root.is_dir():
@@ -5016,7 +5607,7 @@ jobs:
 
 
           def vu_loop():
-              url = "http://127.0.0.1:8080/livestream01/720/index.m3u8"
+              url = str(ROOT / "www" / "livestream01" / "720" / "index.m3u8")
               while not stop_event.is_set():
                   if not (STATUS_DIR / "720" / "index.m3u8").exists():
                       stop_event.wait(3)
@@ -5184,6 +5775,12 @@ jobs:
                           log("Không lấy được lệnh từ Worker: " + name)
                           last_err = time.monotonic()
 
+
+          WM_READY = wm_prepare()
+          refresh_viewers(None)
+          live_server = ControlServer(("127.0.0.1", 8092), LiveHandler)
+          threading.Thread(target=live_server.serve_forever, daemon=True).start()
+          threading.Thread(target=wm_ref_loop, daemon=True).start()
 
           control_server = ControlServer(("127.0.0.1", 8091), ControlHandler)
           threading.Thread(
@@ -5967,3 +6564,12 @@ jobs:
           echo "=== MediaMTX ==="
           docker logs veotv-mediamtx 2>&1 || true
           exit 1
+
+      - name: Lưu dữ liệu đối chiếu watermark
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: veotv-wmref-${{ github.run_id }}
+          path: /tmp/veotv-wmref/
+          retention-days: 90
+          if-no-files-found: ignore
