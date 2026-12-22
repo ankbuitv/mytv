@@ -19,7 +19,7 @@ jobs:
           BLOMP_SECRET_KEY: ${{ secrets.BLOMP_SECRET_KEY }}
           OBJECT_KEY: ${{ inputs.object_key }}
         run: |
-          python3 <<'PY'
+          python3 -u <<'PY'
           import os, sys, boto3, requests
           from botocore.config import Config
           from botocore.exceptions import ClientError, BotoCoreError
@@ -32,27 +32,36 @@ jobs:
           s3 = boto3.client('s3', endpoint_url='https://storage.blomp.com', region_name='us-east-1',
               aws_access_key_id=os.environ['BLOMP_ACCESS_KEY'], aws_secret_access_key=os.environ['BLOMP_SECRET_KEY'],
               config=Config(signature_version='s3v4', s3={'addressing_style':'path'}, retries={'max_attempts':2}))
-          def show_error(e):
-              m = e.response.get('ResponseMetadata', {})
-              print(e.operation_name, e.response.get('Error',{}).get('Code'), 'HTTP',m.get('HTTPStatusCode'),'RequestId',m.get('RequestId'))
-          try:
-              s3.list_objects_v2(Bucket=bucket,MaxKeys=100)
-              print('ListObjectsV2 OK')
-          except ClientError as e:
-              show_error(e)
-          except BotoCoreError as e:
-              print('ListObjectsV2', type(e).__name__)
-          try:
-              url = s3.generate_presigned_url('get_object', Params={'Bucket':bucket,'Key':key}, ExpiresIn=600)
-              for start in (0,1048576):
-                  end = start + 1023
-                  with requests.get(url,headers={'Range':f'bytes={start}-{end}','Accept-Encoding':'identity'},stream=True,timeout=20,allow_redirects=False) as r:
-                      cr = r.headers.get('Content-Range','')
-                      print('GET',r.status_code,cr,r.headers.get('Content-Type'))
-                      if r.status_code != 206 or not cr.startswith(f'bytes {start}-{end}/'):
-                          sys.exit('Range check failed')
-                      if len(r.raw.read(1024)) != 1024: sys.exit('Short read')
-              print('PASS: both ranges read')
-          except (requests.RequestException, BotoCoreError, ClientError, OSError) as e:
-              sys.exit(type(e).__name__)
+          import xml.etree.ElementTree as ET
+          import re
+          for name in ('BLOMP_ACCESS_KEY','BLOMP_SECRET_KEY'):
+              if os.environ[name].strip()!=os.environ[name]: sys.exit('Extra whitespace: '+name)
+          def code(v):
+              return v if v and re.fullmatch('[A-Za-z0-9_.-]{1,64}',v) else 'Unknown'
+          def check(mode,status,cr,read):
+              ok=status==206 and cr.startswith('bytes 0-1023/') and len(read(1024))==1024
+              print(mode,'HTTP',status,'Range OK' if ok else 'Range not confirmed',flush=True)
+              return ok
+          params=dict(Bucket=bucket,Key=key)
+          results=[]
+          for mode in ['SDK','Presigned']:
+              ok=False
+              try:
+                  if mode=='SDK':
+                      r=s3.get_object(**params,Range='bytes=0-1023')
+                      try: ok=check(mode,r['ResponseMetadata']['HTTPStatusCode'],r.get('ContentRange',''),r['Body'].read)
+                      finally: r['Body'].close()
+                  else:
+                      u=s3.generate_presigned_url('get_object',Params=params,ExpiresIn=600)
+                      with requests.get(u,headers={'Range':'bytes=0-1023','Accept-Encoding':'identity'},allow_redirects=False,stream=True,timeout=20) as r:
+                          if r.status_code>=400:
+                              try: err=ET.fromstring(r.raw.read(8192)).findtext('.//{*}Code')
+                              except ET.ParseError: err=None
+                              print(mode,'HTTP',r.status_code,code(err),flush=True)
+                          else: ok=check(mode,r.status_code,r.headers.get('Content-Range',''),r.raw.read)
+              except ClientError as e:
+                  print(mode,'HTTP',e.response['ResponseMetadata'].get('HTTPStatusCode'),code(e.response.get('Error',{}).get('Code')),flush=True)
+              except Exception as e: print(mode,type(e).__name__,flush=True)
+              results.append(ok)
+          if not all(results): sys.exit(1)
           PY
