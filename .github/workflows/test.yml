@@ -1,111 +1,58 @@
 name: Test Blomp Storage
-
 on:
   workflow_dispatch:
-
+    inputs:
+      object_key:
+        description: 'Exact file path inside Blomp, for example Movies/test.mp4 (not a secret or URL)'
+        type: string
+        required: true
 permissions: {}
-
 jobs:
   test-blomp:
     runs-on: ubuntu-latest
     timeout-minutes: 5
-
     steps:
-      - name: Install dependencies
-        run: |
-          python3 -m pip install boto3 requests
-
+      - run: python3 -m pip install boto3 requests
       - name: Test Blomp connection
         env:
           BLOMP_ACCESS_KEY: ${{ secrets.BLOMP_ACCESS_KEY }}
           BLOMP_SECRET_KEY: ${{ secrets.BLOMP_SECRET_KEY }}
+          OBJECT_KEY: ${{ inputs.object_key }}
         run: |
           python3 <<'PY'
-          import os
-          import boto3
-          import requests
+          import os, sys, boto3, requests
           from botocore.config import Config
-          from botocore.exceptions import ClientError
-
-          bucket = "admin-at-ankb.qzz.io"
-
-          s3 = boto3.client(
-              "s3",
-              endpoint_url="https://storage.blomp.com",
-              region_name="us-east-1",
-              aws_access_key_id=os.environ["BLOMP_ACCESS_KEY"],
-              aws_secret_access_key=os.environ["BLOMP_SECRET_KEY"],
-              config=Config(
-                  signature_version="s3v4",
-                  s3={"addressing_style": "path"},
-                  retries={"max_attempts": 2}
-              )
-          )
-
+          from botocore.exceptions import ClientError, BotoCoreError
+          key = os.environ['OBJECT_KEY']
+          if not key.strip() or key.startswith('/') or '://' in key:
+              sys.exit('Enter a relative file path, not a URL')
+          for k in ('BLOMP_ACCESS_KEY','BLOMP_SECRET_KEY'):
+              if not os.getenv(k): sys.exit('Missing ' + k)
+          bucket = 'admin-at-ankb.qzz.io'
+          s3 = boto3.client('s3', endpoint_url='https://storage.blomp.com', region_name='us-east-1',
+              aws_access_key_id=os.environ['BLOMP_ACCESS_KEY'], aws_secret_access_key=os.environ['BLOMP_SECRET_KEY'],
+              config=Config(signature_version='s3v4', s3={'addressing_style':'path'}, retries={'max_attempts':2}))
+          def show_error(e):
+              m = e.response.get('ResponseMetadata', {})
+              print(e.operation_name, e.response.get('Error',{}).get('Code'), 'HTTP',m.get('HTTPStatusCode'),'RequestId',m.get('RequestId'))
           try:
-              result = s3.list_objects_v2(
-                  Bucket=bucket,
-                  MaxKeys=100
-              )
-
-              print("✅ Connected to Blomp")
-
-              files = result.get("Contents", [])
-              print("Objects found:", len(files))
-
-              videos = [
-                  f for f in files
-                  if f["Key"].lower().endswith(
-                      (".mp4", ".mkv", ".mov", ".webm")
-                  )
-              ]
-
-              print("Videos found:", len(videos))
-
-              if not videos:
-                  raise SystemExit("No video found")
-
-              video = videos[0]
-
-              print(
-                  "Video size:",
-                  round(video["Size"] / 1024**2, 2),
-                  "MB"
-              )
-
-              url = s3.generate_presigned_url(
-                  "get_object",
-                  Params={
-                      "Bucket": bucket,
-                      "Key": video["Key"]
-                  },
-                  ExpiresIn=600
-              )
-
-              print("✅ Presigned URL generated")
-
-              with requests.get(
-                  url,
-                  headers={"Range": "bytes=0-1023"},
-                  stream=True,
-                  timeout=20,
-                  allow_redirects=False
-              ) as r:
-                  print("HTTP status:", r.status_code)
-                  print("Content-Type:", r.headers.get("Content-Type"))
-                  print("Content-Range:", r.headers.get("Content-Range"))
-
-                  if r.status_code == 206:
-                      print("✅ HTTP Range supported")
-                  elif r.status_code == 200:
-                      print("⚠️ Readable, but Range not confirmed")
-                  else:
-                      raise SystemExit("❌ Video access failed")
-
+              s3.list_objects_v2(Bucket=bucket,MaxKeys=100)
+              print('ListObjectsV2 OK')
           except ClientError as e:
-              print("S3 error:", e.response["Error"]["Code"])
-              raise SystemExit(1)
-          except requests.RequestException as e:
-              print("Network error:", type(e).__name__)
-              raise SystemExit(1)
+              show_error(e)
+          except BotoCoreError as e:
+              print('ListObjectsV2', type(e).__name__)
+          try:
+              url = s3.generate_presigned_url('get_object', Params={'Bucket':bucket,'Key':key}, ExpiresIn=600)
+              for start in (0,1048576):
+                  end = start + 1023
+                  with requests.get(url,headers={'Range':f'bytes={start}-{end}','Accept-Encoding':'identity'},stream=True,timeout=20,allow_redirects=False) as r:
+                      cr = r.headers.get('Content-Range','')
+                      print('GET',r.status_code,cr,r.headers.get('Content-Type'))
+                      if r.status_code != 206 or not cr.startswith(f'bytes {start}-{end}/'):
+                          sys.exit('Range check failed')
+                      if len(r.raw.read(1024)) != 1024: sys.exit('Short read')
+              print('PASS: both ranges read')
+          except (requests.RequestException, BotoCoreError, ClientError, OSError) as e:
+              sys.exit(type(e).__name__)
           PY
