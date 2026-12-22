@@ -1,0 +1,111 @@
+name: Test Blomp Storage
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  test-blomp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Install dependencies
+        run: |
+          python3 -m pip install boto3 requests
+
+      - name: Test Blomp connection
+        env:
+          BLOMP_ACCESS_KEY: ${{ secrets.BLOMP_ACCESS_KEY }}
+          BLOMP_SECRET_KEY: ${{ secrets.BLOMP_SECRET_KEY }}
+        run: |
+          python3 <<'PY'
+          import os
+          import boto3
+          import requests
+          from botocore.config import Config
+          from botocore.exceptions import ClientError
+
+          bucket = "admin-at-ankb.qzz.io"
+
+          s3 = boto3.client(
+              "s3",
+              endpoint_url="https://storage.blomp.com",
+              region_name="us-east-1",
+              aws_access_key_id=os.environ["BLOMP_ACCESS_KEY"],
+              aws_secret_access_key=os.environ["BLOMP_SECRET_KEY"],
+              config=Config(
+                  signature_version="s3v4",
+                  s3={"addressing_style": "path"},
+                  retries={"max_attempts": 2}
+              )
+          )
+
+          try:
+              result = s3.list_objects_v2(
+                  Bucket=bucket,
+                  MaxKeys=100
+              )
+
+              print("✅ Connected to Blomp")
+
+              files = result.get("Contents", [])
+              print("Objects found:", len(files))
+
+              videos = [
+                  f for f in files
+                  if f["Key"].lower().endswith(
+                      (".mp4", ".mkv", ".mov", ".webm")
+                  )
+              ]
+
+              print("Videos found:", len(videos))
+
+              if not videos:
+                  raise SystemExit("No video found")
+
+              video = videos[0]
+
+              print(
+                  "Video size:",
+                  round(video["Size"] / 1024**2, 2),
+                  "MB"
+              )
+
+              url = s3.generate_presigned_url(
+                  "get_object",
+                  Params={
+                      "Bucket": bucket,
+                      "Key": video["Key"]
+                  },
+                  ExpiresIn=600
+              )
+
+              print("✅ Presigned URL generated")
+
+              with requests.get(
+                  url,
+                  headers={"Range": "bytes=0-1023"},
+                  stream=True,
+                  timeout=20,
+                  allow_redirects=False
+              ) as r:
+                  print("HTTP status:", r.status_code)
+                  print("Content-Type:", r.headers.get("Content-Type"))
+                  print("Content-Range:", r.headers.get("Content-Range"))
+
+                  if r.status_code == 206:
+                      print("✅ HTTP Range supported")
+                  elif r.status_code == 200:
+                      print("⚠️ Readable, but Range not confirmed")
+                  else:
+                      raise SystemExit("❌ Video access failed")
+
+          except ClientError as e:
+              print("S3 error:", e.response["Error"]["Code"])
+              raise SystemExit(1)
+          except requests.RequestException as e:
+              print("Network error:", type(e).__name__)
+              raise SystemExit(1)
+          PY
