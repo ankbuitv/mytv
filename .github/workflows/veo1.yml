@@ -800,6 +800,25 @@ jobs:
                   raise ValueError('Invalid VeoTV URI')
               return VAULT / (hashlib.sha256(uri.encode()).hexdigest()+'.mp4')
 
+          # Copy-on-write numeric telemetry: never publish filenames or credentials.
+          veo_meter = None
+
+          def meter(state, done=0, total=0, seconds=0):
+              global veo_meter
+              rate = done/seconds if seconds > 0 else 0
+              veo_meter = dict(state=state,done=done,total=total,
+                  percent=round(done*100/total,1) if total else 0,
+                  mbps=round(rate*8/1e6,1),eta=math.ceil((total-done)/rate) if rate else None)
+
+          def veo_status():
+              return veo_meter if veo_cache.keep else None
+
+          def hold_source(target, previous, running):
+              uri=target.get('url')
+              if veo_key(uri) and not veo_path(uri).is_file() and running and previous and previous.get('url')!=uri:
+                  return previous
+              return target
+
           def swift_fetch(uri, cancel):
               key = veo_key(uri)
               dest = veo_path(uri)
@@ -824,6 +843,7 @@ jobs:
               try:
                   for n in range(9):
                       if cancel.is_set(): return False
+                      meter('Đang kết nối · lần '+str(n+1))
                       conn = swift_http.HTTPSConnection('storage.blomp.com',timeout=35)
                       try:
                           conn.request('GET',path,headers={'X-Auth-Token':data['token']['id'],'Accept-Encoding':'identity'})
@@ -835,14 +855,23 @@ jobs:
                               if not 0 < size <= min(5*1024**3,shutil.disk_usage(VAULT).free-1024**3) or not re.fullmatch('[0-9a-f]{32}',tag):
                                   log('Swift: kiểm tra dung lượng, Content-Length hoặc ETag đơn.')
                                   return False
+                              began=last_sample=time.monotonic()
                               digest = hashlib.md5(usedforsecurity=False)
                               with part.open('wb') as f:
                                   while block := res.read(524288):
                                       if cancel.is_set(): return False
                                       f.write(block)
                                       digest.update(block)
+                                      tick=time.monotonic()
+                                      if tick-last_sample>=0.5:
+                                          meter('Đang tải',f.tell(),size,tick-began)
+                                          last_sample=tick
                               if part.stat().st_size==size and digest.hexdigest()==tag and not cancel.is_set():
+                                  meter('Đang kiểm tra video',size,size,time.monotonic()-began)
+                                  check=subprocess.run(['ffprobe','-v','error','-f','mov','-select_streams','v:0','-show_entries','stream=codec_type','-of','csv=p=0',str(part)],capture_output=True,timeout=20)
+                                  if check.returncode or check.stdout.strip()!=b'video' or cancel.is_set(): return False
                                   part.replace(dest)
+                                  meter('Đã tải và kiểm tra',size,size,time.monotonic()-began)
                                   log(f'DOWNLOAD_OK bytes={size} ETag=match time={time.monotonic()-started:.2f}s')
                                   return True
                           elif res.status not in (408,429,500,502,503,504):
@@ -852,6 +881,7 @@ jobs:
                       finally:
                           conn.close()
                           part.unlink(missing_ok=True)
+                      meter('Chờ thử lại')
                       if n<8 and cancel.wait(min(2**n,30)): return False
                   return False
               finally:
@@ -879,6 +909,7 @@ jobs:
                       if self.task not in wanted:
                           veo_path(self.task).unlink(missing_ok=True)
                       elif not self.cancel.is_set() and not veo_path(self.task).exists():
+                          meter('Chưa tải được · thử lại sau 90 giây')
                           self.retry[self.task]=time.monotonic()+90
                       self.thread = None
                   for uri in order:
@@ -886,6 +917,7 @@ jobs:
                       self.task = uri
                       self.cancel = threading.Event()
                       self.thread = threading.Thread(target=self.download,args=(uri,self.cancel),daemon=True)
+                      meter('Đang xác thực')
                       self.thread.start()
                       break
               @staticmethod
@@ -5068,6 +5100,7 @@ jobs:
               }
               const data = await response.json();
               document.getElementById("status").textContent =
+                (data.veo ? 'VeoTV: '+data.veo.state+(data.veo.total?' · '+data.veo.percent+'% · '+(data.veo.done/1e6).toFixed(1)+'/'+(data.veo.total/1e6).toFixed(1)+' MB · '+data.veo.mbps+' Mbps · ETA '+(data.veo.eta??'—')+'s':'')+'\n':'') +
                 "Khẩn cấp: " + (data.emergency ? "ĐANG BẬT" : "Tắt") + "\n" +
                 "Điều khiển: " + data.control_mode + "\n" +
                 "Đang phát: " + data.current_mode + "\n" +
@@ -5231,6 +5264,7 @@ jobs:
                               "current_mode": shared["current_mode"],
                               "current_name": shared["current_name"],
                               "ffmpeg_running": shared["ffmpeg_running"],
+                              "veo": veo_status(),
                               "ffmpeg_speed": shared["ffmpeg_speed"],
                               "ffmpeg_out_time": shared["ffmpeg_out_time"],
                               "config_last_ok": shared["config_last_ok"],
@@ -5388,7 +5422,8 @@ jobs:
                           shared["direct_subtitle_offset"] = subtitle_offset
                           shared["direct_audio_tracks"] = sanitize_audio_tracks(data.get("audio_tracks", []))
                           shared["direct_clearkey"] = clearkey
-                          if data.get("ident") is True:
+                          shared["veo_ident"] = url if veo_key(url) and data.get("ident") is True else None
+                          if not veo_key(url) and data.get("ident") is True:
                               shared["ident_seq"] += 1
                       log("Control: chọn link trực tiếp, loại " + input_type + ".")
                       self.send_json(200, {"message": "Đã chọn link trực tiếp."})
@@ -5475,6 +5510,7 @@ jobs:
 
                   if action == "worker":
                       with lock:
+                          shared["veo_ident"] = None
                           shared["direct_url"] = None
                           shared["direct_type"] = "live"
                           shared["direct_subtitle_url"] = ""
@@ -5642,6 +5678,7 @@ jobs:
                   ok_ts = shared["config_last_ok"]
                   status = {
                       "v": 6,
+                      "veo": veo_status(),
                       "ts": round(now, 2),
                       "uptime": int(now - START_TS),
                       "title": shared.get("current_title") or shared.get("current_name") or "",
@@ -5979,6 +6016,8 @@ jobs:
           cached_subtitle_path = None
           cached_subtitle_hash = ""
 
+          on_air = None
+          queued_switch = None
           try:
               while not stop_event.is_set():
                   try:
@@ -6004,6 +6043,8 @@ jobs:
                       logo_path, logo_hash = sync_logo(effective_config)
 
                       if emergency:
+                          on_air = None
+                          queued_switch = None
                           veo_cache.update()
                           if not was_emergency:
                               log("Đang chuyển sang fallback khẩn cấp.")
@@ -6090,6 +6131,16 @@ jobs:
                               "waiting": {},
                           }
 
+                      requested = program
+                      pending = bool(veo_key(requested.get('url')) and not veo_path(requested['url']).is_file())
+                      if not stopped and pending:
+                          program = hold_source(requested,on_air,current_mode in ('main','waiting') and process is not None and process.poll() is None)
+                      holding = program is not requested
+                      switch_key = (requested['reason'],requested['occurrence'],requested['url'])
+                      if pending and not stopped:
+                          queued_switch = switch_key
+                      elif not pending and queued_switch != switch_key:
+                          queued_switch = None
                       reason = program["reason"]
                       occurrence = program["occurrence"]
 
@@ -6117,6 +6168,8 @@ jobs:
                                   shared["stop_occurrence"] = None
                               stopped = False
                           if stopped:
+                              on_air = None
+                              queued_switch = None
                               veo_cache.update()
                               if process is not None:
                                   stop_ffmpeg()
@@ -6139,7 +6192,11 @@ jobs:
                               if isinstance(nw, dict): following = nw.get("videoUrl")
                           else:
                               following = resolve_source(effective_config, str(nxt.get("source", "")))
-                      veo_cache.update(program["url"], following)
+                      if holding:
+                          veo_cache.update(requested['url'],program['url'])
+                      else:
+                          veo_cache.update(program['url'], following)
+                      ready_internal = bool(not pending and veo_key(program['url']) and veo_path(program['url']).is_file())
                       current_selection = (reason, occurrence, program["url"])
                       schedule_changed = False
                       manual_changed = False
@@ -6160,6 +6217,7 @@ jobs:
                           ):
                               manual_changed = True
 
+                      previous_air_url = previous_selection[2] if previous_selection else None
                       previous_selection = current_selection
 
                       selected = (program["kind"], program["url"])
@@ -6191,7 +6249,7 @@ jobs:
                       if generation != attempt_generation:
                           attempt_generation = generation
                           # Chuyển theo lịch: mở nguồn mới ngay (không chờ probe) để kịp giờ.
-                          next_direct_attempt = time.monotonic() + (0 if reason == "epg" else 20)
+                          next_direct_attempt = time.monotonic() + (0 if reason == "epg" or ready_internal else 20)
                           direct_attempt_active = False
 
                       if restart_seq != seen_restart_seq:
@@ -6207,7 +6265,18 @@ jobs:
                           direct_attempt_active = False
                           cached_subtitle_key = None
 
-                      manual_ident_requested = ident_seq != seen_ident_seq
+                      veo_ident_now = False
+                      if ready_internal and reason == 'direct':
+                          with lock:
+                              if shared.get('veo_ident') == program['url'] == shared.get('direct_url'):
+                                  shared['veo_ident'] = None
+                                  veo_ident_now = True
+                      if ready_internal and reason == 'manual' and (previous_air_url != program['url'] or queued_switch == switch_key):
+                          veo_ident_now = True
+                      if ready_internal and queued_switch == switch_key:
+                          queued_switch = None
+                          if reason == 'epg': schedule_changed = True
+                      manual_ident_requested = ident_seq != seen_ident_seq or veo_ident_now
                       if manual_ident_requested:
                           seen_ident_seq = ident_seq
 
@@ -6336,7 +6405,9 @@ jobs:
                               stop_event.wait(0.5)
                               continue
 
-                      if (schedule_changed and not manual_ident_requested
+                      if (schedule_changed and pending and not holding):
+                          pass
+                      elif (schedule_changed and not manual_ident_requested
                               and program.get("epg_kind") in ("break", "review")):
                           log("Lịch chuyển sang Break: không phát ident (để dành ident trước phim).")
                       elif schedule_changed or manual_ident_requested:
@@ -6450,7 +6521,7 @@ jobs:
                       can_try_source = (
                           (veo_path(program["url"]).is_file() if veo_key(program["url"]) else valid_url(program["url"], allow_internal_obs=True))
                           and (
-                              video_available or (veo_key(program["url"]) and next_direct_attempt - now > 30)
+                              video_available or (ready_internal and current_mode in ("fallback", "backup", None))
                               or direct_attempt_active
                               or now >= next_direct_attempt
                           )
@@ -6687,6 +6758,7 @@ jobs:
                           current_key = desired_key
                           current_mode = "backup" if use_backup else desired_mode
 
+                      if current_mode in ('main','waiting') and process is not None and process.poll() is None: on_air = program
                       note_program_event(program)
 
                       if time.monotonic() - last_cleanup > 60:
