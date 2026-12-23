@@ -70,6 +70,8 @@ jobs:
       - name: Run VeoTV
         shell: bash
         env:
+          BLOMP_SWIFT_EMAIL: ${{ secrets.BLOMP_SWIFT_EMAIL }}
+          BLOMP_SWIFT_PASSWORD: ${{ secrets.BLOMP_SWIFT_PASSWORD }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PUBLISH_PASSWORD: ${{ secrets.PUBLISH_PASSWORD }}
           RUNNER_TOKEN: ${{ secrets.RUNNER_TOKEN }}
@@ -84,6 +86,9 @@ jobs:
           set -eu
           umask 077
 
+          VEO_USER=${BLOMP_SWIFT_EMAIL:-}
+          VEO_PASS=${BLOMP_SWIFT_PASSWORD:-}
+          unset BLOMP_SWIFT_EMAIL BLOMP_SWIFT_PASSWORD
           for var in \
             PUBLISH_PASSWORD \
             RUNNER_TOKEN \
@@ -770,6 +775,128 @@ jobs:
               return True
 
 
+          import http.client as swift_http
+          from urllib.parse import quote as swift_quote
+
+          SWIFT_USER = os.environ.pop('BLOMP_SWIFT_EMAIL', '')
+          SWIFT_PASS = os.environ.pop('BLOMP_SWIFT_PASSWORD', '')
+          VAULT = ROOT / 'private-vod'
+          VAULT.mkdir(mode=0o700, exist_ok=True)
+
+          def veo_key(uri):
+              if not isinstance(uri, str) or not uri.startswith('veotv://'):
+                  return None
+              tail = uri[8:]
+              if not tail.lower().endswith(('.mp4', '.mov', '.m4v')) or len(tail.encode('utf8','replace')) > 1000:
+                  return None
+              if any(not c.isprintable() or c in '%?#\\:' for c in tail):
+                  return None
+              if any(p in ('', '.', '..') or p != p.strip() for p in tail.split('/')):
+                  return None
+              return 'VeoTV/' + tail
+
+          def veo_path(uri):
+              if not veo_key(uri):
+                  raise ValueError('Invalid VeoTV URI')
+              return VAULT / (hashlib.sha256(uri.encode()).hexdigest()+'.mp4')
+
+          def swift_fetch(uri, cancel):
+              key = veo_key(uri)
+              dest = veo_path(uri)
+              part = dest.with_suffix('.part')
+              if not (SWIFT_USER and SWIFT_PASS):
+                  log('VeoTV: thiếu Swift secrets.')
+                  return False
+              conn = swift_http.HTTPSConnection('authenticate.blomp.com',timeout=20)
+              try:
+                  payload = {'auth':{'tenantName':'storage','passwordCredentials':{'username':SWIFT_USER,'password':SWIFT_PASS}}}
+                  conn.request('POST','/v2.0/tokens',json.dumps(payload),{'Content-Type':'application/json'})
+                  res = conn.getresponse()
+                  if res.status != 200:
+                      log(f'Swift auth HTTP {res.status}')
+                      return False
+                  data = json.load(res)['access']
+                  url = next(urlsplit(e['publicURL']) for svc in data['serviceCatalog'] if svc['type']=='object-store' for e in svc['endpoints'] if urlsplit(e['publicURL']).netloc=='storage.blomp.com' and urlsplit(e['publicURL']).scheme=='https')
+                  path = url.path.rstrip('/') + '/' + swift_quote(SWIFT_USER,safe='') + '/' + swift_quote(key,safe='/')
+              finally:
+                  conn.close()
+              started = time.monotonic()
+              try:
+                  for n in range(9):
+                      if cancel.is_set(): return False
+                      conn = swift_http.HTTPSConnection('storage.blomp.com',timeout=35)
+                      try:
+                          conn.request('GET',path,headers={'X-Auth-Token':data['token']['id'],'Accept-Encoding':'identity'})
+                          res = conn.getresponse()
+                          log(f'Swift GET {n+1}/9 HTTP {res.status}')
+                          if res.status == 200:
+                              size = int(res.getheader('Content-Length','0'))
+                              tag = res.getheader('ETag','').strip('"').lower()
+                              if not 0 < size <= min(5*1024**3,shutil.disk_usage(VAULT).free-1024**3) or not re.fullmatch('[0-9a-f]{32}',tag):
+                                  log('Swift: kiểm tra dung lượng, Content-Length hoặc ETag đơn.')
+                                  return False
+                              digest = hashlib.md5(usedforsecurity=False)
+                              with part.open('wb') as f:
+                                  while block := res.read(524288):
+                                      if cancel.is_set(): return False
+                                      f.write(block)
+                                      digest.update(block)
+                              if part.stat().st_size==size and digest.hexdigest()==tag and not cancel.is_set():
+                                  part.replace(dest)
+                                  log(f'DOWNLOAD_OK bytes={size} ETag=match time={time.monotonic()-started:.2f}s')
+                                  return True
+                          elif res.status not in (408,429,500,502,503,504):
+                              return False
+                      except (OSError,swift_http.HTTPException) as exc:
+                          log('Swift transfer: '+type(exc).__name__)
+                      finally:
+                          conn.close()
+                          part.unlink(missing_ok=True)
+                      if n<8 and cancel.wait(min(2**n,30)): return False
+                  return False
+              finally:
+                  part.unlink(missing_ok=True)
+
+          class VeoCache:
+              def __init__(self):
+                  self.thread = None
+                  self.keep = set()
+                  self.retry = {}
+              def update(self, active=None, following=None):
+                  order = [v for v in (active,following) if veo_key(v)]
+                  wanted = set(order)
+                  if self.thread and self.task not in wanted:
+                      self.cancel.set()
+                  for old in self.keep - wanted:
+                      veo_path(old).unlink(missing_ok=True)
+                      self.retry.pop(old,None)
+                  self.keep = wanted
+                  if self.thread:
+                      if self.thread.is_alive():
+                          if active in wanted and self.task != active and not veo_path(active).exists():
+                              self.cancel.set()
+                          return
+                      if self.task not in wanted:
+                          veo_path(self.task).unlink(missing_ok=True)
+                      elif not self.cancel.is_set() and not veo_path(self.task).exists():
+                          self.retry[self.task]=time.monotonic()+90
+                      self.thread = None
+                  for uri in order:
+                      if veo_path(uri).is_file() or self.retry.get(uri,0)>time.monotonic(): continue
+                      self.task = uri
+                      self.cancel = threading.Event()
+                      self.thread = threading.Thread(target=self.download,args=(uri,self.cancel),daemon=True)
+                      self.thread.start()
+                      break
+              @staticmethod
+              def download(uri,cancel):
+                  try:
+                      swift_fetch(uri,cancel)
+                  except Exception as exc:
+                      log('Swift: '+type(exc).__name__)
+
+          veo_cache = VeoCache()
+
           def valid_url(value, allow_internal_obs=False):
               if not isinstance(value, str):
                   return False
@@ -808,6 +935,7 @@ jobs:
 
           def is_mp4(value):
               try:
+                  if veo_key(value): return True
                   return urlsplit(value).path.lower().endswith(
                       (".mp4", ".m4v", ".mov")
                   )
@@ -1659,18 +1787,20 @@ jobs:
 
 
           def resolve_source(config, name):
+              if veo_key(name): return name
               if name == "obs":
                   return OBS_URL
               sources = config.get("sources", {})
               if not isinstance(sources, dict):
                   return None
               value = sources.get(name)
-              return value if valid_url(value) else None
+              return value if veo_key(value) or valid_url(value) else None
 
 
           def source_input_type(config, name):
               if name == "obs":
                   return "live"
+              if veo_key(resolve_source(config,name)): return "vod"
               types = config.get("sourceTypes", {})
               if not isinstance(types, dict):
                   return "live"
@@ -1679,6 +1809,7 @@ jobs:
 
 
           def waiting_input_type(waiting):
+              if veo_key(waiting.get("videoUrl")): return "vod"
               value = waiting.get("inputType", "live")
               return value if value in ("live", "vod") else "live"
 
@@ -1765,7 +1896,7 @@ jobs:
 
                       if kind == "waiting":
                           value = waiting.get("videoUrl")
-                          url = value if valid_url(value) else None
+                          url = value if veo_key(value) or valid_url(value) else None
                           input_type = waiting_input_type(waiting)
                           sub_url = ""
                           sub_offset = 0.0
@@ -1910,7 +2041,7 @@ jobs:
                   "name": "Link trực tiếp",
                   "kind": "source",
                   "url": url,
-                  "input_type": input_type,
+                  "input_type": "vod" if veo_key(url) else input_type,
                   "subtitle_url": subtitle_url if valid_direct_url(subtitle_url) else "",
                   "subtitle_offset": subtitle_offset,
                   "audio_tracks": sanitize_audio_tracks(audio_tracks or []),
@@ -1937,6 +2068,7 @@ jobs:
 
 
           def resolve_media_redirect(url):
+              if veo_key(url): return str(veo_path(url))
               if is_udpxy(url):
                   return url
               if not url or not url.startswith(("http://", "https://")):
@@ -2041,8 +2173,10 @@ jobs:
 
 
           def probe(url, stream_type, clearkey="", timeout=7):
-              if not valid_url(url, allow_internal_obs=True):
+              if not veo_key(url) and not valid_url(url, allow_internal_obs=True):
                   return False, "URL không hợp lệ"
+              private_vod = bool(veo_key(url))
+              if private_vod and not veo_path(url).is_file(): return False, "Đang tải VeoTV"
               url = resolve_media_redirect(url)
               if is_udpxy(url):
                   # Đang phát nguồn udpxy này: dùng kết quả dò cũ, KHÔNG mở thêm kết nối
@@ -2079,6 +2213,7 @@ jobs:
                       ffprobe_cmd += ["-user_agent", "Dalvik/2.1.0"]
                   if clearkey:
                       ffprobe_cmd += ["-cenc_decryption_key", clearkey]
+                  if private_vod: ffprobe_cmd += ["-f", "mov"]
                   ffprobe_cmd.append(url)
                   result = subprocess.run(
                       ffprobe_cmd,
@@ -4100,11 +4235,13 @@ jobs:
 
           def media_duration(url):
               """Thời lượng file VOD (giây) hoặc None; có cache."""
+              if veo_key(url): url = str(veo_path(url))
               if url in MEDIA_DURATION:
                   return MEDIA_DURATION[url]
               value = None
               try:
                   cmd = ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0"]
+                  if isinstance(url,str) and url.startswith(str(VAULT)+"/"): cmd += ["-f","mov"]
                   if str(url).startswith(("http://", "https://")):
                       cmd += ["-user_agent", "Dalvik/2.1.0", "-rw_timeout", "6000000"]
                   out = subprocess.run(cmd + [str(url)], capture_output=True, text=True, timeout=10).stdout.strip()
@@ -4271,6 +4408,7 @@ jobs:
                               "-i", str(lst)]
                       log(f"Break: phát lần lượt {len(clips)} clip, hết thì lặp lại.")
                   else:
+                      if veo_key(source_url): cmd += ["-f", "mov"]
                       cmd += ["-i", resolved_src]
 
               cmd += [
@@ -4673,11 +4811,12 @@ jobs:
 
           <section class="card">
           <h2>🔗 Phát link trực tiếp</h2>
+          <p class="small">Thư viện: veotv://Movies/doomsday.mp4 hoặc veotv://video.mp4 · Tự chọn VOD, phân biệt chữ hoa/thường.</p>
           <input
           id="url"
           type="text"
           autocomplete="off"
-          placeholder="https://.../playlist.m3u8, manifest.mpd hoặc video.mp4"
+          placeholder="https://.../playlist.m3u8, veotv://Movies/doomsday.mp4"
           >
           <label for="clearkey">ClearKey cho .mpd (tùy chọn)</label>
           <input
@@ -4889,6 +5028,16 @@ jobs:
             sel.value = prev;
           }
 
+          const veoField = document.getElementById("url");
+                    veoField.addEventListener("input", () => {
+                      const type = document.getElementById("inputType");
+                      if (veoField.value.trim().startsWith("veotv://")) {
+                        if (!type.disabled) type.dataset.prev = type.value;
+                        type.value = "vod"; type.disabled = true;
+                      } else if (type.disabled) {
+                        type.disabled = false; type.value = type.dataset.prev || "live";
+                      }
+                    });
           function playDirect() {
             const url = document.getElementById("url").value.trim();
             const clearkey = document.getElementById("clearkey").value.trim();
@@ -5213,10 +5362,11 @@ jobs:
                           subtitle_offset = 0.0
                       subtitle_offset = max(-3600.0, min(3600.0, subtitle_offset))
                       input_type = data.get("input_type", "live")
-                      if not valid_direct_url(url):
+                      if veo_key(url): input_type = "vod"
+                      if not veo_key(url) and not valid_direct_url(url):
                           self.send_json(
                               400,
-                              {"error": "Link HTTP/HTTPS không hợp lệ hoặc bị chặn."},
+                              {"error": "Link HTTP/HTTPS hoặc veotv:// không hợp lệ hoặc bị chặn."},
                           )
                           return
                       if subtitle_url and not valid_direct_url(subtitle_url):
@@ -5854,6 +6004,7 @@ jobs:
                       logo_path, logo_hash = sync_logo(effective_config)
 
                       if emergency:
+                          veo_cache.update()
                           if not was_emergency:
                               log("Đang chuyển sang fallback khẩn cấp.")
                               stop_ffmpeg()
@@ -5966,6 +6117,7 @@ jobs:
                                   shared["stop_occurrence"] = None
                               stopped = False
                           if stopped:
+                              veo_cache.update()
                               if process is not None:
                                   stop_ffmpeg()
                               ident_playing = False
@@ -5979,6 +6131,15 @@ jobs:
                               stop_event.wait(0.5)
                               continue
 
+                      nxt = effective_config.get("nextEpg")
+                      following = None
+                      if isinstance(nxt, dict) and reason in ("epg", "default"):
+                          if nxt.get("type") == "waiting":
+                              nw = nxt.get("waiting")
+                              if isinstance(nw, dict): following = nw.get("videoUrl")
+                          else:
+                              following = resolve_source(effective_config, str(nxt.get("source", "")))
+                      veo_cache.update(program["url"], following)
                       current_selection = (reason, occurrence, program["url"])
                       schedule_changed = False
                       manual_changed = False
@@ -6287,9 +6448,9 @@ jobs:
 
                       now = time.monotonic()
                       can_try_source = (
-                          valid_url(program["url"], allow_internal_obs=True)
+                          (veo_path(program["url"]).is_file() if veo_key(program["url"]) else valid_url(program["url"], allow_internal_obs=True))
                           and (
-                              video_available
+                              video_available or (veo_key(program["url"]) and next_direct_attempt - now > 30)
                               or direct_attempt_active
                               or now >= next_direct_attempt
                           )
@@ -6539,15 +6700,17 @@ jobs:
           finally:
               stop_event.set()
               fetch_event.set()
+              veo_cache.update()
               stop_ffmpeg()
               control_server.shutdown()
               control_server.server_close()
               log("Supervisor đã dừng.")
           PY
 
-          python3 -u "$ROOT/supervisor.py" &
+          BLOMP_SWIFT_EMAIL="$VEO_USER" BLOMP_SWIFT_PASSWORD="$VEO_PASS" python3 -u "$ROOT/supervisor.py" &
           SUP_PID=$!
 
+          unset VEO_USER VEO_PASS
           while kill -0 "$CF_PID" 2>/dev/null \
             && kill -0 "$NGINX_PID" 2>/dev/null \
             && kill -0 "$SUP_PID" 2>/dev/null \
