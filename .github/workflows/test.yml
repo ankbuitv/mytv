@@ -1,67 +1,137 @@
-name: Test Blomp Storage
+name: VeoTV - Blomp Swift 1080p test
 on:
   workflow_dispatch:
-    inputs:
-      object_key:
-        description: 'Exact file path inside Blomp, for example Movies/test.mp4 (not a secret or URL)'
-        type: string
-        required: true
 permissions: {}
+concurrency:
+  group: veotv-blomp-swift-test
+  cancel-in-progress: false
 jobs:
-  test-blomp:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
+  test:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
     steps:
-      - run: python3 -m pip install boto3 requests
-      - name: Test Blomp connection
-        env:
-          BLOMP_ACCESS_KEY: ${{ secrets.BLOMP_ACCESS_KEY }}
-          BLOMP_SECRET_KEY: ${{ secrets.BLOMP_SECRET_KEY }}
-          OBJECT_KEY: ${{ inputs.object_key }}
+      - name: Prepare isolated temporary directory and FFmpeg
         run: |
-          python3 -u <<'PY'
-          import os, sys, boto3, requests
-          from botocore.config import Config
-          from botocore.exceptions import ClientError, BotoCoreError
-          key = os.environ['OBJECT_KEY']
-          if not key.strip() or key.startswith('/') or '://' in key:
-              sys.exit('Enter a relative file path, not a URL')
-          for k in ('BLOMP_ACCESS_KEY','BLOMP_SECRET_KEY'):
-              if not os.getenv(k): sys.exit('Missing ' + k)
-          bucket = 'admin-at-ankb.qzz.io'
-          s3 = boto3.client('s3', endpoint_url='https://storage.blomp.com', region_name='us-east-1',
-              aws_access_key_id=os.environ['BLOMP_ACCESS_KEY'], aws_secret_access_key=os.environ['BLOMP_SECRET_KEY'],
-              config=Config(signature_version='s3v4', s3={'addressing_style':'path'}, retries={'max_attempts':2}))
-          import xml.etree.ElementTree as ET
-          import re
-          for name in ('BLOMP_ACCESS_KEY','BLOMP_SECRET_KEY'):
-              if os.environ[name].strip()!=os.environ[name]: sys.exit('Extra whitespace: '+name)
-          def code(v):
-              return v if v and re.fullmatch('[A-Za-z0-9_.-]{1,64}',v) else 'Unknown'
-          def check(mode,status,cr,read):
-              ok=status==206 and cr.startswith('bytes 0-1023/') and len(read(1024))==1024
-              print(mode,'HTTP',status,'Range OK' if ok else 'Range not confirmed',flush=True)
-              return ok
-          params=dict(Bucket=bucket,Key=key)
-          results=[]
-          for mode in ['SDK','Presigned']:
-              ok=False
+          set -euo pipefail
+          if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          echo "MEDIA_DIR=$(mktemp -d "$RUNNER_TEMP/veotv-swift.XXXXXXXX")" >> "$GITHUB_ENV"
+      - name: Download VeoTV/video.mp4 and verify Swift ETag
+        env:
+          USER_EMAIL: ${{ secrets.BLOMP_SWIFT_EMAIL }}
+          USER_PASSWORD: ${{ secrets.BLOMP_SWIFT_PASSWORD }}
+        run: |
+          set -euo pipefail
+          cd "$MEDIA_DIR"
+          umask 077
+          python3 -u - <<'PY'
+          import hashlib, http.client as http, json, os, re, time
+          from urllib.parse import quote, urlsplit
+          email = os.environ.pop('USER_EMAIL', '')
+          password = os.environ.pop('USER_PASSWORD', '')
+          if not email or not password:
+              raise SystemExit('Missing BLOMP_SWIFT_EMAIL or BLOMP_SWIFT_PASSWORD')
+          def auth():
+              conn = http.HTTPSConnection('authenticate.blomp.com', timeout=20)
               try:
-                  if mode=='SDK':
-                      r=s3.get_object(**params,Range='bytes=0-1023')
-                      try: ok=check(mode,r['ResponseMetadata']['HTTPStatusCode'],r.get('ContentRange',''),r['Body'].read)
-                      finally: r['Body'].close()
-                  else:
-                      u=s3.generate_presigned_url('get_object',Params=params,ExpiresIn=600)
-                      with requests.get(u,headers={'Range':'bytes=0-1023','Accept-Encoding':'identity'},allow_redirects=False,stream=True,timeout=20) as r:
-                          if r.status_code>=400:
-                              try: err=ET.fromstring(r.raw.read(8192)).findtext('.//{*}Code')
-                              except ET.ParseError: err=None
-                              print(mode,'HTTP',r.status_code,code(err),flush=True)
-                          else: ok=check(mode,r.status_code,r.headers.get('Content-Range',''),r.raw.read)
-              except ClientError as e:
-                  print(mode,'HTTP',e.response['ResponseMetadata'].get('HTTPStatusCode'),code(e.response.get('Error',{}).get('Code')),flush=True)
-              except Exception as e: print(mode,type(e).__name__,flush=True)
-              results.append(ok)
-          if not all(results): sys.exit(1)
+                  body = {'auth': {'tenantName': 'storage', 'passwordCredentials': {'username': email, 'password': password}}}
+                  conn.request('POST', '/v2.0/tokens', json.dumps(body), {'Content-Type': 'application/json'})
+                  r = conn.getresponse()
+                  print('Swift auth HTTP', r.status)
+                  if r.status != 200:
+                      raise SystemExit('Authentication failed')
+                  data = json.load(r)['access']
+                  for svc in data['serviceCatalog']:
+                      if svc['type'] != 'object-store':
+                          continue
+                      for ep in svc['endpoints']:
+                          url = urlsplit(ep['publicURL'])
+                          if url.scheme == 'https' and url.netloc == 'storage.blomp.com':
+                              return data['token']['id'], url.path.rstrip('/') + '/' + quote(email, safe='') + '/VeoTV/video.mp4'
+                  raise SystemExit('Unexpected storage endpoint')
+              finally:
+                  conn.close()
+          try:
+              token, path = auth()
+          except Exception as err:
+              raise SystemExit('Swift auth: ' + type(err).__name__) from None
+          start = time.monotonic()
+          expected = 178669671  # Current test fixture ONLY
+          for attempt in range(1, 10):
+              conn = http.HTTPSConnection('storage.blomp.com', timeout=35)
+              try:
+                  conn.request('GET', path, headers={'X-Auth-Token': token, 'Accept-Encoding': 'identity'})
+                  r = conn.getresponse()
+                  print('GET attempt', attempt, 'HTTP', r.status)
+                  if r.status == 200:
+                      if r.getheader('Content-Length') != str(expected):
+                          raise SystemExit('Unexpected size: check the test fixture')
+                      tag = r.getheader('ETag', '').strip(chr(34)).lower()
+                      if not re.fullmatch('[a-f0-9]{32}', tag):
+                          raise SystemExit('Expected single-object MD5 ETag')
+                      digest = hashlib.md5(usedforsecurity=False)
+                      with open('video.part', 'wb') as f:
+                          while block := r.read(262144):
+                              f.write(block)
+                              digest.update(block)
+                          size = f.tell()
+                      if size == expected and digest.hexdigest() == tag:
+                          os.replace('video.part', 'video.mp4')
+                          elapsed = time.monotonic() - start
+                          print(f'DOWNLOAD_OK bytes={size} ETag=match attempts={attempt} time={elapsed:.2f}s speed={size*8/elapsed/1e6:.2f}Mbps')
+                          break
+                      print('Incomplete or checksum mismatch')
+                  elif r.status not in (408, 429, 500, 502, 503, 504):
+                      raise SystemExit('Unexpected HTTP response; stopping')
+              except (OSError, http.HTTPException) as err:
+                  print('Transfer error:', type(err).__name__)
+              finally:
+                  conn.close()
+              if attempt < 9:
+                  time.sleep(min(2**(attempt-1), 30))
+          else:
+              raise SystemExit('Download failed after 9 attempts')
           PY
+      - name: Decode entire file
+        run: |
+          set -euo pipefail
+          cd "$MEDIA_DIR"
+          ffprobe -v error -show_entries stream=codec_name,width,height,avg_frame_rate,sample_rate,channels:format=duration,bit_rate -of compact video.mp4
+          ffmpeg -nostdin -v error -xerror -abort_on empty_output_stream -i video.mp4 -map 0:v:0 -map 0:a:0 -f null -
+          echo FULL_DECODE_OK
+      - name: Seek to 60s, encode and verify 12 seconds of offline 1080p HLS
+        run: |
+          set -euo pipefail
+          cd "$MEDIA_DIR"
+          ffmpeg -nostdin -v error -xerror -ss 60 -i video.mp4 -t 12 -map 0:v:0 -map 0:a:0 \
+            -vf 'scale=1920:1080:force_original_aspect_ratio=decrease:force_divisible_by=2,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30' \
+            -c:v libx264 -preset veryfast -pix_fmt yuv420p -g 60 -sc_threshold 0 -c:a aac \
+            -f hls -hls_time 2 -hls_list_size 0 -hls_segment_filename 'chunk%03d.ts' test.m3u8
+          test "$(grep -c '^#EXTINF:' test.m3u8)" = 6
+          grep -q '^#EXT-X-ENDLIST' test.m3u8
+          ffprobe -v error -show_streams -show_format -of json test.m3u8 > probe.json
+          python3 - <<'PY'
+          import json
+          p = json.load(open('probe.json'))
+          assert any((s.get('codec_name'),s.get('width'),s.get('height')) == ('h264',1920,1080) for s in p['streams'])
+          assert any(s.get('codec_name') == 'aac' for s in p['streams'])
+          assert abs(float(p['format']['duration'])-12) < 0.2
+          PY
+          ffmpeg -nostdin -v error -xerror -abort_on empty_output_stream -i test.m3u8 -map 0:v:0 -map 0:a:0 -f null -
+          echo 'HLS_OK 1920x1080 H264 AAC 12s 6 segments'
+      - name: Delete temporary MP4, partial transfer and HLS
+        if: always()
+        run: |
+          set -euo pipefail
+          if [[ -n "${MEDIA_DIR:-}" ]]; then
+            [[ "$MEDIA_DIR" == "$RUNNER_TEMP"/veotv-swift.???????? ]]
+            rm -rf -- "$MEDIA_DIR"
+            test ! -e "$MEDIA_DIR"
+            echo CLEANUP_OK
+          fi
